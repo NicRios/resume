@@ -1,321 +1,285 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Nick Rios | Forward-deployed engineer & solutions architect</title>
-<meta name="description" content="Forward-deployed engineer & solutions architect. I help founders and data/AI teams get AI running in regulated, data-sensitive production — from Ewa Beach, Hawaii.">
-<meta property="og:title" content="Nick Rios — Forward-deployed engineer & solutions architect">
-<meta property="og:description" content="Your AI works in the demo. I make it survive production.">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070707">
+<title>Nick Rios | Forward-deployed AI engineer &amp; solutions architect</title>
+<meta name="description" content="Nick Rios is a solutions architect, forward-deployed AI engineer and founder of Gostly. Explore his work in agent testing, model evaluation, integrations and release engineering.">
+<link rel="canonical" href="https://nick-rios.com/">
+<meta property="og:title" content="Nick Rios — Forward-deployed AI engineer &amp; solutions architect">
+<meta property="og:description" content="Hands-on projects from enterprise integrations to AI agents.">
 <meta property="og:image" content="https://nick-rios.com/nick.jpg">
 <meta property="og:url" content="https://nick-rios.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<style>
-  :root{--paper:#f6f1e7;--paper-2:#fbfaf4;--ink:#1b2a36;--ink-2:#44535f;--muted:#6a7a86;--faint:#9aa6ae;--line:#e6ddcd;--line-2:#dccfb9;--accent:#004e72;--accent-2:#0f7aa8;--accent-soft:#e3eef4;--coral:#0f7aa8;--coral-soft:#ffbeaa;--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--serif:"Georgia","Times New Roman",serif;}
-  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 36px}a{color:inherit;text-decoration:none}
-  nav{position:sticky;top:0;z-index:40;background:rgba(243,241,234,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
-  .brand{display:flex;align-items:center;gap:11px}.avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--line-2)}
-  .logo{font-family:var(--mono);font-size:13px;letter-spacing:.06em}.logo b{color:var(--accent)}
-  .navcta{font-family:var(--mono);font-size:12px;background:var(--coral);color:#fff;padding:9px 15px;border-radius:8px;transition:.18s;white-space:nowrap}.navcta:hover{filter:brightness(.93);transform:translateY(-1px);color:#fff}
-  .navlinks{display:flex;gap:24px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}.navlinks a{transition:color .2s;position:relative}.navlinks a:hover{color:var(--accent)}.navlinks a.active{color:var(--accent)}.navlinks a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:var(--accent);border-radius:2px}
-  /* hamburger (mobile menu) */
-  .burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:38px;height:38px;background:none;border:none;cursor:pointer;padding:8px}
-  .burger span{display:block;width:100%;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
-  .burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .burger.on span:nth-child(2){opacity:0}
-  .burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .mobmenu{display:none;position:fixed;top:54px;left:0;right:0;z-index:39;background:var(--paper-2);border-bottom:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(20,30,38,.5);flex-direction:column}
-  .mobmenu.open{display:flex;animation:menuDrop .22s ease}
-  @keyframes menuDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-  .mobmenu a{font-family:var(--mono);font-size:15px;color:var(--ink-2);padding:15px 36px;border-top:1px solid var(--line)}
-  .mobmenu a:first-child{border-top:none}.mobmenu a:active{background:var(--accent-soft);color:var(--accent)}
-  .mobmenu a.mm-cta{background:var(--coral);color:#fff;margin:14px 24px 18px;border-radius:8px;text-align:center;border-top:none;padding:14px}.mobmenu a.mm-cta:active{background:var(--coral);color:#fff;filter:brightness(.93)}
-  @media(max-width:760px){
-    nav .wrap{height:54px}
-    .navlinks,.navcta{display:none}
-    .burger{display:flex}
-  }
-  @media(min-width:761px){.mobmenu{display:none!important}}
-  /* hero */
-  .hero{padding:96px 0 40px}
-  .hgrid{display:grid;grid-template-columns:1.55fr .9fr;gap:48px;align-items:center}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
-  h1{font-family:var(--serif);font-weight:500;font-size:60px;line-height:1.03;letter-spacing:-0.025em;max-width:13ch}h1 em{font-style:italic;color:var(--accent)}
-  .sub{margin-top:24px;font-size:18px;color:var(--ink-2);max-width:50ch}.sub b{color:var(--ink);font-weight:600}
-  .ctas{margin-top:32px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-  .btn{font-family:var(--mono);font-size:13.5px;background:var(--coral);color:#fff;border-radius:8px;padding:14px 24px;border:none;cursor:pointer;transition:.18s;display:inline-block}.btn:hover{filter:brightness(.93);transform:translateY(-2px)}
-  .lnk{font-family:var(--mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line-2);padding-bottom:2px}.lnk:hover{color:var(--accent)}
-  .heroimg{position:relative}
-  .heroimg img{width:100%;border-radius:16px;border:1px solid var(--line-2);filter:saturate(.96)}
-  .heroimg .cap{position:absolute;bottom:-12px;left:14px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:6px 11px;border-radius:7px}
-  .proofstrip{margin-top:54px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:18px 0;font-family:var(--mono);font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .proofstrip b{color:var(--ink)}.proofstrip .sep{color:var(--faint)}
-  section{padding:74px 0;border-top:1px solid var(--line)}
-  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:28px;display:flex;align-items:center;gap:10px}.kicker::before{content:"";width:24px;height:1px;background:var(--accent)}
-  h2{font-family:var(--serif);font-weight:500;font-size:34px;letter-spacing:-0.01em;max-width:20ch}
-  .hiw{display:grid;grid-template-columns:.8fr 1.6fr;gap:50px;align-items:start}
-  .hiw-head{position:sticky;top:96px}.hiw-head .kicker{margin-bottom:18px}
-  .hiw-h{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;max-width:15ch;letter-spacing:-0.01em}
-  .hiw-list .pr{padding:22px 0;border-top:1px solid var(--line-2)}.hiw-list .pr:last-child{border-bottom:1px solid var(--line-2)}
-  .hiw-list .pr .ph{font-family:var(--serif);font-size:21px;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
-  .hiw-list .pr .ph .pn{font-family:var(--mono);font-size:12px;color:var(--accent-2);flex:0 0 auto}
-  .hiw-list .pr p{font-size:14.5px;color:var(--muted);line-height:1.62;max-width:60ch}
-  @media(max-width:840px){.hiw{grid-template-columns:1fr;gap:22px}.hiw-head{position:static}}
-  /* about */
-  .about{display:grid;grid-template-columns:1.5fr .85fr;gap:48px;align-items:start}
-  .about>.reveal:first-child{max-width:64ch}
-  .ap{margin:0;position:sticky;top:40px}
-  .ap img{width:100%;border-radius:14px;border:1px solid var(--line-2);filter:saturate(.97);display:block}
-  .ap figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--muted);margin-top:10px;line-height:1.5}
-  .about p{font-family:var(--serif);font-size:18px;line-height:1.62;color:var(--ink-2);margin-bottom:16px}.about p b{color:var(--ink)}
-  .about .belief{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink)}
-  .now{margin-top:26px;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:12px 16px;background:var(--paper-2);line-height:1.5}.now b{color:var(--accent)}.now a{color:var(--accent);border-bottom:1px solid var(--line-2)}.now a:hover{border-color:var(--accent)}
-  .now .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,122,168,.5)}70%{box-shadow:0 0 0 7px rgba(15,122,168,0)}100%{box-shadow:0 0 0 0 rgba(15,122,168,0)}}
-  /* experience */
-  .exp{border-top:1px solid var(--line)}.role{padding:24px 0;border-bottom:1px solid var(--line)}
-  .rtop{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-  .rco{font-family:var(--serif);font-size:22px;font-weight:500}.rco .rsub{font-family:var(--sans);font-weight:400;color:var(--faint);font-size:13px}.rdate{font-family:var(--mono);font-size:12px;color:var(--faint)}
-  .rtitle{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin:6px 0 8px}
-  .rstar{font-size:15px;color:var(--ink-2)}.rstar b{color:var(--ink)}
-  .rowned{margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--muted)}.rowned b{color:var(--ink-2)}
-  .confid{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
-  /* case studies */
-  .cases{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .case{border:1px solid var(--line-2);border-radius:13px;padding:24px 22px;background:#fff;display:flex;flex-direction:column;transition:.2s}
-  a.case:hover{border-color:var(--accent);box-shadow:0 18px 44px -28px rgba(0,78,114,.5);transform:translateY(-3px)}
-  .case .ctag{font-family:var(--mono);font-size:10.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
-  .case .ch{font-family:var(--serif);font-size:22px;margin-bottom:8px}
-  .case .lead{font-size:14.5px;color:var(--ink-2);margin-bottom:10px}.case .lead b{color:var(--ink)}
-  .case .body{font-size:13.5px;color:var(--muted);flex:1}
-  .case .metric{margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--accent);border-top:1px dashed var(--line-2);padding-top:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  /* offer */
-  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
-  .rung{padding:26px 22px;border-right:1px solid var(--line-2);background:#fff}.rung:last-child{border-right:none}.rung.feature{background:var(--accent-soft)}.rung .rn{font-family:var(--mono);font-size:11px;color:var(--faint)}.rung h4{font-family:var(--serif);font-size:21px;font-weight:500;margin:8px 0 6px}.rung .first{font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:8px}.rung p{font-size:13.5px;color:var(--muted)}.rung .guar{margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--accent);border-top:1px solid var(--line-2);padding-top:11px}
-  .qual{display:grid;grid-template-columns:1fr 1fr;gap:40px}.qh{font-family:var(--mono);font-size:12px;margin-bottom:16px}.qbox.yes .qh{color:var(--accent)}.qbox.no .qh{color:var(--muted)}.qbox ul{list-style:none;display:flex;flex-direction:column;gap:12px}.qbox li{font-size:14.5px;color:var(--ink-2);padding-left:22px;position:relative}.qbox.yes li::before{content:"→";position:absolute;left:0;color:var(--accent)}.qbox.no li::before{content:"×";position:absolute;left:0;color:var(--faint)}
-  /* contact */
-  .contact{text-align:center;background:var(--paper-2)}
-  .contact h2{margin:0 auto 18px;text-align:center}.contact .csub{color:var(--muted);font-size:16px;max-width:48ch;margin:0 auto 26px}
-  .contact .row{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap}
-  .copyemail{font-family:var(--mono);font-size:14px;border:1px solid var(--line-2);border-radius:8px;padding:13px 16px;cursor:pointer;display:inline-flex;gap:12px;align-items:center;background:#fff}.copyemail .c{color:var(--faint);font-size:11px}
-  footer{border-top:1px solid var(--line);padding:30px 0;font-family:var(--mono);font-size:11px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
-  /* cross-page transitions (supported browsers) */
-  @view-transition{navigation:auto}
-  /* page-load fade */
-  body{animation:pageIn .6s ease both}@keyframes pageIn{from{opacity:0}to{opacity:1}}
-  /* hero entrance stagger */
-  .hero .eyebrow,.hero h1,.hero .sub,.hero .brandline,.hero .ctas,.heroimg{opacity:0;animation:heroUp .9s cubic-bezier(.2,.7,.2,1) forwards}
-  .hero h1{animation-delay:.07s}.heroimg{animation-delay:.16s}.hero .sub{animation-delay:.2s}.hero .brandline{animation-delay:.28s}.hero .ctas{animation-delay:.36s}
-  @keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-  /* nav scroll state + animated underlines */
-  nav{transition:box-shadow .3s,background .3s}nav.scrolled{box-shadow:0 12px 30px -22px rgba(27,42,54,.55)}
-  .navlinks a{position:relative}.navlinks a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .3s}.navlinks a:hover::after{transform:scaleX(1);transform-origin:left}
-  /* gallery hover */
-  .gallery img{transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s;cursor:zoom-in}.gallery img:hover{transform:scale(1.015);filter:saturate(1.06) brightness(1.03)}
-  /* proof-strip + role hovers */
-  .role{transition:background .25s}.role:hover{background:var(--paper-2)}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none}body,.hero .eyebrow,.hero h1,.hero .sub,.hero .brandline,.hero .ctas,.heroimg{animation:none!important;opacity:1!important}}
-  @media(max-width:840px){h1{font-size:42px}.hgrid,.about,.principles,.cases,.ladder,.qual{grid-template-columns:1fr}.heroimg{max-width:280px}.about .ap{max-width:300px;position:static}}
-</style></head><body>
-<nav><div class="wrap"><div class="brand"><span class="logo">NICK <b>RIOS</b></span></div><div class="navlinks"><a href="#about" data-spy="about">About</a><a href="#experience" data-spy="experience">Experience</a><a href="#work" data-spy="work">Work</a><a href="field-notes.html">Field Notes</a><a href="resume.html">Resume</a></div><a class="navcta" href="contact.html">Let's work together</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div></nav>
-<div class="mobmenu" id="mobmenu"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Selected work</a><a href="field-notes.html">Field Notes</a><a href="resume.html">Resume (PDF)</a><a class="mm-cta" href="contact.html">Let's work together →</a></div>
-
-<header class="hero"><div class="wrap">
-  <div class="hgrid">
-    <div>
-      <div class="eyebrow">Forward-deployed engineer · Solutions Architect</div>
-      <h1>Your AI works in the demo.<br>I make it <em>survive production.</em></h1>
-      <p class="sub">I help founders and data/AI teams get AI running in <b>regulated, data-sensitive production</b>. The kind that holds up against real traffic and a security review. I stay on the build until it's cut over.</p>
-      <p class="brandline">I work from Ewa Beach, Hawaii, with organizations across the US and Asia-Pacific, and I'm deliberate about where my hours go.</p>
-      <div class="ctas"><a href="contact.html" class="btn mag">Let's work together →</a><a href="field-notes.html" class="lnk">Read Field Notes →</a></div>
-    </div>
-    <div class="heroimg"><img src="nick.jpg" alt="Nick Rios"></div>
-  </div>
-  <div class="proofstrip">Sr Solutions Architect @ <b>Tonic.ai</b><span class="sep">·</span>ex-<b>Clearbit</b> / <b>Talkdesk</b><span class="sep">·</span><b>UCLA</b> EE/CompE<span class="sep">·</span>AWS Certified</div>
-</div></header>
-
-<section id="about"><div class="wrap"><div class="kicker">About</div>
-  <div class="about">
-    <div class="reveal">
-      <p>Hi, I'm Nick. I work with founders and data/AI teams who need AI actually running in production. The hard part is usually the last mile, where real data and a security review decide whether it survives.</p>
-      <p>I studied electrical and computer engineering at <b>UCLA</b>, which taught me to think in systems and constraints before features. That led me into solutions architecture: the seat between what a business needs and what actually ships. At <b>Tonic</b> I drive the technical sale and implementation end to end; lately that means leading the scale-out and adoption of software across large organizations. The rest of my time goes to one hard problem at a time. Right now that's <b>Gostly</b>.</p>
-      <p>I'm based in <b>Ewa Beach, Hawaii</b>, and work remotely with teams anywhere. I guard time away from the keyboard, because that's where the energy for the hard problems comes from. When I'm not working, I'm usually in the water.</p>
-      <p class="belief">Most AI projects die in the gap between the demo and production. I live in that gap.</p>
-      <div class="now"><span class="dot"></span><span><b>Currently building:</b> <a href="work/gostly.html">Gostly</a> — deterministic in-tenant testing for AI agents in regulated environments.</span></div>
-    </div>
-    <figure class="ap reveal"><img src="hero-sup.jpg" alt="Nick paddling out on Kāneʻohe Bay, Koʻolau range behind"><figcaption>Windward Oʻahu. A lot of the thinking happens out here.</figcaption></figure>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="hiw">
-    <div class="hiw-head reveal"><div class="kicker">How I work</div><h2 class="hiw-h">Three principles behind every engagement.</h2></div>
-    <div class="hiw-list">
-      <div class="pr reveal"><div class="ph"><span class="pn">01</span>Start from the objective.</div><p>I start from the business outcome and the real constraints, then pick whatever stack gets there. I don't have a favorite hammer.</p></div>
-      <div class="pr reveal"><div class="ph"><span class="pn">02</span>Outcome over hours.</div><p>I price and deliver on the result. I work deep and async from Hawaii, and I run my weeks so my judgment stays sharp through a long engagement.</p></div>
-      <div class="pr reveal"><div class="ph"><span class="pn">03</span>The whole solution.</div><p>I own the outcome from architecture through the production cutover, including the un-fun edges that usually get handed off. You end up with a working system instead of a recommendation.</p></div>
-    </div>
-  </div>
-</div></section>
-
-<style>
-.gintro{font-size:17px;color:var(--ink-2);max-width:58ch;margin-bottom:28px}.gintro b{color:var(--ink)}
-.gallery{display:flex;flex-direction:column;gap:12px}
-.grow{display:flex;gap:12px}
-.gallery img{display:block;border-radius:12px;border:1px solid var(--line-2);object-fit:cover}
-@media(max-width:700px){
-  .grow{flex-wrap:wrap}
-  .gallery img{width:100%!important;height:auto!important}
-}
-</style>
-<section id="life"><div class="wrap"><div class="kicker">Off the keyboard</div>
-  <p class="gintro">Most of my non-keyboard hours are in the water, freediving the deep blue off Oʻahu, or on the sand with the dogs. When the work calls for it, I'm in the room with the team. I protect that balance on purpose, and it's a big reason the work stays good.</p>
-  <div class="gallery" id="gallery">
-    <div class="grow">
-      <img src="photos/freedivers.jpg"    data-ar="1.5"   alt="Diving the deep blue with my partner as a reef shark passes by" loading="lazy">
-      <img src="photos/stingray.jpg"      data-ar="0.608" alt="Stingray resting on the sandy bottom" loading="lazy">
-      <img src="photos/dogs-sunset.jpg"   data-ar="0.75"  alt="The two dogs on the beach at sunset" loading="lazy">
-      <img src="photos/manta.jpg"         data-ar="0.667" alt="Manta ray gliding over the reef at dusk" loading="lazy">
-    </div>
-    <div class="grow">
-      <img src="photos/shore.jpg"         data-ar="1.333" alt="Golden-hour shoreline, windward Oʻahu" loading="lazy">
-      <img src="photos/diver-descend.jpg" data-ar="0.667" alt="Descending headfirst into the blue past a reef shark" loading="lazy">
-      <img src="photos/reefshark.jpg"     data-ar="0.582" alt="Blacktip reef shark in clear shallow water" loading="lazy">
-      <img src="photos/dogs-beach.jpg"    data-ar="1.333" alt="The two dogs running on the beach" loading="lazy">
-    </div>
-    <div class="grow">
-      <img src="photos/sunset.jpg"        data-ar="1.333" alt="Sunset over the water off Oʻahu" loading="lazy">
-      <img src="photos/dogs-yard.jpg"     data-ar="0.75"  alt="The two dogs at home in the yard" loading="lazy">
-      <img src="photos/meeting.jpg"       data-ar="1.333" alt="On-site, working a problem in the room with the team" loading="lazy">
-    </div>
-  </div>
-  <script>
-  (function(){
-    var g=document.getElementById('gallery'); if(!g) return;
-    var rows=[].slice.call(g.querySelectorAll('.grow'));
-    var GAP=12;
-    function layout(){
-      var W=g.clientWidth; if(!W) return;
-      // 1st pass: each row's natural justified height (fills full width, no crop)
-      var hs=rows.map(function(row){
-        var imgs=[].slice.call(row.querySelectorAll('img'));
-        var s=imgs.reduce(function(a,im){return a+parseFloat(im.getAttribute('data-ar'));},0);
-        return (W-(imgs.length-1)*GAP)/s;
-      });
-      // common height = the average, so every row fills width and heights match;
-      // images flex to fill (tiny stretch absorbs the difference)
-      var H=Math.round(hs.reduce(function(a,b){return a+b;},0)/hs.length);
-      rows.forEach(function(row){
-        var imgs=[].slice.call(row.querySelectorAll('img'));
-        var s=imgs.reduce(function(a,im){return a+parseFloat(im.getAttribute('data-ar'));},0);
-        var avail=W-(imgs.length-1)*GAP;
-        imgs.forEach(function(im){
-          var ar=parseFloat(im.getAttribute('data-ar'));
-          im.style.height=H+'px';
-          im.style.width=Math.floor(avail*ar/s)+'px';   // widths sum to full width
-        });
-      });
-    }
-    layout();
-    window.addEventListener('load',layout);
-    var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(layout,120);});
-  })();
-  </script>
-</div></section>
-
-<style>
-.acvbul{list-style:none;margin:16px 0;display:flex;flex-direction:column;gap:11px}
-.acvbul li{font-size:15.5px;color:var(--ink-2);padding-left:22px;position:relative;line-height:1.5}
-.acvbul li::before{content:"→";position:absolute;left:0;color:var(--accent)}
-.acvbul li b{color:var(--ink)}
-.acvbul sup{font-size:.55em;vertical-align:.55em;margin-left:1px}
-</style>
-<section id="experience"><div class="wrap"><div class="kicker">Experience: forward-deployed before it had a name</div>
-  <div class="exp">
-    <div class="role reveal"><div class="rtop"><div class="rco">Tonic.ai</div><div class="rdate">2022 – Present</div></div>
-      <div class="rtitle">Senior Solutions Architect</div>
-      <div class="rstar">I'm the technical lead on enterprise deals: discovery, architecture, custom demos, the evaluation, and the deployment that follows.</div>
-      <ul class="acvbul">
-        <li><b>~$3M</b> new &amp; expansion ACV on deals where I was the technical lead</li>
-        <li><b>~$5M</b> including renewals and out-year ramp</li>
-      </ul>
-      <div class="rowned"><b>Owned:</b> requirements → architecture → custom demo → evaluation → deployment → post-impl.</div>
-      <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">RAG pipelines</span><span class="tag">LoRA / PEFT fine-tuning</span><span class="tag">Prompt engineering</span></div>
-    </div>
-    <div class="role reveal"><div class="rtop"><div class="rco">Clearbit <span class="rsub">Acquired by HubSpot</span></div><div class="rdate">2021 – 2022</div></div>
-      <div class="rtitle">Senior Technical Support Engineer</div>
-      <div class="rstar">Re-implemented enterprise solutions across platforms and built the automation + reusable playbooks that <b>cut first-response and resolution time by 50%+</b>.</div>
-      <div class="rowned"><b>Owned:</b> the hardest enterprise escalations + the tooling that made them repeatable.</div>
-      <div class="tags"><span class="tag">Python</span><span class="tag">REST APIs</span><span class="tag">CRM / CDP</span><span class="tag">ETL</span><span class="tag">Automation</span></div>
-    </div>
-    <div class="role reveal"><div class="rtop"><div class="rco">Talkdesk</div><div class="rdate">2019 – 2021</div></div>
-      <div class="rtitle">Integrations / Expert Services Engineer</div>
-      <div class="rstar">Built custom middleware and Salesforce integrations that <b>moved $1M+ in deals across the line</b>, plus the implementation methodology the services team still runs on.</div>
-      <div class="rowned"><b>Owned:</b> custom integration builds + the team's onboarding/case-study challenge framework.</div>
-      <div class="tags"><span class="tag">TypeScript</span><span class="tag">Salesforce</span><span class="tag">REST APIs</span><span class="tag">Custom middleware</span><span class="tag">Zoom &amp; Microsoft APIs</span></div>
-    </div>
-  </div>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px"><a href="resume.html" class="btn">Full resume (PDF) ↓</a><span class="confid" style="margin-top:0">Figures generalized to respect client + employer confidentiality.</span></div>
-</div></section>
-
-<section id="work"><div class="wrap"><div class="kicker">Selected work</div>
-  <div class="cases">
-    <a class="case reveal" href="work/gostly.html"><div class="ctag">AI infra · startup build · self-hosted</div><div class="ch" style="view-transition-name:vt-gostly">Gostly</div><div class="lead"><b>Zero agent test coverage → deterministic, production-safe replay</b> for regulated teams.</div><div class="body">A self-hosted proxy that captures real upstream traffic, redacts it in-tenant, and replays it as a deterministic mock for testing agents. No live vendor calls, no prod data in CI.</div><div class="tags"><span class="tag">Rust</span><span class="tag">Axum</span><span class="tag">TLS interception</span><span class="tag">Deterministic replay</span><span class="tag">LoRA (offline)</span><span class="tag">Docker</span><span class="tag">PostgreSQL</span></div><div class="metric">Architecture + build · Read →</div></a>
-    <a class="case reveal" href="work/canary.html"><div class="ctag">Release engineering · Kubernetes · forward-deployed</div><div class="ch" style="view-transition-name:vt-canary">Canary production deployment</div><div class="lead"><b>Per-request canary rollout for a multi-tenant backend.</b> Promote or roll back with one command.</div><div class="body">Dropped into an unfamiliar Kubernetes codebase and built a per-request canary rollout: one-command deploy, promote, and rollback, plus the runbook to operate it.</div><div class="tags"><span class="tag">Kubernetes</span><span class="tag">nginx-ingress</span><span class="tag">Kustomize</span><span class="tag">Makefile</span><span class="tag">CI/CD</span></div><div class="metric">Deployment design + runbook · Read →</div></a>
-    <a class="case reveal" href="work/callbar.html"><div class="ctag">Enterprise integration · CCaaS</div><div class="ch" style="view-transition-name:vt-callbar">Talkdesk Callbar</div><div class="lead"><b>Closed high-impact integration gaps</b> that were blocking enterprise deals.</div><div class="body">Built the real-time Zoom + Microsoft sync into the integration suite. It was the missing piece that unblocked enterprise evaluations and helped close $1M+ in deals.</div><div class="tags"><span class="tag">Custom middleware</span><span class="tag">Zoom API</span><span class="tag">Microsoft</span><span class="tag">Real-time sync</span><span class="tag">Salesforce</span></div><div class="metric">Custom integration, 2020 · Read →</div></a>
-    <a class="case reveal" href="work/ucla.html"><div class="ctag">0→1 · founder</div><div class="ch" style="view-transition-name:vt-ucla">UCLA-backed venture</div><div class="lead"><b>Co-founded a peer-to-peer rental marketplace</b> for college campuses out of the UCLA accelerator.</div><div class="body">Pitched angels and VCs and led the campus-by-campus go-to-market. My first time taking a product from idea to pitch.</div><div class="tags"><span class="tag">Two-sided marketplace</span><span class="tag">0&rarr;1</span><span class="tag">Fundraising</span><span class="tag">Go-to-market</span></div><div class="metric">Co-founder, 2017–2018 · Read →</div></a>
-  </div>
-</div></section>
-
-<style>
-.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
-.tag{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line-2);border-radius:6px;padding:4px 9px;background:#fff;white-space:nowrap}
-.case .tags{margin-top:12px}
-</style>
-
-<style>
-.brandline{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--accent);max-width:50ch;line-height:1.45}
-</style>
-
-<section class="contact" id="contact"><div class="wrap">
-  <h2>Have an AI system stuck between demo and production?</h2>
-  <p class="csub">Tell me where it's stuck. If it's a fit, we'll book a working session. If it isn't, I'll tell you that too.</p>
-  <div class="row"><a href="contact.html" class="btn mag">Let's work together →</a><span class="copyemail" id="copy" data-email="n.rios1997@gmail.com">n.rios1997@gmail.com <span class="c">copy</span></span><a href="https://www.linkedin.com/in/nicolas-rios-039038108/" class="lnk" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-</div></section>
-<footer><div class="wrap" style="display:flex;justify-content:space-between;width:100%;max-width:1080px;margin:0 auto;padding:0 36px"><span>NICK RIOS · Engineer · Architect · Builder · Ewa Beach, HI 🌊</span><span>I make AI agents survive production.</span></div></footer>
-
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="studio/base.css">
+<link rel="stylesheet" href="studio/vinyl/vinyl.css">
+<link rel="stylesheet" href="studio/gallery/gallery.css?v=ghost">
+<link rel="stylesheet" href="studio/media.css">
+<link rel="stylesheet" href="studio/hero.css?v=boldonse">
+<link rel="stylesheet" href="studio/about-motion.css">
+<link rel="stylesheet" href="studio/showreel.css?v=ghost">
+<link rel="stylesheet" href="studio/skill-play.css">
+<link rel="stylesheet" href="studio/signoff.css">
+<link rel="stylesheet" href="studio/wordmark.css">
+<link rel="stylesheet" href="studio/montage.css">
+<link rel="stylesheet" href="studio/selection.css?v=ghost">
+<link rel="stylesheet" href="studio/menu.css">
 <script>
-  var ce=document.getElementById('copy');ce.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(ce.dataset.email);ce.querySelector('.c').textContent='copied ✓';});
-  // magnetic CTAs (low strength ~0.2)
-  document.querySelectorAll('.mag').forEach(function(el){
-    el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();el.style.transform='translate('+((e.clientX-r.left-r.width/2)*0.2)+'px,'+((e.clientY-r.top-r.height/2)*0.2-2)+'px)';});
-    el.addEventListener('mouseleave',function(){el.style.transform='';});
-  });
-  // staggered reveal on scroll
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){
-      var sibs=[].slice.call(e.target.parentNode.children).filter(function(n){return n.classList&&n.classList.contains('reveal');});
-      e.target.style.transitionDelay=(Math.max(0,sibs.indexOf(e.target))*70)+'ms';
-      e.target.classList.add('in');io.unobserve(e.target);
-    }
-  });},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-  setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in');});},2000);
-  // nav shadow on scroll
-  var nv=document.querySelector('nav');var ns=function(){nv.classList.toggle('scrolled',window.scrollY>8);};ns();window.addEventListener('scroll',ns,{passive:true});
-  // scroll-spy: highlight the nav link for the section in view
-  var spyLinks={};document.querySelectorAll('.navlinks a[data-spy]').forEach(function(a){spyLinks[a.getAttribute('data-spy')]=a;});
-  var spy=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){for(var k in spyLinks)spyLinks[k].classList.remove('active');var a=spyLinks[e.target.id];if(a){a.classList.add('active');var c=a.parentNode;if(c.scrollWidth>c.clientWidth)c.scrollTo({left:a.offsetLeft-c.clientWidth/2+a.clientWidth/2,behavior:'smooth'});}}
-  });},{rootMargin:'-45% 0px -50% 0px'});
-  ['about','experience','work'].forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el);});
-  // mobile hamburger menu
-  var burger=document.getElementById('burger'),mob=document.getElementById('mobmenu');
-  if(burger&&mob){
-    burger.addEventListener('click',function(){var o=mob.classList.toggle('open');burger.classList.toggle('on',o);burger.setAttribute('aria-expanded',o);});
-    mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');burger.classList.remove('on');burger.setAttribute('aria-expanded','false');});});
-  }
-</script><script src="analytics.js"></script>
+  // Local art direction previews use the same page and interactions.
+  const choices = new URLSearchParams(location.search);
+  for (const [key,values] of Object.entries({
+    portrait:['cut','oil','ink','abstract','original'],
+    reel:['film','cinema','bench'], mark:['fold','orbit']
+  })) document.documentElement.dataset[key] = values.includes(choices.get(key)) ? choices.get(key) : values[0];
+</script>
+</head>
+<body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<symbol id="nv-down" viewBox="0 0 24 24"><path d="M12 1v22M2 13l10 10 10-10"/></symbol>
+<symbol id="nv-mark" viewBox="0 0 70 32"><path fill="currentColor" stroke="none" d="M0 31V1h8l11 16V1h8v30h-7.5L8 14v17zM29 32l9-32h5l-9 32zM45 1h13c13 0 15 15 5.1 19l6.5 11h-9.4l-5.5-10H53v10h-8zm8 7v6h5a3 3 0 1 0 0-6Z"/></symbol>
+</svg>
+
+<section id="studio" aria-label="Interactive room">
+<canvas id="view" aria-label="Drag to look around the room. Scroll or pinch to zoom. Select the monitor to open Nick’s portfolio."></canvas>
+<div class="filmGrain"></div>
+<div id="boot"><span>N/R</span><small>Taking a seat</small></div>
+<div id="hud">
+ <div class="rTop">
+ <button id="enter" aria-label="Enter portfolio"><svg class="icon" viewBox="0 0 70 32"><use href="#nv-mark"/></svg><span>Enter portfolio ↗</span></button>
+ <div class="navslot"><button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.4 8.4 0 1 1 1 7"/></svg></button><button data-guide>Explore <b>+</b></button></div></div>
+ <div id="hint"></div>
+ <div class="rFoot">
+ <div id="guide">Drag to look around <i></i> <span class="wheel">Scroll</span><span class="pinch">Pinch</span> to zoom</div>
+ <div class="controls"><div class="time"><button id="pause" aria-label="Pause time"><svg viewBox="0 0 20 20"><path id="pauseMark" d="M7 4v12M13 4v12"/></svg></button>
+ <button id="local" aria-label="Set current Hawaiian time" title="Current time in Hawaiʻi"><output id="nowTime"></output> <span>HST</span></button>
+ <input id="clock" type="range" min="0" max="1439" value="1020" step="1" aria-label="Time of day"></div>
+ <button data-sound><i class="waves"><i></i><i></i><i></i><i></i><i></i></i><span>Play record</span></button></div>
+ </div>
+</div>
+<div id="label" hidden></div>
+<div id="peek" hidden aria-live="polite">
+ <div><small></small><button id="closePeek" aria-label="Return to desk">×</button></div>
+ <h2></h2><p></p><button id="act"></button>
+</div>
+</section>
+<main id="site" hidden><div id="page">
+<section id="top" aria-label="Nick Rios · Interactive portfolio">
+ <div class="hero-stage">
+  <h1 id="mast">
+   <span><span>Solutions</span> <span>Architect</span> <span>by day</span></span>
+   <span><span>Entrepreneur</span> <span>at heart</span></span>
+   <span><span>Freediver</span> <span>on a good day</span></span>
+  </h1>
+  <canvas id="machine" aria-hidden="true"></canvas>
+  <div class="hero-base">
+   <a href="#experience">I help enterprise teams build,<br>test and deploy AI. ↗</a>
+   <a class="open-machine" href="#spread">Scroll to take it apart <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v21M3 13l9 9 9-9"/></svg></a>
+  </div>
+  <div class="component-view" role="group" aria-label="Explore the accelerator" hidden>
+   <div class="component-controls"></div>
+   <p class="hero-caption">I love building, tinkering, and <span>taking things apart</span> to see how they work.</p>
+  </div>
+ </div>
+</section>
+<section id="reel" aria-label="Project reel"></section>
+<section id="about" aria-label="About Nick">
+ <div class="aboutPin">
+  <h2>How did I go from<br>electronics and circuits<br>to deploying and testing<br>enterprise AI?</h2>
+  <div class="collection">
+   <div class="still deck" data-model="deck"><img src="studio/objects/deck.webp" alt="Red vinyl on a turntable"></div>
+   <div class="still mask" data-model="mask"><img src="studio/objects/mask.webp" alt="Freediving mask"></div>
+   <div class="still board" data-model="board"><img src="studio/objects/board.webp" alt="Circuit board"></div>
+   <div class="still moto" data-model="moto"><img src="studio/objects/moto.webp" alt="Red café racer"></div>
+   <div class="still snap beach"><img src="photos/dogs-sunset.jpg" alt="My dogs at sunset"></div>
+   <div class="still snap dive"><img src="photos/diver-descend.jpg" alt="Diving in the Pacific"></div>
+  </div>
+  <article class="paperNote">
+    <div class="ticketHead">Nick Rios</div>
+    <p>I studied electrical and computer engineering at UCLA. Debugging a circuit meant following a signal until I found where it went wrong.</p>
+    <p>At Talkdesk, I traced calls across apps. Now I help enterprise teams deploy AI. I built Gostly to test what an agent does when an API fails halfway through a task.</p>
+    <p>After hours, I’m usually with my dogs, out freediving, or listening to house music.</p>
+    <div><button id="moreAbout" aria-haspopup="dialog" aria-controls="bioNote">More about me</button></div>
+  </article>
+ </div>
+</section>
+<section id="skills" class="nr-vinyl" aria-labelledby="nv-skills">
+ <div class="nv-heading">
+  <h2 id="nv-skills">Skills</h2>
+  <p id="sp-instructions">Drag or tap a sticker to fill its square.</p>
+ </div>
+ <div id="nrStickers" class="sp-grid" role="group" aria-label="Skill stickers" aria-describedby="sp-instructions">
+  <div class="sp-cell" data-key="cloud" data-tools="AWS, Azure, Google Cloud, Kubernetes, Docker, infrastructure as code, CI/CD">Cloud Architecture + Deployment</div>
+  <div class="sp-cell" data-key="ai" data-tools="RAG, LoRA fine-tuning, GPU training, llama.cpp, LangChain, Langfuse, Python">AI Engineering</div>
+  <div class="sp-cell" data-key="data" data-tools="SQL, Python, data pipelines, schema mapping, validation, redaction">Data / ETL</div>
+  <div class="sp-cell" data-key="integrations" data-tools="REST APIs, webhooks, Salesforce, Zoom, Microsoft Teams, TypeScript">Integrations</div>
+  <div class="sp-cell" data-key="solutions" data-tools="Discovery, technical sales, custom demos, proofs of concept, deployment planning, enablement">Solutions Engineering</div>
+  <div class="sp-cell" data-key="reliability" data-tools="Agent evaluation, integration tests, ephemeral environments, deterministic replay, Rust">Testing + Reliability</div>
+ </div>
+ <div class="sp-feedback" role="status"></div>
+</section>
+
+<section id="work" aria-label="Selected work"></section>
+
+<section id="experience" class="nr-vinyl" aria-labelledby="nv-experience">
+  <div class="nv-heading"><h2 id="nv-experience">Experience</h2><a class="nv-link" href="Nick-Rios-Resume.pdf" download title="Download resume (PDF)">Resume <svg class="nv-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#nv-down"/></svg></a></div>
+  <article>
+    <div class="nv-years">Founder</div>
+    <div><h3>Gostly</h3><p>Product &amp; engineering</p></div>
+    <div>I built Gostly so teams can test apps and AI agents against simulated APIs. They can change a response, rerun a test and see how their software handles a surprise.</div>
+  </article>
+  <article>
+    <div class="nv-years">2022 — Now</div>
+    <div><h3>Tonic.ai</h3><p>Senior Solutions Architect</p></div>
+    <div>I work with enterprise teams from the first architecture call through deployment. I build demos around their workflows and design evaluations to test the parts they’re most concerned about.</div>
+  </article>
+  <article>
+    <div class="nv-years">2021 — 2022</div>
+    <div><h3>Clearbit</h3><p>Senior Technical Support Engineer</p></div>
+    <div>I rebuilt customer integrations and turned recurring fixes into tools and playbooks that cut response and resolution times by at least half.</div>
+  </article>
+  <article>
+    <div class="nv-years">2019 — 2021</div>
+    <div><h3>Talkdesk</h3><p>Integrations / Expert Services Engineer</p></div>
+    <div>I built custom middleware and Salesforce integrations, then shipped real-time sync with Zoom and Microsoft in Talkdesk Callbar.</div>
+  </article>
+  <article>
+    <div class="nv-years">2015 — 2019</div>
+    <div><h3>UCLA</h3></div>
+    <div>B.S. in Electrical &amp; Computer Engineering</div>
+  </article>
+</section>
+
+<footer id="contact" class="signoff" aria-label="Notes, resume and contact">
+  <svg class="sf-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <linearGradient id="sf-steel" x1="0" x2=".2" y1="0" y2="1">
+        <stop stop-color="#373837"/><stop offset=".26" stop-color="#7e807e"/>
+        <stop offset=".4" stop-color="#faf7f1"/><stop offset=".61" stop-color="#aba79d"/><stop offset=".84" stop-color="#3e3e40"/><stop offset="1" stop-color="#0d1012"/>
+      </linearGradient>
+      <linearGradient id="sf-chrome" x1="0" x2="1" y1="0" y2=".2">
+        <stop stop-color="#414343"/><stop offset=".14" stop-color="#efeee6"/><stop offset=".36" stop-color="#9a9e99"/>
+        <stop offset=".51" stop-color="#55595d"/><stop offset=".78" stop-color="#e7eae9"/><stop offset="1" stop-color="#525453"/>
+      </linearGradient>
+      <pattern id="sf-coils" width="27" height="17.5" patternUnits="userSpaceOnUse">
+        <circle cx="21" cy="9" r="3.8" fill="#1a1b0e"/>
+        <path d="M22 10 Q18 6 6 9 Q2 10 4 14" fill="none" stroke="#0a090280" stroke-width="4.5"/>
+        <path d="M21 9 Q18 4.5 6 8 Q2 9 4 13" fill="none" stroke="url(#sf-steel)" stroke-width="4.2" stroke-linecap="round"/>
+      </pattern>
+      <pattern id="sf-bars" width="25" height="28" patternUnits="userSpaceOnUse">
+        <path d="M1 0V28 M9 0V28 M13 0V28 M22 0V28" stroke="currentColor" stroke-width="2"/><path d="M5 0V28 M18 0V28" stroke="currentColor" stroke-width="4"/>
+      </pattern>
+    </defs>
+  </svg>
+  <div class="sf-desk">
+    <div class="sf-object sf-journal">
+      <button type="button" class="sf-piece" aria-pressed="false" aria-label="Peek inside the field notebook">
+        <span class="sf-stack" aria-hidden="true">
+          <span class="sf-leaf sf-paper">
+            <span class="sf-brow">N/R &nbsp; • &nbsp; CONTENTS</span>
+            <strong>On AI agents</strong>
+            <span class="sf-entry">Deterministic replay for agents</span>
+            <span class="sf-entry">Test outcomes, not outputs</span>
+            <span class="sf-entry">Building Gostly in public</span>
+          </span>
+          <span class="sf-cover">
+            <span class="sf-brow">NICK RIOS <span>VOL. 01</span></span>
+            <strong>FIELD<br>NOTES</strong>
+            <svg viewBox="0 0 200 115" class="sf-wave" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35">
+              <g id="sf-lines"><path d="M0 84 C57 84 37 12 99 12 S145 84 200 84"/></g>
+            </svg>
+            <span class="sf-brow sf-tiny">AI / ENGINEERING <svg viewBox="0 0 90 25"><path d="M0 0h90v25H0Z" fill="url(#sf-bars)"/></svg></span>
+          </span>
+          <svg class="sf-spiral" viewBox="0 0 27 280" preserveAspectRatio="none"><rect width="27" height="280" fill="url(#sf-coils)"/></svg>
+        </span>
+      </button>
+      <a class="sf-doc" href="field-notes.html">Field notes <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="sf-object sf-cv">
+      <a class="sf-piece" href="Nick-Rios-Resume.pdf" download aria-label="Download resume (PDF)">
+        <span class="sf-stack" aria-hidden="true">
+          <span class="sf-extra sf-paper">
+            <span class="sf-brow">N/R &nbsp;•&nbsp; 02</span>
+            <strong>Tools</strong>
+            <span>Python<br>TypeScript<br>Rust<br>SQL</span>
+            <span>Docker<br>Kubernetes<br>AWS<br>Azure<br>GCP</span>
+          </span>
+          <span class="sf-letter sf-paper">
+            <span class="sf-brow">RESUME</span>
+            <strong>Nick Rios</strong>
+            <span class="sf-sub">Solutions Architect<br>&amp; Forward-Deployed Engineer</span>
+            <span class="sf-work">Tonic.ai <small>2022 – Now</small></span>
+            <span class="sf-work">Clearbit <small>2021 – 2022</small></span>
+            <span class="sf-work">Talkdesk <small>2019 – 2021</small></span>
+            <span class="sf-brow sf-degree">UCLA &nbsp; / &nbsp; B.S. ECE</span>
+            <svg class="sf-pencil" viewBox="0 0 260 100" fill="none" stroke="var(--rust)" stroke-width="3.2" stroke-linecap="round">
+              <path d="M181 8 C88 -1 -8 34 6 62 S141 97 217 67 S238 -8 88 21"/>
+            </svg>
+          </span>
+          <svg class="sf-clip" viewBox="0 0 40 110" fill="none" stroke-width="4.6" stroke-linecap="round">
+            <path stroke="url(#sf-chrome)" d="M33 26v57c0 24-28 24-28 0V18C5 0 27 0 27 18v59c0 12-15 12-15 0V32"/>
+          </svg>
+        </span>
+      </a>
+      <a class="sf-doc" href="Nick-Rios-Resume.pdf" download title="Download resume (PDF)">Resume <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <h2 class="sf-title"><a href="mailto:n.rios1997@gmail.com">SAY HELLO<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M9 91 89 11M16 11h73v73" stroke="currentColor" stroke-width="18" fill="none"/></svg></a></h2>
+  <div class="sf-row">
+    <a href="mailto:n.rios1997@gmail.com" class="sf-mail">n.rios1997@gmail.com</a>
+    <a href="https://www.linkedin.com/in/nicolas-rios-039038108/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="#about">About me</a>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+</div>
+<header class="siteHead">
+<button id="backRoom" aria-label="Back to room" title="Back to room"><svg class="icon" viewBox="0 0 70 32"><use href="#nv-mark"/></svg></button>
+<div><a class="hello navcta" href="mailto:n.rios1997@gmail.com"><span>Say hello ↗</span><span aria-hidden="true">Get in touch ↗</span></a><button id="tint" aria-label="Light theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24"><path d="M20 14a8.55 8.55 0 1 1-10-10A8.1 8.1 0 0 0 20 14Z"/></svg></button><button id="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</header>
+</main>
+<dialog id="bioNote" aria-labelledby="bioHeading">
+  <form method="dialog"><span>Nick Rios</span><button aria-label="Close profile" autofocus>×</button></form>
+  <article>
+    <h2 id="bioHeading">Following the signal.</h2>
+    <p>If you answered a call in Talkdesk, how did Microsoft Teams know you were busy? I worked on the connections between those systems. A single missed event could leave you on a call in one app and available in another.</p>
+    <p>At Clearbit, I helped customers untangle integrations. As a solutions architect at Tonic.ai, I work with enterprise teams from the first architecture conversation through deployment.</p>
+    <p>With AI, I’m especially interested in what happens after a demo goes well. If a tool times out after it’s already placed an order, will the agent try again and order twice? That’s the kind of question I built Gostly to test.</p>
+    <div class="bioFilm"><button data-photo="4" aria-label="Open beach photos" aria-haspopup="dialog"><img loading="lazy" src="photos/dogs-beach.jpg" alt="My dogs at the beach"></button><button data-photo="0" aria-label="Open diving photos" aria-haspopup="dialog"><img loading="lazy" src="photos/freedivers.jpg" alt="Freediving off Oʻahu"></button></div>
+    <p>Give me a free day and I’ll probably spend it near the water, fishing, freediving, or taking the dogs out. I also love science fiction, house music, and getting lost in a city I’ve never been to.</p>
+  </article>
+</dialog>
+<dialog id="photographs" aria-label="Nick’s photos">
+ <button id="photoDone" aria-label="Close photo">×</button>
+ <figure><img alt=""><figcaption></figcaption></figure>
+ <div><button id="photoBack" aria-label="Previous photo">←</button><output></output><button id="photoNext" aria-label="Next photo">→</button></div>
+</dialog>
+<dialog id="choices" aria-label="Navigation"><div><span id="choiceHeading">Explore</span><button id="closeChoice" aria-label="Close">×</button></div><section></section></dialog>
+<audio loop src="studio/sound/loop.mp3" preload="none" id="sound"></audio>
+<noscript><p class="nojs">Nick Rios · Solutions architect and forward-deployed AI engineer<br><a href="Nick-Rios-Resume.pdf" download title="Download resume (PDF)">Resume</a> · <a href="projects.html">Projects</a> · <a href="field-notes.html">Field notes</a> · <a href="mailto:n.rios1997@gmail.com">Contact</a></p></noscript>
+<script src="studio/three/three.min.js"></script>
+<script src="studio/gallery/gallery.js?v=ghost"></script>
+<script src="studio/js/kit.js"></script>
+<script src="studio/js/seat.js"></script>
+<script src="studio/js/world.js"></script>
+<script src="studio/js/props.js"></script>
+<script src="studio/js/shelf.js"></script>
+<script src="studio/js/stereo.js"></script>
+<script src="studio/js/display.js"></script>
+<script src="studio/js/skill-infra.js"></script>
+<script src="studio/js/skill-ai.js"></script>
+<script src="studio/js/skill-customer.js"></script>
+<script src="studio/skill-play.js"></script>
+<script src="studio/media.js"></script>
+<script src="studio/accelerator.js"></script>
+<script src="studio/hero.js?v=boldonse"></script>
+<script src="studio/about-motion.js"></script>
+<script src="studio/js/dive-mask.js"></script>
+<script src="studio/js/circuit-board.js"></script>
+<script src="studio/js/about-objects.js"></script>
+<script src="studio/showreel.js?v=ghost"></script>
+<script src="studio/signoff.js"></script>
+<script src="studio/wordmark.js"></script>
+<script src="studio/montage.js?v=ghost"></script>
+<script src="studio/selection.js?v=ghost"></script>
+<script src="studio/menu.js"></script>
+<script src="studio/js/studio.js"></script>
 </body></html>

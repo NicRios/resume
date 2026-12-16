@@ -24,36 +24,44 @@
   .fnnote{margin-top:20px;font-family:var(--mono);font-size:12px;color:var(--muted)}.fnnote b{color:var(--ink)}
   @media(max-width:840px){.fntop,.fngrid{grid-template-columns:1fr}}
 </style>
-</head><body>
-<nav><div class="wrap"><a class="logo" href="index.html">NICK <b>RIOS</b></a><div class="navlinks"><a href="index.html#about">About</a><a href="index.html#work">Work</a><a href="field-notes.html">Field Notes</a></div></div></nav>
+<link rel="stylesheet" media="screen" href="studio/wordmark.css">
+<link rel="stylesheet" media="screen" href="studio/support.css">
+</head><body class="notes-page">
+<nav aria-label="Portfolio"><div class="wrap">
+  <a class="logo" href="index.html#top" aria-label="Nick Rios home"><span>NR</span></a>
+  <div class="navlinks"><a href="index.html#about">About</a><a href="projects.html">Work</a><a href="field-notes.html" aria-current="page">Field notes</a><a href="mailto:n.rios1997@gmail.com">Contact</a></div>
+</div></nav>
 
 <div class="artwrap wide">
   <header class="arthead">
-    <a class="back" href="index.html">← Home</a>
-    <div class="cat">Field Notes · the newsletter</div>
+    <h1 class="arttitle">Field notes<img class="desk-art" src="studio/objects/lamp.webp" alt="" width="150"></h1>
     <div class="fntop">
-      <div><h2 id="subscribe">Notes on deploying AI agents into the real world.</h2><p class="fnlead">Agent skills you can copy and lessons learned the hard way, from a forward-deployed engineer who ships from Hawaii. Written for the people who actually have to put agents into production.</p></div>
-      <form class="subform" id="subform"><label>Get Field Notes in your inbox</label><div class="row"><input type="email" id="subem" placeholder="you@company.com" aria-label="email" required><button class="btn2" type="submit">Subscribe</button></div><span class="fine">Every couple of weeks or so. No spam, unsubscribe anytime.</span></form>
+      <div><h2 id="subscribe">Notes on deploying AI agents into the real world.</h2><p class="fnlead">Agent skills you can copy and lessons learned the hard way, from a forward-deployed engineer. Written for the people who actually have to put agents into production.</p></div>
+      <form class="subform" id="subform"><label for="subem">Get Field Notes in your inbox</label><div class="row"><input type="email" id="subem" placeholder="you@company.com" aria-label="email" required><button class="btn2" type="submit">Subscribe</button></div><span class="fine">Every couple of weeks or so. No spam, unsubscribe anytime.</span></form>
     </div>
   </header>
 
   <section style="padding:0;border:none">
   <div class="fngrid">
-    <a class="fncard reveal" href="notes/redaction-floor.html"><div class="meta"><span class="badge">Skill</span><span class="mat">Evergreen</span></div><div class="fnt">redaction-floor</div><p>An agent skill that enforces a PII redaction floor before any LLM call, with "Use when / Never skip when" guidance and the data leak it prevents.</p><span class="fnl">Copy the skill →</span></a>
-    <a class="fncard reveal" href="notes/deterministic-replay.html"><div class="meta"><span class="badge essay">Essay</span><span class="mat">Budding</span></div><div class="fnt">Deterministic replay for agents</div><p>How to make a non-deterministic system testable: capture-and-replay, verbatim vs redacted, and what it buys you in CI.</p><span class="fnl">Read →</span></a>
-    <a class="fncard reveal" href="notes/test-outcomes.html"><div class="meta"><span class="badge til">TIL</span><span class="mat">Seedling</span></div><div class="fnt">Test outcomes, not outputs</div><p>The one-line litmus that kills most useless agent tests: would it still pass against a broken implementation?</p><span class="fnl">Read →</span></a>
-    <a class="fncard reveal" href="notes/building-gostly.html"><div class="meta"><span class="badge log">Log</span><span class="mat">Budding</span></div><div class="fnt">Building Gostly in public</div><p>What shipped, the hard call I made, and one number — every month.</p><span class="fnl">Follow along →</span></a>
+    <a class="fncard reveal" href="notes/redaction-floor.html"><img class="cover" src="studio/gallery/data.webp" alt="" width="230" height="163">
+    <div class="meta"><span class="badge">Skill</span><span class="mat">Evergreen</span></div><div class="fnt">redaction-floor</div><p>An agent skill that enforces a PII redaction floor before any LLM call, with "Use when / Never skip when" guidance and the data leak it prevents.</p><span class="fnl">Copy the skill →</span></a>
+    <a class="fncard reveal" href="notes/deterministic-replay.html"><img class="cover" src="studio/gallery/gostly-logo.webp" alt="" width="230" height="163">
+    <div class="meta"><span class="badge essay">Essay</span><span class="mat">Budding</span></div><div class="fnt">Deterministic replay for agents</div><p>How to make a non-deterministic system testable: capture-and-replay, verbatim vs redacted, and what it buys you in CI.</p><span class="fnl">Read →</span></a>
+    <a class="fncard reveal" href="notes/test-outcomes.html"><img class="cover" src="studio/gallery/bench.webp" alt="" width="230" height="163">
+    <div class="meta"><span class="badge til">TIL</span><span class="mat">Seedling</span></div><div class="fnt">Test outcomes, not outputs</div><p>The one-line litmus that kills most useless agent tests: would it still pass against a broken implementation?</p><span class="fnl">Read →</span></a>
+    <a class="fncard reveal" href="notes/building-gostly.html"><img class="cover" src="studio/gallery/stack.webp" alt="" width="230" height="163">
+    <div class="meta"><span class="badge log">Log</span><span class="mat">Budding</span></div><div class="fnt">Building Gostly in public</div><p>What shipped, the hard call I made, and one number — every month.</p><span class="fnl">Follow along →</span></a>
   </div>
   <div class="fnnote">Four formats: <b>Skills</b> (copy-pasteable agent recipes) · <b>Notes / TIL</b> (quick) · <b>Essays</b> (the deep takes) · <b>Logs</b> (building Gostly in public).</div>
   </section>
 
   <div class="nextrow">
-    <a href="index.html#work">← See the work</a>
-    <a href="contact.html">Let's work together →</a>
+    <a href="projects.html">← See the work</a>
+    <a href="mailto:n.rios1997@gmail.com">Let's work together →</a>
   </div>
 </div>
 
-<footer><div class="wrap"><span>NICK RIOS · Field Notes 🌊</span><span>Deploying AI agents into the real world.</span></div></footer>
+<footer><div class="wrap"><span>NICK RIOS · Field Notes</span><span>Deploying AI agents into the real world.</span></div></footer>
 <script src="sub.js"></script>
 <script>
   var sf=document.getElementById('subform');
@@ -74,5 +82,7 @@
     sf.innerHTML='<div class="subok">Thanks &mdash; you\'re on the list. Field Notes will land in your inbox.</div>';
   });
 </script>
+<script src="studio/wordmark.js"></script>
+<script>if(window.nrMark) window.nrMark(document.querySelector('.logo'));</script>
 <script src="analytics.js"></script>
 </body></html>

@@ -1,0 +1,97 @@
+/* Shared studio pages. */
+@font-face{font-family:Anton;src:url('assets/Anton.ttf');font-display:swap}
+@font-face{font-family:'Inter Tight';src:url('assets/InterTight.ttf');font-weight:100 900;font-display:swap}
+:root{--floor:#090908;--ivory:#fffaf0;--lime:#e6f451;--gutter:clamp(20px,4.5vw,110px);--face:'Inter Tight',Arial,sans-serif;--label:ui-monospace,Menlo,monospace;--ease:cubic-bezier(.21,.84,.17,1);scroll-padding-top:108px}
+body{
+ background:var(--floor);
+ --paper:var(--floor);--paper-2:#1c1c19;--ink:var(--ivory);--ink-2:#e3dfd7;--muted:#bbb8b0;--faint:#acaba4;
+ --accent:var(--lime);--accent-soft:#22231b;--line:#393935;--line-2:#494844;--mono:var(--label);--serif:var(--face);--sans:var(--face);
+ font-size:clamp(16px,1.32vw,22px);line-height:1.4;animation:none
+}
+:focus-visible{outline:3px solid #ff632f;outline-offset:5px}
+nav{position:sticky;top:0;z-index:9;color:var(--ivory);background:var(--floor);border:0}
+nav .wrap,.wrap,.artwrap.wide{max-width:1920px;margin:auto;padding:0 var(--gutter)}
+nav .wrap{height:clamp(70px,7.5vw,126px);display:flex;align-items:center;justify-content:space-between}
+nav .logo{display:block;width:clamp(44px,5vw,84px);color:inherit;text-decoration:none;font:900 22px var(--face)}
+.logo:has(svg) span{display:none}
+nav .navlinks{display:flex;gap:clamp(14px,2.3vw,42px);align-items:center;color:inherit;font:650 clamp(12px,1.14vw,19px)/1.2 var(--label);letter-spacing:-.04em}
+nav .navlinks a{display:block;padding:12px 0;color:inherit;text-decoration:none}
+nav .navlinks a:after{bottom:6px}
+nav .navlinks a[aria-current],nav .navlinks a:hover,.logo:hover{color:var(--lime)}
+nav .navlinks a:last-child{background:var(--ivory);color:var(--floor);padding:.91em 1.28em}
+nav .navlinks a:last-child:after{display:none}
+nav .navlinks a:last-child:hover,nav .navlinks a:last-child[aria-current]{background:var(--lime)}
+nav.scrolled{box-shadow:0 1px 0 var(--line)}
+.arthead{padding:clamp(36px,5vw,84px) 0}
+.arttitle{font:400 clamp(46px,6.4vw,92px)/1.05 Anton,Impact,sans-serif;letter-spacing:-.018em;text-transform:uppercase;text-wrap:balance}
+.dek{font:510 clamp(19px,2vw,30px)/1.34 var(--face);letter-spacing:-.018em;text-wrap:pretty}
+.reveal{opacity:1;transform:none;transition-delay:0s!important}
+.nextrow{border-color:var(--line);padding-top:1.5em}
+.nextrow a{font-size:clamp(13px,1.18vw,19px);font-weight:650}
+.nextrow a:hover{color:var(--ink)}
+footer{margin-top:clamp(40px,6vw,110px);font-size:clamp(12px,1.1vw,17px)}
+.art h3{font:700 clamp(30px,3.6vw,67px)/1.03 var(--face);letter-spacing:-.035em;margin-top:1.6em}
+.art p,.art li{font-size:clamp(17px,1.38vw,21px);line-height:1.55}
+.art>ul{max-width:78ch}
+input::placeholder{color:#989890}
+.subform input{min-width:0;color:var(--ink);background:transparent;border:0;border-radius:0;border-bottom:1px solid #676761;font:530 clamp(16px,1.42vw,22px) var(--face);padding:.72em 0}
+.subform label,.fnnote{font:560 clamp(12px,1.1vw,17px)/1.45 var(--label);letter-spacing:-.02em}
+.subform .btn2{color:var(--floor);background:var(--lime);padding:1em 1.6em;border-radius:0;font:700 clamp(14px,1.24vw,21px)/1.1 var(--label);box-shadow:none}
+.subform .btn2:hover{background:var(--ivory)}
+.subok{background:none;border:0;padding:0;font-size:1em}
+.cferr{color:#ff8874;font-size:15px}
+/* The index carries the desk lamp and the project artwork into the reading room. */
+.notes-page .arttitle{position:relative;font-size:min(16.4vw,313px);line-height:1}
+.desk-art{position:absolute;right:.1em;top:-.18em;width:1.21em;transform:rotate(15deg);pointer-events:none;filter:drop-shadow(8px 15px 10px #0008)}
+.fntop{margin:clamp(36px,4vw,76px) 0 0;grid-template-columns:1.25fr 1fr;gap:8vw}
+.fntop h2{font-size:clamp(24px,2.9vw,53px);font-weight:700;letter-spacing:-.035em;line-height:1.03;text-wrap:balance}
+.fnlead,.fncard p{font-size:clamp(16px,1.32vw,23px)}
+.subform .fine{font-size:clamp(11px,.96vw,16px)}
+.subform .row{gap:1em}
+.fngrid{display:block}
+.fncard{display:grid;position:relative;grid-template-columns:15% 1fr auto;align-items:center;column-gap:3vw;row-gap:.45em;padding:1.55em 0;border:0;border-top:1px solid var(--line-2);border-radius:0;background:none}
+.fncard .cover{grid-row:1/4;display:block;width:100%;height:auto;aspect-ratio:1.41;object-fit:cover;transition:transform .5s var(--ease)}
+.fncard .meta{margin:0}
+.fncard .badge,.fncard .mat,.fncard .fnl{font-size:clamp(12px,1vw,17px)}
+.fncard .badge{padding:0;background:none;color:var(--lime)}
+.fncard .fnt,.fncard p{grid-column:2}
+.fncard .fnt{font-weight:700;font-size:clamp(26px,3vw,57px);line-height:1.09;letter-spacing:-.033em;margin:0}
+.fncard p{line-height:1.42;max-width:65ch}
+.fncard .fnl{grid-column:3;grid-row:1/4;margin:0}
+a.fncard:hover{transform:none;box-shadow:none}
+.fncard:is(:hover,:focus-visible) .cover{transform:rotate(-5deg) scale(1.11)}
+.fncard:is(:hover,:focus-visible) .fnt{color:var(--lime)}
+.fnnote{max-width:84ch}
+/* Long reads */
+.entry-page .artwrap{max-width:890px}
+.entry-page .arthead{padding-bottom:1em}
+.entry-page .art .kvc,.entry-page .art .callout,.entry-page .codeblock{background:var(--paper-2);border-color:var(--line);border-radius:0}
+.entry-page .kvc .v,.entry-page .callout p{font-size:1em}
+.entry-page .art blockquote{font-size:clamp(22px,2.1vw,34px);line-height:1.35}
+.entry-page .codeblock .bar{border-color:var(--line-2);color:var(--muted)}
+.entry-page .codeblock .copy{background:var(--accent);border:0;border-radius:0;color:var(--floor);padding:10px 16px;font-size:13px}
+.entry-page .codeblock code{color:var(--ivory);background:none}
+.entry-page .codeblock .kw{color:var(--lime)}
+.entry-page .codeblock .cm{color:var(--faint)}
+@media(max-width:900px){
+ .fntop{grid-template-columns:1fr;gap:2.3em}
+ .fntop .fnlead{max-width:55ch}
+ .fncard{grid-template-columns:22% 1fr}
+ .fncard .fnl{grid-column:2;grid-row:4}
+}
+@media(max-width:600px){
+ nav .navlinks{font-size:clamp(10px,2.97vw,14px);gap:3.1vw}
+ nav .navlinks a:last-child{padding:.85em 1em}
+ .subform .row{gap:.6em}
+ .subform .btn2{padding:.98em .9em}
+ .fncard{grid-template-columns:24% 1fr;column-gap:5vw}
+ .fncard .cover{grid-row:1/3;aspect-ratio:1}
+ .fncard p,.fncard .fnl{grid-column:1/-1;margin-top:.5em}
+ .fncard .fnt{font-size:6.2vw}
+ .desk-art{right:.02em}
+ .entry-page .arttitle{font-size:11vw}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}

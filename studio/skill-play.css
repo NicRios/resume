@@ -1,0 +1,53 @@
+/* The sticker sheet runs to the edges of the monitor. */
+#skills.nr-vinyl{padding:clamp(72px,6.1vw,135px) 0 0;background:#080807;color:#fffdf5}
+#skills .nv-heading{display:flex;align-items:center;justify-content:flex-start;gap:clamp(18px,2.5vw,58px);margin:0 var(--edge) clamp(22px,2.2vw,46px)}
+#skills h2{font:400 clamp(58px,6.7vw,156px)/1.02 Anton;text-transform:uppercase;letter-spacing:-.025em}
+#sp-instructions{font:600 clamp(14px,1.04vw,22px)/1.3 var(--mono);letter-spacing:-.042em}
+#sp-instructions{color:#cbc9c2}
+#nrStickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));isolation:isolate;background:#070707;--line:1px dashed #ffffff45;border-top:var(--line)}
+.sp-cell{position:relative;aspect-ratio:1/1;min-width:0;border-bottom:var(--line);border-right:var(--line);isolation:isolate}
+.sp-cell.held{z-index:5}
+.sp-fill{position:absolute;inset:0;background:#f2f2ef;color:#111;overflow:hidden;clip-path:circle(0% at 70% 19%);transition:clip-path .36s var(--ease)}
+.sp-fill::after{content:"";position:absolute;inset:0;opacity:.21;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg width='163' height='163' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.46' d='M0 0h163v163H0z'/%3E%3C/svg%3E")}
+.sp-cell.filled .sp-fill{clip-path:circle(116% at 70% 19%);transition:clip-path .68s cubic-bezier(.22,.78,.23,1) .2s}
+.sp-art{display:block;width:100%;height:100%;transform:scale(1.14);transform-origin:70% 19%;transition:transform .8s var(--ease);letter-spacing:0}
+.filled .sp-art{transform:none;transition-delay:.2s}
+.sp-cell:not(.filled) .sp-art *,.sp-cell:not(.sp-visible) .sp-art *{animation-play-state:paused!important}
+#nrStickers .sp-slot,#nrStickers .sp-piece{position:absolute;width:56%;height:auto;aspect-ratio:16/9;top:6%;left:39%;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sp-slot{transform:rotate(var(--angle));fill:#ffffff04;stroke:#fff4;stroke-width:1.6;stroke-linejoin:round;transition:opacity .24s}
+.sp-slot text{font:400 48px Anton;stroke:none;fill:#fff3;letter-spacing:.015em}
+.sp-cell.hot .sp-slot{fill:#e2f14b19;stroke:#e2f14b}
+.sp-cell.hot .sp-slot text{fill:#e2f14b}
+.sp-cell.filled .sp-slot{opacity:0}
+#nrStickers .sp-piece{width:62%;left:17%;top:49%;cursor:grab;transition:top .43s var(--ease),left .43s var(--ease),transform .43s var(--ease),width .43s var(--ease)}
+#nrStickers .sp-piece:focus-visible{outline:3px dashed #ff502d;outline-offset:5px}
+#nrStickers .filled .sp-piece{top:6%;left:39%;width:56%;cursor:pointer;touch-action:pan-y pinch-zoom}
+.sp-paper{display:block;width:100%;height:100%;overflow:visible;stroke-linejoin:round;transform:rotate(var(--tilt));filter:drop-shadow(0 3px 2px #0006);transition:transform .43s cubic-bezier(.22,.88,.3,1.22),filter .35s}
+.sp-paper text{font-family:Anton,sans-serif;letter-spacing:-.015em;fill:#141415}
+.filled .sp-paper{transform:rotate(var(--angle));filter:drop-shadow(0 1px 1px #0003)}
+@media(hover:hover){
+ #nrStickers .sp-cell:not(.filled) .sp-piece:hover .sp-paper{transform:translateY(-7%) rotate(calc(.45 * var(--tilt))) scale(1.06);filter:drop-shadow(0 12px 8px #000c)}
+ #nrStickers .filled .sp-piece:hover .sp-paper{filter:drop-shadow(0 4px 3px #0004)}
+}
+#nrStickers .held .sp-piece{cursor:grabbing;transition:none}
+#nrStickers .held .sp-piece .sp-paper{transform:scale(1.07) rotate(-3deg);filter:drop-shadow(0 14px 8px #0009)}
+#nrStickers .held.hot .sp-piece .sp-paper{transform:scale(.9) rotate(var(--angle))}
+.sp-feedback{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(max-width:800px){
+ #nrStickers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #skills .nv-heading{flex-wrap:wrap;gap:16px}
+ #sp-instructions{order:3;width:100%;font-size:13px}
+}
+@media(max-width:530px){
+ #skills .nv-heading{margin-inline:4.5vw;row-gap:13px}
+ #skills h2{font-size:clamp(38px,11vw,54px)}
+ #nrStickers .sp-slot,#nrStickers .filled .sp-piece{width:65%;left:31%;top:5%}
+ #nrStickers [data-key="ai"] .sp-slot,#nrStickers [data-key="ai"].filled .sp-piece{left:35%;width:61%;top:4%}
+ #nrStickers .sp-piece{width:76%;left:11%;top:49%}
+ #nrStickers .sp-cell:nth-child(5) .sp-art{transform-origin:0 40%;scale:.9;translate:0 9%}
+}
+@media(prefers-reduced-motion:reduce){
+ #skills *,#skills *::after{animation:none!important;transition:none!important}
+ #nrStickers .sp-piece .sp-paper{transform:none!important}
+ .sp-slot{transform:none}
+}

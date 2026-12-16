@@ -1,0 +1,52 @@
+/* One viewport to gather the objects. The final fifth is still. */
+@media (prefers-reduced-motion:no-preference) {
+  #about{height:200svh}
+  .aboutPin{perspective:clamp(520px,47vw,860px);overflow:clip}
+  .aboutPin h2{opacity:1;transform:none}
+  .aboutPin h2 span{opacity:clamp(.2,calc(.2 + (var(--lit,0) - var(--word)) * .4),1)}
+
+  /* The slip turns edge-on over the backdrop, then flattens as it lands. */
+  .aboutPin .paperNote{
+    --fold:1;
+    translate:-50% -50%;
+    rotate:none;
+    transform:translate3d(calc(156vw * var(--fold)),calc(-8svh * var(--fold)),0)
+      scale(calc(1 + 2 * var(--fold)))
+      rotate(calc(-2deg - 23deg * var(--fold)))
+      rotateX(calc(30deg * var(--fold)))
+      rotateY(calc(2deg + 58deg * var(--fold)))
+      skewX(calc(14deg * var(--fold)));
+  }
+
+  /* Distances are relative to each object's resting spot. Keep the
+     individual scale property free for the existing hover effects. */
+  .aboutPin .collection{--flight:1;--spin:200deg;--zoom:1.5}
+  .aboutPin .still{
+    translate:calc(-50% + var(--dx) * var(--flight)) calc(-50% + var(--dy) * var(--flight));
+    rotate:calc(var(--r) + var(--spin) * var(--direction,1) * var(--flight));
+  }
+  .aboutPin .still[data-model]{transform:scale(calc(1 + var(--zoom) * var(--flight)))}
+  .aboutPin[data-flying] :is(.still,.paperNote){pointer-events:none}
+  .aboutPin .deck {--dx:-82vw;--dy:123svh}
+  .aboutPin .board{--dx:37vw;--dy:-224svh}
+  .aboutPin .moto {--dx:45vw;--dy:172svh;--direction:-1}
+  .aboutPin .mask {--dx:-34vw;--dy:223svh;--direction:-1}
+  .aboutPin .beach{--dx:-112vw;--dy:55svh;--direction:-.38}
+  .aboutPin .dive {--dx:108vw;--dy:-72svh;--direction:.38}
+}
+
+@media (prefers-reduced-motion:no-preference) and (orientation:portrait) {
+  .aboutPin h2{font-size:9.5vw}
+  .aboutPin .collection{--spin:155deg;--zoom:1.15}
+  .aboutPin .deck {--dx:-100vw;--dy:85svh}
+  .aboutPin .board{--dx:30vw;--dy:-173svh}
+  .aboutPin .moto {--dx:75vw;--dy:82svh}
+  .aboutPin .mask {--dx:-29vw;--dy:172svh}
+  .aboutPin .paperNote{
+    transform:translate3d(calc(152vw * var(--fold)),calc(28svh * var(--fold)),0)
+      scale(calc(1 + var(--fold)))
+      rotate(calc(-2deg - 18deg * var(--fold)))
+      rotateX(calc(20deg * var(--fold)))
+      rotateY(calc(2deg + 44deg * var(--fold)));
+  }
+}

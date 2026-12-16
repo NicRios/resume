@@ -13,17 +13,19 @@ posthog.init('phc_mDoVfum83QvM9avD57d2LCQpPJqhM9bumbKqkcLMkj6a',{
   document.addEventListener('click',function(e){
     var a=e.target.closest('a,button'); if(!a) return;
     var href=a.getAttribute('href')||'';
-    if(a.classList.contains('navcta')||a.classList.contains('mm-cta')||(/contact\.html/.test(href)&&/work together/i.test(a.textContent||'')))
+    if(a.classList.contains('navcta')||a.classList.contains('mm-cta')||(href.startsWith('mailto:')&&/work together/i.test(a.textContent||'')))
       posthog.capture('cta_lets_work_together_click',{location:a.className||'cta'});
-    if(/resume\.html/.test(href)) posthog.capture('resume_open');
+    if(/Nick-Rios-Resume\.pdf$/.test(href)) posthog.capture('resume_download');
     if(/linkedin\.com/.test(href)) posthog.capture('linkedin_click');
     var card=e.target.closest('a.case'); if(card) posthog.capture('case_study_click',{project:txt(card.querySelector('.ch'))});
     var note=e.target.closest('a.fncard'); if(note) posthog.capture('field_note_click',{note:txt(note.querySelector('.fnt'))});
   },true);
   function onSubmit(id,ev){var f=document.getElementById(id); if(f) f.addEventListener('submit',function(){posthog.capture(ev);});}
   onSubmit('subform','newsletter_subscribe_submit');
-  onSubmit('cform','contact_form_submit');
+  window.addEventListener('nrProject',function(e){
+    var project=window.nrCases.find(function(p){return p.id===e.detail.id;});
+    if(project) posthog.capture('case_study_click',{project:project.title});
+  });
   var copy=document.getElementById('copy')||document.getElementById('copyem');
   if(copy) copy.addEventListener('click',function(){posthog.capture('email_copy');});
-  var printb=document.querySelector('.printbtn'); if(printb) printb.addEventListener('click',function(){posthog.capture('resume_print_pdf');});
 })();

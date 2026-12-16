@@ -1,0 +1,41 @@
+/* Full-width reel. The cuts, including the overshoot on each landing,
+   are composed to the edges of each format. No separate backing plate. */
+#reel.montage{height:100svh;background:#100d13;color:white;overflow:hidden}
+.stack-cut,.film-player,.film-player video{position:absolute;inset:0;display:block;width:100%;height:100%}
+.film-player video{object-fit:cover}
+.stack-cut{--accent:#e6f451;font:620 clamp(13px,1.14vw,19px) var(--mono);letter-spacing:-.035em}
+.cut-deck{
+ position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;
+ gap:1.35em;padding:40px var(--gutter,var(--edge)) max(9px,env(safe-area-inset-bottom));line-height:1;
+ color:white;background:linear-gradient(transparent,#000c 50%,#000e);
+ opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .24s,transform .24s var(--ease)
+}
+.stack-cut:is(.show-controls,.paused) .cut-deck,.cut-deck:hover,.cut-deck:has(:focus-visible){
+ opacity:1;pointer-events:auto;transform:none
+}
+.cut-deck button{white-space:nowrap;min-height:44px;text-align:left;letter-spacing:inherit}
+.cut-deck button:hover,.cut-deck button:focus-visible{color:var(--accent)}
+.pause-cut{min-width:44px;font:800 1.25em Arial}
+.open-scene{min-width:21ch}
+.cut-time{flex:1;height:44px;display:grid;align-items:center;min-width:3em}
+.cut-time input{
+ margin:0;cursor:ew-resize;appearance:none;height:44px;width:100%;min-width:0;
+ background:linear-gradient(to right,var(--accent) var(--progress),#fff8 var(--progress)) center/100% 2px no-repeat
+}
+.cut-time input::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.cut-time input::-moz-range-thumb{width:11px;height:11px;background:var(--accent);border:0}
+.clock-cut{font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+ .cut-deck{font-size:12px;flex-wrap:wrap;gap:0;padding-top:22px}
+ .clock-cut{display:none}
+ .cut-sound{margin-left:auto}
+ .cut-time{order:-1;flex:1 0 100%}
+ .open-scene{min-width:0}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .cut-deck{font-size:12px;flex-wrap:nowrap;gap:1em}
+ .cut-time{order:0;flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .cut-deck{transition:none;transform:none}
+}
