@@ -2,6 +2,7 @@
 @font-face{font-family:Boldonse;src:url('assets/Boldonse-Regular.ttf') format('truetype');font-display:swap}
 #site #top{height:100svh;overflow:visible}
 #site #top.has-machine{height:230svh}
+.hero-pin{height:100%}
 .hero-stage{
   position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;
   --caption:clamp(12px,1.02vw,19px);
@@ -70,6 +71,13 @@
  .open-machine{align-self:flex-end}
  .hero-caption{font-size:min(5.6vw,3.3svh)}
  .hero-caption span{display:block}
+}
+/* Pin just the top edge until the reel covers the entire phone hero.
+   The full stage still measures 100svh and the scroll distances stay intact. */
+@media(max-aspect-ratio:4/5) and (prefers-reduced-motion:no-preference){
+ [data-reel=film] .has-machine .hero-pin{position:sticky;top:0;height:0}
+ [data-reel=film] .has-machine .hero-pin .hero-stage{position:relative}
+ #reel.montage{z-index:1}
 }
 @media(max-height:510px){
  .hero-stage{--caption:11px;--bottom:12px}

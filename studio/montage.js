@@ -44,7 +44,7 @@ function load(preload='auto'){
  pendingTime=pendingTime??video.currentTime;
  source=next;
  video.muted=true;
- video.src=next+'.mp4?v=ghost';
+ video.src=next+'.mp4?v='+(tall.matches?'overlap1':'ghost');
 }
 video.addEventListener('loadedmetadata',()=>{
  if(pendingTime>0)video.currentTime=pendingTime;
