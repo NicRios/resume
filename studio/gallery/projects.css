@@ -14,9 +14,12 @@ nav .navlinks{font-size:clamp(12px,1vw,19px)}
 .project-end a{display:flex;align-items:center;min-height:44px}
 .project-end a:hover{text-decoration:underline;text-underline-offset:.28em}
 @media(max-width:760px){
+  nav .logo,nav .navlinks a{display:flex;align-items:center;min-height:44px}
   .nrWorkHeader{align-items:flex-start;padding-bottom:4px;gap:15px}
   #nrWorkLabel{font-size:min(18vw,104px)}
   .nrLayouts{margin-bottom:0}
+  .nrLayouts button,.nrFilters button{min-width:44px}
+  .nrFilters button{justify-content:center}
   .nrFilters{padding-top:2px;max-width:none}
 }
 @media(max-width:550px){

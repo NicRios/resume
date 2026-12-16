@@ -16,13 +16,15 @@
   reliability:{accent:'#d5ed39',tilt:10,angle:-4,d:'M8 62H24V21H193V38H220V8H281V29H308V112H289V158H154V170H20V121H8Z',
    lines:[[31,84,162,61,'TESTING'],[27,145,247,57,'+ RELIABILITY']],icon:[204,4,90]}
  };
+ const directions='Tap a sticker or outline, or drag it up.';
+ hint.textContent=directions;
  let drag=null;
  function sticker(key){
   const {d,lines,icon:[x,y,w],turn=0}=design[key];
   const id='paper-'+key;
-  return `<svg class="sp-slot" viewBox="0 0 320 180" aria-hidden="true">
-   <path d="${d}"/><text x="156" y="109" text-anchor="middle">DROP HERE</text></svg>
-   <button class="sp-piece" type="button" aria-pressed="false"><svg class="sp-paper" viewBox="0 0 320 180" aria-hidden="true">
+  return `<label class="sp-slot" for="sticker-${key}" aria-hidden="true"><svg viewBox="0 0 320 180">
+   <path d="${d}"/><text x="156" y="109" text-anchor="middle">DROP HERE</text></svg></label>
+   <button class="sp-piece" id="sticker-${key}" type="button" aria-pressed="false"><svg class="sp-paper" viewBox="0 0 320 180" aria-hidden="true">
    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".6">
     <stop stop-color="#fffefa"/><stop offset=".29" stop-color="#edece8"/><stop offset=".34" stop-color="#fcfcf9"/>
     <stop offset=".68" stop-color="#f5f4ee"/><stop offset="1" stop-color="#e6e4dd"/>
@@ -51,29 +53,42 @@
   btn.setAttribute('aria-description',cell.dataset.tools);
   const card={cell,btn,name};
   watch.observe(cell);
+  slot.onpointerdown=()=>{if(!drag)card.suppress=false};
   btn.onpointerdown=e=>{
-   if(e.button!==0||!e.isPrimary||drag||cell.classList.contains('filled'))return;
+   if(e.button!==0||!e.isPrimary||drag)return;
+   card.suppress=false;
+   if(cell.classList.contains('filled'))return;
    const rect=btn.getBoundingClientRect();
+   const target=slot.getBoundingClientRect();
    btn.setPointerCapture(e.pointerId);
-   drag={card,id:e.pointerId,x:e.clientX,y:e.clientY,midX:rect.x+rect.width/2,midY:rect.y+rect.height/2}
+   drag={card,id:e.pointerId,x:e.clientX,y:e.clientY,width:cell.offsetWidth,
+    touch:e.pointerType==='touch',target,
+    goalX:target.x+target.width/2-rect.x-rect.width/2,
+    goalY:target.y+target.height/2-rect.y-rect.height/2};
+   cell.classList.add('held')
   };
-  btn.onpointermove=e=>{
+  function track(e){
    if(drag?.id!==e.pointerId||drag.card!==card)return;
    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-   if(!drag.moved&&Math.hypot(dx,dy)<5)return;
-   drag.moved=true;cell.classList.add('held');
-   btn.style.transform='translate3d('+dx+'px,'+dy+'px,0)';
-   const target=slot.getBoundingClientRect();
-   drag.hit=Math.abs(drag.midX+dx-target.x-target.width/2)<target.width*.62&&
-            Math.abs(drag.midY+dy-target.y-target.height/2)<target.height*.74;
+   if(!drag.moved&&Math.hypot(dx,dy)<(drag.touch?12:9))return;
+   drag.moved=true;
+   // Attract the paper toward the outline as it overlaps, without chasing its own transform.
+   const {target,goalX,goalY}=drag;
+   const rx=goalX-dx,ry=goalY-dy;
+   const distance=Math.max(Math.abs(rx)/(target.width*.66),Math.abs(ry)/(target.height*.92));
+   const pull=Math.max(0,Math.min(1,(1-distance)*1.25));
+   btn.style.transform='translate3d('+(dx+rx*pull)+'px,'+(dy+ry*pull)+'px,0)';
+   drag.hit=distance<1;
    cell.classList.toggle('hot',drag.hit)
-  };
-  // Pointer-up commits only a valid drop. Ordinary taps, keyboard and AT use the native click.
+  }
+  btn.onpointermove=track;
   btn.onpointerup=e=>{
-   if(drag?.id!==e.pointerId)return;
-   const {moved,hit}=drag;
-   endDrag();
-   if(moved&&hit)place(card,true)
+   if(drag?.id!==e.pointerId||drag.card!==card)return;
+   track(e);
+   const {moved,hit,touch}=drag;
+   // A small finger movement can cancel the browser's synthesized click.
+   endDrag(moved||touch);
+   if(moved?hit:touch)place(card,true)
   };
   btn.onpointercancel=btn.onlostpointercapture=e=>{if(drag?.id===e.pointerId)endDrag()};
   btn.onclick=e=>{
@@ -81,14 +96,12 @@
    place(card,!cell.classList.contains('filled'))
   }
  }
- function endDrag(){
+ function endDrag(suppress=true){
   if(!drag)return;
-  const {card,moved,id}=drag;drag=null;
+  const {card,id}=drag;drag=null;
   const {btn,cell}=card;
-  if(moved){
-   card.suppress=true;
-   setTimeout(()=>{card.suppress=false},160)
-  }
+  // Ignore any trailing click until a fresh pointerdown. Keyboard clicks have detail 0.
+  card.suppress=suppress;
   cell.classList.remove('held','hot');btn.style.transform='';
   if(btn.hasPointerCapture(id))btn.releasePointerCapture(id)
  }
@@ -97,11 +110,15 @@
   btn.setAttribute('aria-pressed',String(on));
   const count=grid.querySelectorAll('.filled').length;
   status.textContent=name+(on?' placed. ':' lifted. ')+count+' of '+cells.length+' filled.';
-  hint.textContent=count===cells.length?'Tap a sticker to lift it.':'Drag or tap a sticker to fill its square.'
+  hint.textContent=count===cells.length?'Tap a sticker to lift it.':directions
  }
  window.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&drag){e.preventDefault();e.stopPropagation();endDrag()}
  },true);
- window.addEventListener('blur',endDrag);
- window.addEventListener('resize',endDrag);
+ window.addEventListener('blur',()=>endDrag());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)endDrag()});
+ window.addEventListener('resize',()=>{
+  // The phone toolbar changes viewport height without resizing these square cells.
+  if(drag&&drag.card.cell.offsetWidth!==drag.width)endDrag()
+ });
 })();

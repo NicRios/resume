@@ -55,27 +55,45 @@ work.insertAdjacentHTML('afterend',`<dialog id="nrCase" aria-labelledby="caseTit
 </template>`);
 const popup=document.getElementById('nrCase');
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('no-motion');
-// A single motion cover per page, shared by the featured strip and the archive.
-// No video request until visible. Keep the still for reduced motion or blocked playback.
+// Keep the artwork in the layout even when inline video cannot start.
 window.nrCover=(p,loading='lazy')=>{
   const image=new Image();
   image.alt=p.alt;
   image.loading=loading;
   image.decoding='async';
   image.draggable=false;
+  image.onerror=()=>{
+    const fallback=document.createElement('span');
+    fallback.className='nrCoverFallback';
+    fallback.textContent=p.title;
+    image.replaceWith(fallback);
+  };
   image.src=p.src;
   if(p.id!=='gostly')return image;
+  const cover=document.createDocumentFragment();
   const video=document.createElement('video');
+  cover.append(image,video);
   video.className='nrGhostCover';
   video.setAttribute('aria-hidden','true');
-  video.poster=p.src;
   video.preload='none';
   video.muted=video.defaultMuted=video.playsInline=video.loop=true;
   video.disablePictureInPicture=true;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let visible=false;
+  const active=()=>visible&&!reduced()&&!document.hidden&&!popup.open;
+  const showStill=()=>{video.style.opacity='0'};
+  function present(){
+    if(active()&&!video.paused&&!video.error&&video.readyState>=2)video.style.opacity='1';
+  }
+  video.onplaying=()=>{
+    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(present);
+    else present();
+  };
+  video.onwaiting=video.onpause=video.onerror=video.onemptied=showStill;
+  video.onstalled=()=>{if(video.readyState<3)showStill()};
   function sync(){
-    if(reduced() || !visible || document.hidden || popup.open){
+    if(!active()){
+      showStill();
       video.pause();
       if(reduced() && video.hasAttribute('src')){
         video.removeAttribute('src');
@@ -84,23 +102,21 @@ window.nrCover=(p,loading='lazy')=>{
       return;
     }
     if(!video.hasAttribute('src'))video.src='studio/gallery/gostly-logo.mp4';
-    video.play().catch(()=>{}); // The poster stays visible if the browser blocks autoplay.
+    video.play().catch(()=>{if(video.paused)showStill()});
   }
-  const seen=new IntersectionObserver(([item])=>{visible=item.isIntersecting;sync()});
+  // A direct jump to Work can queue hidden and visible entries in a single delivery.
+  const seen=new IntersectionObserver(entries=>{
+    visible=entries.at(-1).isIntersecting;
+    sync();
+  });
   const changes=new MutationObserver(sync);
   changes.observe(popup,{attributes:true,attributeFilter:['open']});
   changes.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pageshow',sync);
   motion.addEventListener('change',sync);
   seen.observe(video);
-  video.onerror=()=>{
-    seen.disconnect();
-    changes.disconnect();
-    document.removeEventListener('visibilitychange',sync);
-    motion.removeEventListener('change',sync);
-    video.replaceWith(image);
-  };
-  return video;
+  return cover;
 };
 let covers=[], displayed=projects;
 if(grid){
@@ -227,7 +243,7 @@ window.nrProjectHistory=(scroller,openProject,onSection)=>{
     onSection?.(location.hash.slice(1))
   }
   window.addEventListener('hashchange',followHash);
-  return {caseID,followHash}
+  return {caseID,followHash,rememberPosition:()=>{if(popup.open)projectScroll=scroller.scrollTop}}
 };
 const lab={};
 /* Original conceptual maps. Only the values from this example are drawn. */

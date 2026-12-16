@@ -5,6 +5,7 @@ const $ = s => document.querySelector(s);
 const site=$('#site'), page=$('#page'), top=$('#top'), stage=$('.hero-stage');
 const canvas=$('#machine'), headline=$('#mast'), base=$('.hero-base'), explore=$('.component-view');
 const controls=$('.component-controls');
+const caption=$('.hero-caption');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const T=typeof THREE==='undefined'?null:THREE;
 if(!T||!window.nrAccelerator)return;
@@ -17,6 +18,14 @@ const legend=[
  ['Fan','Pulls air through the fins to carry heat away.'],
  ['Shroud','Directs air through the cooler and protects the blades.']
 ];
+// The buttons already carry this description for assistive technology.
+const description=document.createElement('p');
+description.className='hero-caption part-caption';
+description.setAttribute('aria-hidden','true');
+description.hidden=true;
+const partName=document.createElement('span'),partDetail=document.createElement('small');
+description.append(partName,partDetail);
+explore.append(description);
 const phrases=[...headline.children];
 const clamp=(v,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -33,15 +42,21 @@ const buttons=legend.map(([name,detail],i)=>{
  const btn=document.createElement('button');
  btn.type='button';
  btn.setAttribute('aria-label',name+'. '+detail);
- btn.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')focusPart(i)});
- btn.addEventListener('focus',()=>focusPart(i));
- btn.addEventListener('click',()=>focusPart(i));
+ btn.addEventListener('pointerenter',event=>{
+  if(event.pointerType==='mouse')focusPart(i,!description.hidden)
+ });
+ btn.addEventListener('focus',()=>{if(btn.matches(':focus-visible'))focusPart(i,true)});
+ btn.addEventListener('click',()=>focusPart(i,true));
  controls.append(btn);
  return btn
 });
-function focusPart(i){
+function focusPart(i,describe=false){
  selected=i;
  buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ if(describe){
+  [partName.textContent,partDetail.textContent]=legend[i];
+  caption.hidden=true;description.hidden=false
+ }
  wake()
 }
 focusPart(selected);
@@ -203,14 +218,17 @@ function sync(){
  visible=scroll<top.offsetHeight&&scroll+height>0&&!site.hidden;
  progress=reduced.matches?1:clamp(scroll/Math.max(1,top.offsetHeight-height)/.91);
  // Bring the sentence in as the parts separate, before their hit areas align.
- const caption=ease(.62,.80,progress);
- explore.hidden=caption===0;
- explore.style.opacity=String(caption);
+ const opacity=ease(.62,.80,progress);
+ explore.hidden=opacity===0;
+ explore.style.opacity=String(opacity);
  const active=progress>.81;
  controls.hidden=!active;
  if(active!==opened){
   opened=active;
-  if(!active)hot=-1
+  if(!active){
+   hot=-1;
+   caption.hidden=false;description.hidden=true
+  }
  }
  if(reduced.matches){
   base.style.opacity='1';base.inert=false

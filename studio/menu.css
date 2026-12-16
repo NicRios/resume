@@ -18,7 +18,7 @@
 #choices.nr-menu>div{position:relative;top:0;background:transparent}
 #choices.nr-menu #choiceHeading{display:block;width:clamp(56px,5.4vw,114px);font:850 26px/1 'Inter Tight',sans-serif}
 #choices.nr-menu #closeChoice{
-  border:1px solid color-mix(in srgb,currentColor 40%,transparent);width:clamp(43px,3.72vw,72px);
+  border:1px solid color-mix(in srgb,currentColor 40%,transparent);width:clamp(44px,3.72vw,72px);
   aspect-ratio:1;padding:0;display:grid;place-content:center;line-height:1;
   font-size:clamp(30px,2.8vw,50px);transition:color .3s,background .3s,rotate .35s var(--ease)
 }
@@ -58,7 +58,7 @@
 #choices.nr-menu .nm-links{display:flex;flex-wrap:wrap;gap:0 clamp(20px,2.6vw,74px);align-items:center}
 #choices.nr-menu .nm-links a,#choices.nr-menu .nm-links button{
   font:var(--nm-small);color:var(--nm-fg);letter-spacing:-.04em;
-  border:0;padding:0;min-height:44px;gap:.42em;transition:color .25s;
+  border:0;padding:0;min-height:44px;min-width:44px;gap:.42em;transition:color .25s;
 }
 #choices.nr-menu .nm-links a:nth-child(4){margin-left:auto}
 #choices.nr-menu .nm-links button{color:var(--nm-tint)}

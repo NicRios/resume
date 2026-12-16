@@ -105,12 +105,12 @@ function studio(T){
 }
 const items=document.querySelectorAll('#about [data-model]');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let shared,current,frame,hold,failed=false;
+let shared,current,frame,tap,playingTap=false,failed=false;
 function rest(){
- clearTimeout(hold);cancelAnimationFrame(frame);
+ tap=null;playingTap=false;cancelAnimationFrame(frame);
  current?.classList.remove('moving');current=null
 }
-function start(item){
+function start(item,once=false){
  if(reduce.matches||failed||document.hidden||current===item)return;
  rest();
  try{
@@ -119,11 +119,15 @@ function start(item){
   shared.position(item.dataset.model,Math.min(960,size));
   item.append(shared.canvas);
   shared.render(0);
-  current=item;item.classList.add('moving');
+  current=item;playingTap=once;item.classList.add('moving');
+  // Give the record time to flip, drop the needle and complete a full turn.
+  const duration=item.dataset.model==='deck'?3.11:2.4;
   const startTime=performance.now();
   const draw=now=>{
    if(item!==current)return;
-   shared.render(Math.max(0,now-startTime)/1000);
+   const elapsed=Math.max(0,now-startTime)/1000;
+   if(once&&elapsed>=duration){rest();return}
+   shared.render(elapsed);
    frame=requestAnimationFrame(draw)
   };
   frame=requestAnimationFrame(draw)
@@ -139,13 +143,28 @@ for(const item of items){
  visibility.observe(item);
  item.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')start(item)});
  item.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='touch')hold=setTimeout(()=>start(item),180)
+  if(e.pointerType==='touch')tap=e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY}:null
  });
- const leave=()=>{clearTimeout(hold);if(current===item)rest()};
+ item.addEventListener('pointermove',e=>{
+  if(tap?.id===e.pointerId&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>10)tap=null
+ });
+ item.addEventListener('pointerup',e=>{
+  if(tap?.id!==e.pointerId)return;
+  const {x,y}=tap;tap=null;
+  if(Math.hypot(e.clientX-x,e.clientY-y)<=10)start(item,true)
+ });
+ // Touch sends pointerleave immediately after a tap. Only hover ends on leave.
+ const leave=e=>{
+  if(tap?.id===e.pointerId)tap=null;
+  if(e.pointerType!=='touch'&&current===item)rest()
+ };
  item.addEventListener('pointercancel',leave);
  item.addEventListener('pointerleave',leave);
- item.addEventListener('pointerup',e=>{if(e.pointerType==='touch')leave()});
 }
+document.querySelector('#page').addEventListener('scroll',()=>{
+ tap=null;
+ if(playingTap)rest()
+},{passive:true});
 reduce.addEventListener('change',rest);
 document.addEventListener('visibilitychange',rest);
 window.addEventListener('blur',rest);

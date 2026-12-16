@@ -172,19 +172,19 @@ function zoom(z,clientX,clientY){
  cache=0
 }
 view.onpointerdown=e=>{
- if(mode!=='room')return;
+ if(mode!=='room'||!ray)return;
  view.setPointerCapture(e.pointerId);point.set(e.pointerId,{x:e.clientX,y:e.clientY});unhover();
  if(point.size===2){gap=separation();if(start)start.multi=true;return}
  start={x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch,drag:false};view.classList.add('dragging');
 };
 view.onpointermove=e=>{
- if(mode!=='room')return;
+ if(mode!=='room'||!ray)return;
  const x=e.clientX,y=e.clientY;
  if(point.has(e.pointerId)){
   point.set(e.pointerId,{x,y});
   if(point.size>1){const d=separation();if(gap&&d)zoom(wanted.dist*gap/d,x,y);gap=d;return}
   if(!start||start.multi)return;
-  if(Math.hypot(x-start.x,y-start.y)>5)start.drag=true;
+  if(Math.hypot(x-start.x,y-start.y)>(e.pointerType==='touch'?10:5))start.drag=true;
   if(start.drag){
    transition=null;cache=0;
    wanted.yaw=clamp(start.yaw-(x-start.x)/innerWidth*1.65,-.84,.84);
@@ -223,6 +223,7 @@ function enter(dest='top',item=null,direct=false){
  site.classList.add('arrival');site.hidden=false;site.inert=true;site.classList.remove('open');
  site.style.opacity='0';studio.classList.add('dive');studio.inert=true;
 
+ pageLayout=null;
  page.scrollTop=offset(dest);drawPage();
  const finish=()=>{
   site.style.clipPath='';site.style.opacity=1;studio.hidden=true;
@@ -271,7 +272,7 @@ function go(id){
  if(mode==='room')enter(id);
  else if(mode==='site')page.scrollTo({top:offset(id),behavior:reduce.matches?'instant':'smooth'})
 }
-const {caseID,followHash}=window.nrProjectHistory(page,project=>{
+const {caseID,followHash,rememberPosition}=window.nrProjectHistory(page,project=>{
  if(mode==='room')enter('work',project,true);
  else if(mode==='site')window.nrOpen(project)
 },id=>{
@@ -304,9 +305,33 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowLeft')wanted.yaw=clamp(wanted.yaw+(e.key==='ArrowRight'?.12:-.12),-.8,.8);
  if(e.key==='+'||e.key==='='||e.key==='-')zoom(wanted.dist*(e.key==='-'?1.17:.85),innerWidth/2,innerHeight/2)
 });
-let queued=false;
+// Each section has a different height after a turn. Preserve the reader's
+// progress within that section, including when a project is open above it.
+// The gallery also inserts a zero-offset dialog and template after Work.
+const sections=[...page.querySelectorAll(':scope > section, :scope > footer')];
+let pageLayout=null,queued=false;
+function trackSection(){
+ const width=page.clientWidth,height=page.clientHeight;
+ if(!width||!height)return;
+ if(!pageLayout||width!==pageLayout.width||height!==pageLayout.height){
+  const starts=sections.map(section=>section.offsetTop);
+  starts.push(page.scrollHeight);
+  const limit=page.scrollHeight-height;
+  if(pageLayout){
+   const old=pageLayout;
+   const i=old.starts.findLastIndex(top=>top<=old.y+1);
+   const fraction=clamp((old.y-old.starts[i])/Math.max(1,old.starts[i+1]-old.starts[i]),0,1);
+   const next=old.y>=old.limit-1?limit:lerp(starts[i],starts[i+1],fraction);
+   if(Math.abs(page.scrollTop-next)>1)page.scrollTop=next;
+   rememberPosition();
+  }
+  pageLayout={width,height,starts,limit};
+ }
+ pageLayout.y=clamp(page.scrollTop,0,pageLayout.limit)
+}
 function drawPage(){
  queued=false;
+ trackSection();
  const y=page.scrollTop;
  site.classList.toggle('below',y>innerHeight*.68);
  window.dispatchEvent(new CustomEvent('nrFrame',{detail:{scroll:y,h:innerHeight,w:innerWidth}}))

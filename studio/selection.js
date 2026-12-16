@@ -18,7 +18,6 @@
       </svg>
     </h2>
     <div class="selRow" role="group" aria-label="Featured projects"></div>
-    <span class="selPointer" aria-hidden="true"></span>
     <div class="selFoot">
       <a class="selAll" href="projects.html">All ${projects.length} projects <span aria-hidden="true">↗</span></a>
       <div class="selArrows" role="group" aria-label="Browse featured projects">
@@ -30,45 +29,29 @@
   work.append(stage);
   const row=stage.querySelector('.selRow');
   const word=stage.querySelector('#selTitle');
-  const pointer=stage.querySelector('.selPointer');
   const arrows=stage.querySelector('.selArrows');
   const [prev,next]=arrows.querySelectorAll('button');
   const behavior=()=>reduced.matches?'instant':'smooth';
   let drag=null, suppress=false, resetClick;
-  const tiles=selection.map(p=>{
+  const tiles=selection.map((p,i)=>{
     const btn=document.createElement('button');
     btn.type='button';
     btn.className='selTile';
     btn.dataset.case=p.id;
     btn.setAttribute('aria-haspopup','dialog');
     btn.setAttribute('aria-label','Open '+p.title+'. '+p.description);
-    const image=window.nrCover(p);
-    const label=document.createElement('span');
-    label.textContent=p.title+' ↗';
-    btn.append(image,label);
+    btn.append(window.nrCover(p,i<2?'eager':'lazy'));
     row.append(btn);
     btn.addEventListener('click',event=>{
       if(suppress && event.detail)return;
-      hide();
       btn.focus({preventScroll:true});
       window.nrOpen(p.id);
     });
-    btn.addEventListener('pointermove',event=>{
-      if(event.pointerType!=='mouse'||drag)return;
-      if(pointer.textContent!==label.textContent)pointer.textContent=label.textContent;
-      const bounds=stage.getBoundingClientRect();
-      const inset=pointer.offsetWidth/2+10;
-      pointer.style.left=Math.max(inset,Math.min(bounds.width-inset,event.clientX-bounds.left))+'px';
-      pointer.style.top=event.clientY-bounds.top+'px';
-      pointer.classList.add('selShow');
-    });
-    btn.addEventListener('pointerleave',hide);
     btn.addEventListener('focus',()=>{
       if(btn.matches(':focus-visible')) center(btn);
     });
     return btn;
   });
-  function hide(){pointer.classList.remove('selShow')}
   function center(btn){
     row.scrollTo({left:btn.offsetLeft+(btn.offsetWidth-row.clientWidth)/2,behavior:behavior()});
   }
@@ -92,7 +75,6 @@
   // Touch and trackpad keep native momentum. Mouse dragging takes over only after horizontal movement.
   row.addEventListener('pointerdown',e=>{
     if(e.pointerType!=='mouse' || e.button!==0 || !e.isPrimary)return;
-    hide();
     clearTimeout(resetClick);
     suppress=false;
     drag={id:e.pointerId,x:e.clientX,left:row.scrollLeft};
@@ -118,11 +100,18 @@
   window.addEventListener('pointercancel',release);
   row.addEventListener('lostpointercapture',release);
 
+  // Warm through the next card before a swipe. The page and strip scroll independently.
+  let warmed=2;
   function update(){
     if(!stage.clientHeight)return;
     const y=stage.getBoundingClientRect().top;
     const dy=y/stage.clientHeight;
     if(Math.abs(dy)>1.2)return;
+    const ahead=row.scrollLeft+row.clientWidth+tiles[0].offsetWidth;
+    while(warmed<tiles.length && tiles[warmed].offsetLeft<ahead){
+      const cover=tiles[warmed++].querySelector('img');
+      if(cover)cover.loading='eager';
+    }
     const max=row.scrollWidth-row.clientWidth;
     prev.disabled=row.scrollLeft<=1;
     next.disabled=row.scrollLeft>=max-1;
@@ -130,7 +119,7 @@
     word.style.setProperty('--selPan',reduced.matches?'0vw':(dy*28-dx*10)+'vw');
     row.style.setProperty('--selShift',reduced.matches?'0vw':Math.max(-4,Math.min(4,-dy*7))+'vw');
   }
-  row.addEventListener('scroll',()=>{hide();update()},{passive:true});
+  row.addEventListener('scroll',update,{passive:true});
   window.addEventListener('nrFrame',update);
   reduced.addEventListener('change',update);
   new ResizeObserver(update).observe(stage);
