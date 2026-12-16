@@ -1,0 +1,137 @@
+// One decoder per screen. Each edit includes the motion behind the foreground shot.
+;(()=>{
+'use strict';
+if(document.documentElement.dataset.reel!=='film')return;
+const area=document.getElementById('reel'),page=document.getElementById('page'),site=document.getElementById('site');
+const audio=document.getElementById('sound'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const tall=matchMedia('(max-aspect-ratio: 4/5)'),wide=matchMedia('(min-aspect-ratio: 4/3)');
+const scenes=[
+ [0,'trace','Night ride','Trace a missing date'],
+ [2,'vinyl','Side B','Make a beat'],
+ [3,'talkdesk','Talkdesk','Sync call status with Teams'],
+ [5,'ws','Working Standard','See the illustrated walk cycle'],
+ [6,'route','Canary','Split requests between releases'],
+ [7,'gostly','Gostly','Explore the simulated services and test an agent']
+];
+const duration=10;
+area.classList.add('montage');
+area.innerHTML=`
+ <div class="stack-cut">
+  <div class="film-player">
+   <video muted loop playsinline preload="none" disablepictureinpicture controlslist="nofullscreen"
+     aria-label="Project reel with Night ride, Side B, Talkdesk, Working Standard, Canary and Gostly"></video>
+  </div>
+  <div class="cut-deck">
+   <button type="button" class="pause-cut" aria-label="Pause video"><span aria-hidden="true">Ⅱ</span></button>
+   <button type="button" class="open-scene" aria-haspopup="dialog"></button>
+   <label class="cut-time"><input type="range" value="0" min="0" max="${duration*100}" aria-label="Seek through reel" step="1"></label>
+   <span class="clock-cut" aria-hidden="true">0:00</span>
+   <button type="button" class="cut-sound" data-sound aria-pressed="false">Sound off</button>
+  </div>
+ </div>`;
+const $=s=>area.querySelector(s);
+const stack=$('.stack-cut'),video=$('video'),play=$('.pause-cut'),sound=$('.cut-sound');
+const project=$('.open-scene'),seek=$('.cut-time input'),clock=$('.clock-cut');
+const when=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
+let scene=-1,playing=!reduce.matches,onscreen=false,scrubbing=false,source='';
+const format=()=>'studio/film/'+(tall.matches?'vertical':wide.matches?'landscape':'square');
+video.poster=format()+'.jpg';
+function load(preload='auto'){
+ const next=format();
+ video.preload=preload;
+ if(next===source&&!video.error)return;
+ const at=video.currentTime;
+ source=next;
+ video.muted=true;
+ video.src=next+'.mp4?v=ghost';
+ if(at>0)video.currentTime=at
+}
+function cut(t){
+ const i=scenes.findLastIndex(row=>t>=row[0]);
+ if(i<0||i===scene)return;
+ scene=i;
+ const [,,title,action]=scenes[i];
+ project.textContent=title+' ↗';
+ project.setAttribute('aria-label','Open '+title+' · '+action)
+}
+function time(){
+ const t=video.currentTime;
+ if(!video.requestVideoFrameCallback||video.paused||video.seeking)cut(t);
+ clock.textContent=when(t);
+ if(!scrubbing)seek.value=Math.round(t*100);
+ seek.style.setProperty('--progress',t/duration*100+'%');
+ seek.setAttribute('aria-valuetext',when(t)+' of '+when(duration))
+}
+function state(){
+ stack.classList.toggle('paused',!playing);
+ play.firstElementChild.textContent=playing?'Ⅱ':'▶';
+ play.setAttribute('aria-label',playing?'Pause video':'Play video');
+ sound.setAttribute('aria-pressed',String(!audio.paused));
+ sound.textContent=audio.paused?'Sound off':'Sound on'
+}
+function sync(){
+ const visible=onscreen&&!site.hidden&&!site.inert&&!document.hidden&&!document.querySelector('dialog[open]');
+ if(!visible||!playing||scrubbing){video.pause();state();return}
+ load();
+ video.play().catch(err=>{if(err.name!=='AbortError'){playing=false;state()}});
+ state()
+}
+// Fetch just the chosen edit near the viewport, then play while in view.
+const preload=new IntersectionObserver(entries=>{
+ if(!entries.some(entry=>entry.isIntersecting))return;
+ preload.disconnect();
+ if(!reduce.matches&&!source)load('metadata')
+},{root:page,rootMargin:'60% 0px'});
+preload.observe(area);
+new IntersectionObserver(entries=>{
+ onscreen=entries.at(-1).intersectionRatio>=.25;
+ sync()
+},{root:page,threshold:.25}).observe(area);
+function resize(){
+ video.poster=format()+'.jpg';
+ if(source){load();sync()}
+}
+tall.addEventListener('change',resize);
+wide.addEventListener('change',resize);
+let hideTimer;
+function reveal(){
+ clearTimeout(hideTimer);
+ stack.classList.add('show-controls');
+ hideTimer=setTimeout(()=>stack.classList.remove('show-controls'),1900)
+}
+stack.addEventListener('pointermove',reveal);
+stack.addEventListener('pointerdown',reveal);
+stack.addEventListener('pointerleave',e=>{
+ if(e.pointerType==='mouse')stack.classList.remove('show-controls')
+});
+play.onclick=()=>{playing=!playing;sync()};
+project.onclick=()=>window.nrOpen(scenes[scene][1]);
+sound.onclick=()=>{if(audio.paused)audio.currentTime=video.currentTime};
+audio.addEventListener('play',state);
+audio.addEventListener('pause',state);
+seek.onpointerdown=e=>{
+ if(!e.isPrimary)return;
+ seek.setPointerCapture(e.pointerId);
+ scrubbing=true;sync()
+};
+seek.oninput=()=>{
+ load();
+ video.currentTime=Number(seek.value)/100;
+ time()
+};
+function release(){if(scrubbing){scrubbing=false;sync()}}
+seek.onchange=release;seek.onpointercancel=release;seek.onpointerup=release;seek.onblur=release;
+if(video.requestVideoFrameCallback){
+ const frame=(_,data)=>{cut(data.mediaTime);video.requestVideoFrameCallback(frame)};
+ video.requestVideoFrameCallback(frame)
+}
+video.addEventListener('timeupdate',time);
+video.addEventListener('loadeddata',time);
+video.addEventListener('seeked',time);
+video.addEventListener('error',()=>{playing=false;state();clock.textContent='Offline'});
+document.addEventListener('visibilitychange',sync);
+new MutationObserver(sync).observe(site,{attributes:true,attributeFilter:['hidden','inert']});
+for(const d of document.querySelectorAll('dialog'))new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['open']});
+reduce.addEventListener('change',()=>{playing=!reduce.matches;sync()});
+time();state();
+})();

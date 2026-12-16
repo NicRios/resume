@@ -1,0 +1,85 @@
+/* The project strip starts near the first counter of the word, then runs out of frame. */
+#site #work.selEnabled{padding:0}
+#work .selStage{
+  --selInk:#fdfbf1;--selBg:#080807;--selSide:min(24.2vw,38svh);--selGap:clamp(8px,1.03vw,24px);
+  --selLift:clamp(18px,3.6svh,70px);
+  position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:420px;
+  color:var(--selInk);background:var(--selBg);
+}
+#site.light #work .selStage{--selInk:#11110e;--selBg:#f5f3eb}
+#work #selTitle{
+  position:absolute;top:13%;width:103%;left:-1.5%;height:38%;
+  transform:translateX(var(--selPan,0));pointer-events:none;user-select:none;
+}
+#work #selTitle svg{display:block;width:100%;height:100%;stroke:none;fill:currentColor}
+#work #selTitle text{font:820 390px 'Inter Tight',sans-serif;letter-spacing:-.055em}
+#work .selRow{
+  position:absolute;top:calc(61% - var(--selSide)/2 - 11px);
+  left:-5vw;width:110vw;padding:11px calc(5vw + var(--edge)) 15px calc(24vw + var(--edge));
+  display:flex;gap:var(--selGap);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  scroll-padding-inline:calc(5vw + var(--edge));overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+  user-select:none;-webkit-user-select:none;cursor:grab;transform:translateX(var(--selShift,0));
+}
+#work .selRow::-webkit-scrollbar{display:none}
+#work .selTile{
+  display:block;position:relative;width:var(--selSide);height:var(--selSide);flex:none;
+  border:2px solid var(--selBg);background:var(--selBg);overflow:hidden;
+  scroll-snap-align:center;cursor:grab;
+}
+#work .selTile :is(img,video){width:100%;height:100%;object-fit:cover;transition:transform .8s var(--curve)}
+#work .selTile[data-case=talkdesk] img{object-position:35% center}
+#work .selTile span,#work .selPointer,#work .selAll{
+  background:var(--selInk);color:var(--selBg);font:700 clamp(13px,1.04vw,24px)/1.15 var(--mono);
+  letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;
+}
+#work .selTile span{opacity:0;position:absolute;bottom:7%;left:5%;padding:.76em 1em;transform:translateY(8px);transition:opacity .32s, transform .32s var(--curve)}
+#work .selTile:focus-visible span{opacity:1;transform:none}
+#work .selPointer{
+  pointer-events:none;position:absolute;z-index:2;opacity:0;padding:.9em 1.24em;translate:-50% -50%;
+  transform:scale(.65) rotate(-12deg);transition:opacity .17s,transform .37s var(--curve);
+}
+#work .selPointer.selShow{opacity:1;transform:scale(1) rotate(-7deg)}
+#work .selRow.selDragging{scroll-snap-type:none}
+#work .selRow.selDragging,#work .selRow.selDragging .selTile{cursor:grabbing}
+#work .selFoot{
+  position:absolute;left:var(--gutter,var(--edge));right:var(--gutter,var(--edge));bottom:var(--selLift);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+#work .selAll{
+  padding:1.24em 1.5em;min-height:44px;transition:transform .33s var(--curve),background .25s,color .25s;
+}
+#work .selArrows{display:flex;gap:10px;transition:opacity .24s}
+#work .selArrows button{
+  min-width:44px;min-height:44px;display:grid;place-items:center;
+  font-size:clamp(25px,2.74vw,68px);transition:opacity .24s,transform .28s var(--curve);
+}
+#work .selArrows button[disabled]{opacity:.25;cursor:default}
+#work .selAll:focus-visible{outline-color:var(--selInk)}
+@media(hover:hover) and (pointer:fine){
+  #work .selRow:not(.selDragging) .selTile:hover :is(img,video){transform:scale(1.083)}
+  #work .selAll:hover{transform:rotate(-3deg);background:#e6f451;color:#111}
+  #work .selArrows button:not([disabled]):hover:first-child{transform:translateX(-5px)}
+  #work .selArrows button:not([disabled]):hover:last-child{transform:translateX(5px)}
+}
+@media(max-aspect-ratio:1/1){
+  #work .selStage{--selSide:min(57vw,41svh);--selGap:2.1vw;--selLift:6svh}
+  #work #selTitle{top:16%;height:34%;width:107%;left:-3.5%}
+  #work .selRow{top:calc(60% - var(--selSide)/2 - 11px);padding-left:calc(11vw + var(--edge))}
+}
+@media(max-aspect-ratio:2/3){
+  #work .selStage{--selSide:min(75vw,43svh)}
+  #work #selTitle{height:29%;top:17%}
+  #work .selRow{top:calc(57% - var(--selSide)/2 - 11px)}
+}
+@media(hover:none),(pointer:coarse){
+  #work .selTile span{opacity:1;transform:rotate(-4deg)}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #work .selStage{min-height:344px;--selLift:9px}
+  #work .selAll{padding:.85em 1.25em}
+  #work .selTile span{font-size:11px;padding:.6em}
+}
+@media(prefers-reduced-motion:reduce){
+  #work .selStage *,#work .selTile :is(img,video){transition:none!important}
+  #work .selStage .selTile :is(img,video){transform:none!important}
+}

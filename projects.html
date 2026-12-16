@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090908">
+<title>Projects — Nick Rios</title>
+<meta name="description" content="Explore Nick Rios’s interactive projects in AI engineering, enterprise integrations, infrastructure and creative coding.">
+<link rel="canonical" href="https://nick-rios.com/projects.html">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="studio/wordmark.css">
+<link rel="stylesheet" href="studio/support.css">
+<link rel="stylesheet" href="studio/gallery/gallery.css?v=ghost">
+<link rel="stylesheet" href="studio/gallery/projects.css">
+</head>
+<body>
+<nav aria-label="Portfolio"><div class="wrap">
+  <a class="logo" href="index.html#top" aria-label="Nick Rios home"><span>NR</span></a>
+  <div class="navlinks"><a href="index.html#work">← Featured work</a><a href="field-notes.html">Field notes</a><a href="Nick-Rios-Resume.pdf" download title="Download resume (PDF)">Resume ↓</a></div>
+</div></nav>
+<main id="work" aria-labelledby="nrWorkLabel">
+  <div class="nrWorkHeader">
+    <h1 id="nrWorkLabel">Projects<sup id="nrTotal"></sup></h1>
+    <div class="nrLayouts" role="group" aria-label="Project layout">
+      <button aria-pressed="true" data-mode="gallery">Gallery</button>
+      <button aria-pressed="false" data-mode="compact">Compact</button>
+      <button aria-pressed="false" data-mode="index">Index</button>
+    </div>
+  </div>
+  <div class="nrFilters" role="group" aria-label="Filter projects">
+    <button data-genre="all" aria-pressed="true">All</button>
+    <button data-genre="enterprise" aria-pressed="false">Enterprise</button>
+    <button data-genre="ai" aria-pressed="false">AI &amp; ML</button>
+    <button data-genre="infra" aria-pressed="false"><span>Infrastructure</span><span>Infra</span></button>
+    <button data-genre="creative" aria-pressed="false">Creative</button>
+  </div>
+  <span class="nrHidden" role="status" id="nrResult"></span>
+  <div class="nrGrid" data-mode="gallery"></div>
+  <noscript>Enable JavaScript to try the demos or read the <a href="work/gostly.html">Gostly case study</a>.</noscript>
+  <div class="project-end"><a href="index.html#work">← Featured work</a><a href="mailto:n.rios1997@gmail.com">Say hello ↗</a></div>
+</main>
+<script src="studio/wordmark.js"></script>
+<script src="studio/gallery/gallery.js?v=ghost"></script>
+<script>
+  window.nrMark(document.querySelector('.logo'));
+  window.nrProjectHistory(document.scrollingElement,window.nrOpen).followHash();
+  if(['www.nick-rios.com','nick-rios.com'].includes(location.hostname)){
+    const analytics=document.createElement('script');
+    analytics.src='analytics.js';
+    document.head.append(analytics);
+  }
+</script>
+</body></html>

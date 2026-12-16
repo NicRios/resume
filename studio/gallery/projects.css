@@ -1,0 +1,25 @@
+/* The archive uses the gallery's paper stock and the studio masthead. */
+*{box-sizing:border-box}
+body{margin:0;-webkit-font-smoothing:antialiased}
+html:has(#nrCase[open]){overflow:hidden}
+nav .wrap{--gutter:clamp(18px,2.45vw,68px);max-width:none;height:clamp(68px,5.6vw,112px)}
+nav .navlinks{font-size:clamp(12px,1vw,19px)}
+#work{min-height:calc(100svh - 70px);padding-block:clamp(30px,3.35vw,80px) var(--edge)}
+.nrWorkHeader{border:0;padding:0 0 clamp(18px,2vw,46px);align-items:flex-end}
+#nrWorkLabel{font:400 clamp(78px,10.5vw,238px)/1 Anton,Impact,sans-serif;letter-spacing:-.025em;text-transform:uppercase;margin:0}
+#nrTotal{font:650 .215em/1 'Inter Tight',Arial,sans-serif;letter-spacing:-.04em;top:.18em}
+.nrLayouts{margin-bottom:-.36em}
+.nrFilters{border-top:1px solid var(--rule);padding-top:clamp(6px,.95vw,22px)}
+.project-end{display:flex;justify-content:space-between;margin-top:clamp(46px,6.2vw,145px);border-top:1px solid var(--rule);padding-top:var(--edge);font:650 clamp(13px,1.18vw,24px) var(--label)}
+.project-end a{display:flex;align-items:center;min-height:44px}
+.project-end a:hover{text-decoration:underline;text-underline-offset:.28em}
+@media(max-width:760px){
+  .nrWorkHeader{align-items:flex-start;padding-bottom:4px;gap:15px}
+  #nrWorkLabel{font-size:min(18vw,104px)}
+  .nrLayouts{margin-bottom:0}
+  .nrFilters{padding-top:2px;max-width:none}
+}
+@media(max-width:550px){
+  nav .navlinks{font-size:clamp(10px,2.95vw,15px);gap:3vw}
+  nav .navlinks a:last-child{padding:.9em}
+}

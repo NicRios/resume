@@ -1,0 +1,14 @@
+/* The mark owns its drawing only. The existing buttons set the width and hit area. */
+svg.nr-wordmark {
+  display: block;
+  flex: none;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  overflow: visible;
+  pointer-events: none;
+  color: inherit;
+  fill: currentColor;
+  shape-rendering: geometricPrecision;
+}
+svg.nr-wordmark:not(.icon) { width: 100%; }
+#backRoom:hover .icon.nr-wordmark { rotate: 0deg; }
