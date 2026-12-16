@@ -33,19 +33,23 @@ const $=s=>area.querySelector(s);
 const stack=$('.stack-cut'),video=$('video'),play=$('.pause-cut'),sound=$('.cut-sound');
 const project=$('.open-scene'),seek=$('.cut-time input'),clock=$('.clock-cut');
 const when=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
-let scene=-1,playing=!reduce.matches,onscreen=false,scrubbing=false,source='';
+let scene=-1,playing=!reduce.matches,onscreen=false,scrubbing=false,source='',pendingTime=null;
 const format=()=>'studio/film/'+(tall.matches?'vertical':wide.matches?'landscape':'square');
 video.poster=format()+'.jpg';
 function load(preload='auto'){
  const next=format();
  video.preload=preload;
  if(next===source&&!video.error)return;
- const at=video.currentTime;
+ // Some players reset currentTime when the new orientation's metadata arrives.
+ pendingTime=pendingTime??video.currentTime;
  source=next;
  video.muted=true;
  video.src=next+'.mp4?v=ghost';
- if(at>0)video.currentTime=at
 }
+video.addEventListener('loadedmetadata',()=>{
+ if(pendingTime>0)video.currentTime=pendingTime;
+ pendingTime=null
+});
 function cut(t){
  const i=scenes.findLastIndex(row=>t>=row[0]);
  if(i<0||i===scene)return;
@@ -55,7 +59,7 @@ function cut(t){
  project.setAttribute('aria-label','Open '+title+' · '+action)
 }
 function time(){
- const t=video.currentTime;
+ const t=pendingTime??video.currentTime;
  if(!video.requestVideoFrameCallback||video.paused||video.seeking)cut(t);
  clock.textContent=when(t);
  if(!scrubbing)seek.value=Math.round(t*100);
@@ -99,12 +103,23 @@ function reveal(){
  stack.classList.add('show-controls');
  hideTimer=setTimeout(()=>stack.classList.remove('show-controls'),1900)
 }
-stack.addEventListener('pointermove',reveal);
-stack.addEventListener('pointerdown',reveal);
+stack.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')reveal()});
+stack.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')reveal()});
 stack.addEventListener('pointerleave',e=>{
  if(e.pointerType==='mouse')stack.classList.remove('show-controls')
 });
-play.onclick=()=>{playing=!playing;sync()};
+function togglePlayback(){
+ playing=!playing;
+ sync();
+ if(!playing)time()
+}
+play.onclick=togglePlayback;
+// Native clicks are cancelled on scroll. The controls are siblings, so their
+// taps cannot also toggle playback. Keep the deck pinned via .paused.
+const touchLayout=matchMedia('(pointer: coarse), (max-width: 760px)');
+video.onclick=e=>{
+ if(touchLayout.matches||e.pointerType==='touch'||e.pointerType==='pen')togglePlayback()
+};
 project.onclick=()=>window.nrOpen(scenes[scene][1]);
 sound.onclick=()=>{if(audio.paused)audio.currentTime=video.currentTime};
 audio.addEventListener('play',state);
@@ -116,13 +131,18 @@ seek.onpointerdown=e=>{
 };
 seek.oninput=()=>{
  load();
- video.currentTime=Number(seek.value)/100;
+ const at=Number(seek.value)/100;
+ if(video.readyState)video.currentTime=at;
+ else pendingTime=at;
  time()
 };
 function release(){if(scrubbing){scrubbing=false;sync()}}
 seek.onchange=release;seek.onpointercancel=release;seek.onpointerup=release;seek.onblur=release;
 if(video.requestVideoFrameCallback){
- const frame=(_,data)=>{cut(data.mediaTime);video.requestVideoFrameCallback(frame)};
+ const frame=(_,data)=>{
+  if(!video.paused&&!video.seeking&&pendingTime===null)cut(data.mediaTime);
+  video.requestVideoFrameCallback(frame)
+ };
  video.requestVideoFrameCallback(frame)
 }
 video.addEventListener('timeupdate',time);

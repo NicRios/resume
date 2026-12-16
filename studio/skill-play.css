@@ -13,24 +13,29 @@
 .sp-art{display:block;width:100%;height:100%;transform:scale(1.14);transform-origin:70% 19%;transition:transform .8s var(--ease);letter-spacing:0}
 .filled .sp-art{transform:none;transition-delay:.2s}
 .sp-cell:not(.filled) .sp-art *,.sp-cell:not(.sp-visible) .sp-art *{animation-play-state:paused!important}
-#nrStickers .sp-slot,#nrStickers .sp-piece{position:absolute;width:56%;height:auto;aspect-ratio:16/9;top:6%;left:39%;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.sp-slot{transform:rotate(var(--angle));fill:#ffffff04;stroke:#fff4;stroke-width:1.6;stroke-linejoin:round;transition:opacity .24s}
-.sp-slot text{font:400 48px Anton;stroke:none;fill:#fff3;letter-spacing:.015em}
+#nrStickers .sp-slot,#nrStickers .sp-piece{position:absolute;width:56%;height:auto;aspect-ratio:16/9;top:6%;left:39%;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sp-slot{cursor:pointer;touch-action:pan-y pinch-zoom;transform:rotate(var(--angle));fill:#ffffff04;stroke:#fff7;stroke-width:1.6;stroke-linejoin:round;transition:opacity .24s}
+.sp-slot svg{width:100%;height:100%;overflow:visible}
+.sp-slot text{font:400 48px Anton;stroke:none;fill:#fff8;letter-spacing:.015em}
+.sp-cell.held .sp-slot{stroke:#fffc}
+.sp-cell.held .sp-slot text{fill:#fffc}
 .sp-cell.hot .sp-slot{fill:#e2f14b19;stroke:#e2f14b}
 .sp-cell.hot .sp-slot text{fill:#e2f14b}
-.sp-cell.filled .sp-slot{opacity:0}
-#nrStickers .sp-piece{width:62%;left:17%;top:49%;cursor:grab;transition:top .43s var(--ease),left .43s var(--ease),transform .43s var(--ease),width .43s var(--ease)}
+.sp-cell.filled .sp-slot{opacity:0;pointer-events:none}
+#nrStickers .sp-piece{width:62%;left:17%;top:49%;cursor:grab;touch-action:none;transition:top .43s var(--ease),left .43s var(--ease),transform .43s var(--ease),width .43s var(--ease)}
+/* Capture starts on the tilted corners too. The rest of the square can scroll. */
+.sp-cell:not(.filled) .sp-piece::before{content:"";position:absolute;inset:-6px;transform:rotate(var(--tilt));touch-action:none}
 #nrStickers .sp-piece:focus-visible{outline:3px dashed #ff502d;outline-offset:5px}
 #nrStickers .filled .sp-piece{top:6%;left:39%;width:56%;cursor:pointer;touch-action:pan-y pinch-zoom}
 .sp-paper{display:block;width:100%;height:100%;overflow:visible;stroke-linejoin:round;transform:rotate(var(--tilt));filter:drop-shadow(0 3px 2px #0006);transition:transform .43s cubic-bezier(.22,.88,.3,1.22),filter .35s}
 .sp-paper text{font-family:Anton,sans-serif;letter-spacing:-.015em;fill:#141415}
 .filled .sp-paper{transform:rotate(var(--angle));filter:drop-shadow(0 1px 1px #0003)}
 @media(hover:hover){
- #nrStickers .sp-cell:not(.filled) .sp-piece:hover .sp-paper{transform:translateY(-7%) rotate(calc(.45 * var(--tilt))) scale(1.06);filter:drop-shadow(0 12px 8px #000c)}
+ #nrStickers .sp-cell:not(.filled,.held) .sp-piece:hover .sp-paper{transform:translateY(-7%) rotate(calc(.45 * var(--tilt))) scale(1.06);filter:drop-shadow(0 12px 8px #000c)}
  #nrStickers .filled .sp-piece:hover .sp-paper{filter:drop-shadow(0 4px 3px #0004)}
 }
 #nrStickers .held .sp-piece{cursor:grabbing;transition:none}
-#nrStickers .held .sp-piece .sp-paper{transform:scale(1.07) rotate(-3deg);filter:drop-shadow(0 14px 8px #0009)}
+#nrStickers .held .sp-piece .sp-paper{transform:translateY(-6%) scale(1.07) rotate(-3deg);filter:drop-shadow(0 14px 8px #0009);transition-duration:.12s}
 #nrStickers .held.hot .sp-piece .sp-paper{transform:scale(.9) rotate(var(--angle))}
 .sp-feedback{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 @media(max-width:800px){
@@ -49,5 +54,5 @@
 @media(prefers-reduced-motion:reduce){
  #skills *,#skills *::after{animation:none!important;transition:none!important}
  #nrStickers .sp-piece .sp-paper{transform:none!important}
- .sp-slot{transform:none}
+ .sp-slot,.sp-cell:not(.filled) .sp-piece::before{transform:none}
 }

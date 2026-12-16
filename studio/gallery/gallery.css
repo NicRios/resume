@@ -522,7 +522,12 @@
 }
 
 /* Keep the logo and the entire unfolded stack inside every card crop. */
-#work .nrGhostCover, #work [data-project=gostly] .nrArt img,
+#work .nrCoverFallback{
+  position:absolute;inset:0;display:grid;place-items:center;padding:5%;text-align:center;
+  background:#c55828;color:#100c09;font-weight:700;line-height:1.1;overflow-wrap:anywhere;
+}
+#work .nrGhostCover{position:absolute;inset:0;opacity:0}
+#work .nrGhostCover, #work [data-project=gostly] .nrArt img, #work [data-case=gostly] img,
 #nrCase[data-id=gostly] .poster img{
   display:block;width:100%;height:100%;pointer-events:none;object-fit:contain;background:#030509;
 }

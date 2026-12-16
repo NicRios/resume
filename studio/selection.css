@@ -28,17 +28,7 @@
 }
 #work .selTile :is(img,video){width:100%;height:100%;object-fit:cover;transition:transform .8s var(--curve)}
 #work .selTile[data-case=talkdesk] img{object-position:35% center}
-#work .selTile span,#work .selPointer,#work .selAll{
-  background:var(--selInk);color:var(--selBg);font:700 clamp(13px,1.04vw,24px)/1.15 var(--mono);
-  letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;
-}
-#work .selTile span{opacity:0;position:absolute;bottom:7%;left:5%;padding:.76em 1em;transform:translateY(8px);transition:opacity .32s, transform .32s var(--curve)}
-#work .selTile:focus-visible span{opacity:1;transform:none}
-#work .selPointer{
-  pointer-events:none;position:absolute;z-index:2;opacity:0;padding:.9em 1.24em;translate:-50% -50%;
-  transform:scale(.65) rotate(-12deg);transition:opacity .17s,transform .37s var(--curve);
-}
-#work .selPointer.selShow{opacity:1;transform:scale(1) rotate(-7deg)}
+#work .selTile:focus-visible{outline:3px solid var(--selInk);outline-offset:3px}
 #work .selRow.selDragging{scroll-snap-type:none}
 #work .selRow.selDragging,#work .selRow.selDragging .selTile{cursor:grabbing}
 #work .selFoot{
@@ -46,6 +36,8 @@
   display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
 #work .selAll{
+  background:var(--selInk);color:var(--selBg);font:700 clamp(13px,1.04vw,24px)/1.15 var(--mono);
+  letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;
   padding:1.24em 1.5em;min-height:44px;transition:transform .33s var(--curve),background .25s,color .25s;
 }
 #work .selArrows{display:flex;gap:10px;transition:opacity .24s}
@@ -71,13 +63,9 @@
   #work #selTitle{height:29%;top:17%}
   #work .selRow{top:calc(57% - var(--selSide)/2 - 11px)}
 }
-@media(hover:none),(pointer:coarse){
-  #work .selTile span{opacity:1;transform:rotate(-4deg)}
-}
 @media(max-height:520px) and (orientation:landscape){
   #work .selStage{min-height:344px;--selLift:9px}
   #work .selAll{padding:.85em 1.25em}
-  #work .selTile span{font-size:11px;padding:.6em}
 }
 @media(prefers-reduced-motion:reduce){
   #work .selStage *,#work .selTile :is(img,video){transition:none!important}

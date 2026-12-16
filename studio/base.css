@@ -86,7 +86,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff5a
  .rTop,.rFoot{font-size:13px}#clock{margin-left:6px}.controls{gap:.48em}
 }
 #guide{user-select:none}
-#studio:not(.ready) button{pointer-events:none}
+#studio:not(.ready) :is(button,#view){pointer-events:none}
+@media(max-width:760px),(pointer:coarse),(max-height:550px) and (orientation:landscape){
+ #hud button,#hud input,#peek button,#closeChoice,#choices section button{min-height:44px;min-width:44px}
+ #pause{padding:0;justify-content:center}
+ #reset,#closePeek{justify-content:center}
+ .navslot{gap:5px}
+ .rTop,.rFoot{padding-left:max(var(--edge),env(safe-area-inset-left));padding-right:max(var(--edge),env(safe-area-inset-right))}
+}
 #choices section{overflow:auto}
 #choices>div{position:sticky;top:-18px;background:#140e0c}
 /* Sleeve typography */
@@ -97,11 +104,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff5a
 .siteHead div,#backRoom{pointer-events:auto;gap:8px}
 .siteHead>div,#backRoom{scale:.7;transform-origin:top right}
 #backRoom{transform-origin:top left}
-@media(pointer:coarse){
- .siteHead>div{gap:clamp(12px,5.5vw,22px)}
- .siteHead button,.siteHead a{position:relative}
- .siteHead button::after,.siteHead a::after{content:"";position:absolute;inset:-12px -9px}
-}
 .siteHead button,#backRoom,.hello{display:flex;justify-content:center;align-items:center;height:var(--bar);transition:background-color .4s,color .4s;letter-spacing:-.045em}
 #backRoom,.siteHead div,.bottomLine{font:650 clamp(14px,1.17vw,22px)/1 var(--mono)}
 #backRoom{isolation:isolate}
