@@ -8,22 +8,24 @@ const tall=matchMedia('(max-aspect-ratio: 4/5)'),wide=matchMedia('(min-aspect-ra
 const scenes=[
  [0,'trace','Night ride','Trace a missing date'],
  [2,'vinyl','Side B','Make a beat'],
- [3,'talkdesk','Talkdesk','Sync call status with Teams'],
- [5,'ws','Working Standard','See the illustrated walk cycle'],
- [6,'route','Canary','Split requests between releases'],
- [7,'gostly','Gostly','Explore the simulated services and test an agent']
+ [3,null,'Electron task board'],
+ [4.25,'talkdesk','Talkdesk','Answer in Callbar and sync status with Teams'],
+ [6.5,'ws','Working Standard','See the illustrated walk cycle'],
+ [7.5,'route','Canary','Split requests between releases'],
+ [8.5,'gostly','Gostly','Explore the simulated services and test an agent']
 ];
-const duration=11;
+const duration=12.5;
 area.classList.add('montage');
 area.innerHTML=`
  <div class="stack-cut">
   <div class="film-player">
    <video muted loop playsinline preload="none" disablepictureinpicture controlslist="nofullscreen"
-     aria-label="Project reel with Night ride, Side B, Talkdesk, Working Standard, Canary and the Gostly Kubernetes demo"></video>
+     aria-label="Project reel with Night ride, Side B, the Electron task board, Talkdesk Callbar and Microsoft Teams, Working Standard, Canary and the Gostly Kubernetes demo"></video>
   </div>
   <div class="cut-deck">
    <button type="button" class="pause-cut" aria-label="Pause video"><span aria-hidden="true">Ⅱ</span></button>
    <button type="button" class="open-scene" aria-haspopup="dialog"></button>
+   <span class="open-scene scene-caption" hidden></span>
    <label class="cut-time"><input type="range" value="0" min="0" max="${duration*100}" aria-label="Seek through reel" step="1"></label>
    <span class="clock-cut" aria-hidden="true">0:00</span>
    <button type="button" class="cut-sound" data-sound aria-pressed="false">Sound off</button>
@@ -31,7 +33,7 @@ area.innerHTML=`
  </div>`;
 const $=s=>area.querySelector(s);
 const stack=$('.stack-cut'),video=$('video'),play=$('.pause-cut'),sound=$('.cut-sound');
-const project=$('.open-scene'),seek=$('.cut-time input'),clock=$('.clock-cut');
+const project=$('button.open-scene'),caption=$('.scene-caption'),seek=$('.cut-time input'),clock=$('.clock-cut');
 const when=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
 let scene=-1,playing=!reduce.matches,onscreen=false,scrubbing=false,source='',pendingTime=null;
 const format=()=>'studio/film/'+(tall.matches?'vertical':wide.matches?'landscape':'square');
@@ -44,7 +46,7 @@ function load(preload='auto'){
  pendingTime=pendingTime??video.currentTime;
  source=next;
  video.muted=true;
- video.src=next+'.mp4?v=cluster1';
+ video.src=next+'.mp4?v=callbar2';
 }
 video.addEventListener('loadedmetadata',()=>{
  if(pendingTime>0)video.currentTime=pendingTime;
@@ -54,7 +56,10 @@ function cut(t){
  const i=scenes.findLastIndex(row=>t>=row[0]);
  if(i<0||i===scene)return;
  scene=i;
- const [,,title,action]=scenes[i];
+ const [,id,title,action]=scenes[i];
+ project.hidden=!id;
+ caption.hidden=!!id;
+ if(!id){caption.textContent=title;return}
  project.textContent=title+' ↗';
  project.setAttribute('aria-label','Open '+title+' · '+action)
 }
@@ -64,7 +69,7 @@ function time(){
  clock.textContent=when(t);
  if(!scrubbing)seek.value=Math.round(t*100);
  seek.style.setProperty('--progress',t/duration*100+'%');
- seek.setAttribute('aria-valuetext',when(t)+' of '+when(duration))
+ seek.setAttribute('aria-valuetext',when(t)+' of 0:'+duration)
 }
 function state(){
  stack.classList.toggle('paused',!playing);
