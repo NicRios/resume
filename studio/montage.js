@@ -13,13 +13,13 @@ const scenes=[
  [6,'route','Canary','Split requests between releases'],
  [7,'gostly','Gostly','Explore the simulated services and test an agent']
 ];
-const duration=10;
+const duration=11;
 area.classList.add('montage');
 area.innerHTML=`
  <div class="stack-cut">
   <div class="film-player">
    <video muted loop playsinline preload="none" disablepictureinpicture controlslist="nofullscreen"
-     aria-label="Project reel with Night ride, Side B, Talkdesk, Working Standard, Canary and Gostly"></video>
+     aria-label="Project reel with Night ride, Side B, Talkdesk, Working Standard, Canary and the Gostly Kubernetes demo"></video>
   </div>
   <div class="cut-deck">
    <button type="button" class="pause-cut" aria-label="Pause video"><span aria-hidden="true">Ⅱ</span></button>
@@ -44,7 +44,7 @@ function load(preload='auto'){
  pendingTime=pendingTime??video.currentTime;
  source=next;
  video.muted=true;
- video.src=next+'.mp4?v='+(tall.matches?'overlap1':'ghost');
+ video.src=next+'.mp4?v=cluster1';
 }
 video.addEventListener('loadedmetadata',()=>{
  if(pendingTime>0)video.currentTime=pendingTime;
