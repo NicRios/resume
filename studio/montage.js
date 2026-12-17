@@ -11,8 +11,10 @@ const scenes=[
  [3,null,'Electron task board'],
  [4.25,'talkdesk','Talkdesk','Answer in Callbar and sync status with Teams'],
  [6.5,'ws','Working Standard','See the illustrated walk cycle'],
- [7.5,'route','Canary','Split requests between releases'],
- [8.5,'gostly','Gostly','Explore the simulated services and test an agent']
+ [7.5,'adapter','Small adapters','Compare LoRA evaluation results'],
+ [8.5,'gostly','Gostly','Explore simulated services'],
+ [9.5,'clearbit','Clearbit','See how a work email fills hidden fields'],
+ [10.5,'stack','Temporary worlds','Replay Kubernetes requests']
 ];
 const duration=12.5;
 area.classList.add('montage');
@@ -20,7 +22,7 @@ area.innerHTML=`
  <div class="stack-cut">
   <div class="film-player">
    <video muted loop playsinline preload="none" disablepictureinpicture controlslist="nofullscreen"
-     aria-label="Project reel with Night ride, Side B, the Electron task board, Talkdesk Callbar and Microsoft Teams, Working Standard, Canary and the Gostly Kubernetes demo"></video>
+     aria-label="Project reel with Night ride, Side B, the Electron task board, Talkdesk Callbar and Microsoft Teams, Working Standard, Small adapters, Gostly, Clearbit form enrichment and Kubernetes requests"></video>
   </div>
   <div class="cut-deck">
    <button type="button" class="pause-cut" aria-label="Pause video"><span aria-hidden="true">Ⅱ</span></button>
@@ -46,7 +48,7 @@ function load(preload='auto'){
  pendingTime=pendingTime??video.currentTime;
  source=next;
  video.muted=true;
- video.src=next+'.mp4?v=callbar2';
+ video.src=next+'.mp4?v=enrich1';
 }
 video.addEventListener('loadedmetadata',()=>{
  if(pendingTime>0)video.currentTime=pendingTime;

@@ -9,6 +9,25 @@ const captions = [
   'An order goes from pending to paid to shipped. Reset it to pending in one step.',
   'Delay a response or return an error and watch what your build does next.'
 ];
+// Let the poster follow the transaction even when the canvas is off screen.
+// The operator can still turn the model and inspect each layer independently.
+const paymentLayers = {
+  ready:     [2,'Waiting for payment'],
+  sending:   [1,'Payment requested'],
+  committed: [3,'1 charge committed','ok'],
+  lost:      [4,'Confirmation lost','warn'],
+  confirmed: [1,'Confirmation delivered','ok'],
+  retrying:  [1,'Retry with the same key'],
+  matched:   [2,'Key already used'],
+  done:      [3,'2 attempts · 1 charge','ok']
+};
+const paymentCaptions = [
+  'The checkout and its simulated payment service run together in a test environment.',
+  'The checkout reuses one payment key when it retries an order.',
+  'Gostly stands in for the payment service. It can recognize a repeated charge.',
+  'The order stays paid even if the first confirmation never arrives.',
+  'Here the fault interrupts the trip back to checkout, after the payment is saved.'
+];
 const cut = {...CUTS.long, labels:false};
 const shape = LAYOUTS.square;
 const layout = {...shape, open:{...shape.open, x:shape.rest.x}, hover:{...shape.hover, x:shape.rest.x}};
@@ -39,12 +58,18 @@ export function mount(host) {
   const still=()=>motion.matches || document.documentElement.classList.contains('no-motion');
   let pose='opening', selected=2, turn=0, drag=null, elapsed=0, clock=0, since=0;
   let seen=false, frame=0, last=0, size=0, x=0, y=0;
+  const poster=host.parentElement;
+  let payment;
+  function followPayment(){
+    payment=paymentLayers[poster.dataset.payment];
+    if(payment)select(payment[0]);
+  }
 
   function select(i) {
     selected=(i+PARTS.length)%PARTS.length;
     const label=PARTS[selected].label;
     title.textContent=label[0].toUpperCase()+label.slice(1);
-    copy.textContent=captions[selected];
+    copy.textContent=(payment?paymentCaptions:captions)[selected];
     since=clock;
     wake();
   }
@@ -124,7 +149,13 @@ export function mount(host) {
     const open=pose==='open';
     const t=open?lifted:pose==='closed'?0:pose==='opening'?elapsed:cut.close+elapsed;
     const id=PARTS[selected].id;
-    const local=freeze?ACTS[id].dur:(clock-since)%ACTS[id].loop;
+    // The standalone animation also ships the order and retries a catalog
+    // error. Hold the checkout at its observed step instead of looping those.
+    let local=freeze?ACTS[id].dur:(clock-since)%ACTS[id].loop;
+    if(payment && id!=='infra'){
+      const paid=!['ready','sending'].includes(poster.dataset.payment);
+      local=id==='state' && paid ? .68 : id==='stand' && paid ? .54 : 0;
+    }
     ctx.setTransform(1,0,0,1,0,0);
     ctx.fillStyle=C.stage;
     ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -133,7 +164,7 @@ export function mount(host) {
       hot:open?selected:-1, heat:open?(freeze?1:Math.min(1,(clock-since)*6)):0, local, clock, turn,
       look:watch(open?selected:-1),eyes:open&&!freeze?blink(clock%3.8,2.7):1
     });
-    const [value='',tone='go']=open?(TRACE[id](local)||[]):[];
+    const [value='',tone='go']=open?(payment?payment.slice(1):TRACE[id](local)||[]):[];
     if(trace.textContent!==value){
       trace.textContent=value;
       trace.style.color=tone==='ok'?C.green:tone==='warn'?C.amber:'#a8b2ff';
@@ -153,12 +184,15 @@ export function mount(host) {
   motion.addEventListener('change',sync);
   view.observe(host);
   box.observe(canvas);
+  poster.addEventListener('paymentchange',followPayment);
+  followPayment();
   setPose(still()?'open':'opening');
   return ()=>{
     seen=false;
     sync();
     view.disconnect();
     box.disconnect();
+    poster.removeEventListener('paymentchange',followPayment);
     motion.removeEventListener('change',sync);
     document.removeEventListener('visibilitychange',sync);
   };

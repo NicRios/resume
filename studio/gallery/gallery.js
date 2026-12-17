@@ -1,22 +1,22 @@
 ;(()=>{
 'use strict';
 const projects = [
-  ['gostly','Gostly','Agent testing','Test an AI agent against a sold-out flight.','enterprise ai','studio/gallery/gostly-logo.webp','The Gostly AI ghost lifting to reveal five layers of a test environment'],
-  ['talkdesk','Talkdesk','Integrations','Keep two apps in sync when a call comes in.','enterprise','studio/gallery/talkdesk.webp','Red telephone receiver floating in the clouds'],
-  ['epochs','Checkpoint 03','Model evaluation','Accuracy went up. Why keep the earlier model?','ai','studio/gallery/epochs.webp','Runner on a red track'],
-  ['find','Retrieval','RAG','What if the closest match is an error?','ai','studio/gallery/find.webp','A red magnet catching iron filings'],
-  ['adapter','Small adapters','Fine-tuning','Teach a model one API with 508 examples.','ai','studio/gallery/adapter.webp','Layers of circuitry separated in midair'],
-  ['stack','Temporary worlds','Integration tests','Spin up four services, run a test and tear it all down.','infra','studio/gallery/stack.webp','Chrome servers inside a bubble'],
-  ['clearbit','Clearbit','Automation','Trace a missing field back to its source.','enterprise','studio/gallery/clearbit.webp','Chrome desk bell under a red glove'],
-  ['data','Half a million','GPU training','What did the last hour of training buy?','ai infra','studio/gallery/data.webp','Pink punched card lifted from a stack'],
-  ['digest','Same again','Reproducibility','Replay the same test on two architectures.','infra','studio/gallery/digest.webp','Two matching metallic dice in orange light'],
-  ['trace','Night ride','Agent tracing','Find out where an AI agent lost track of Friday.','ai creative','studio/gallery/trace.webp','Café racer streaking through neon city light'],
-  ['bench','The scorecard','Benchmarks','A valid response can still be empty.','ai','studio/gallery/bench.webp','A tennis ball above a painted line'],
-  ['cpu','CPU runners','Inference','Can a faster failure make a model look better?','ai infra','studio/gallery/cpu.webp','Translucent violet fan blades'],
-  ['ws','Working Standard','Studio concept','Keep two illustrated walkers in step across four styles.','creative','studio/gallery/ws.webp','Print roller on paper'],
-  ['vinyl','Side B','Web Audio','Make an eight-step beat from scratch.','creative','studio/gallery/vinyl.webp','A needle on orange vinyl'],
-  ['tide','Low tide','Visualization','Scrub through a day at sea.','creative','studio/gallery/tide.webp','A bright red buoy in clear water'],
-  ['route','Canary','Deployment','Try a new release on five requests in a hundred.','infra','studio/gallery/route.webp','A chrome switch with an orange lever']
+  ["gostly","Gostly","Agent testing","A payment went through. The confirmation vanished. Is it safe to retry?","enterprise ai","studio/gallery/gostly-logo.webp","The Gostly ghost lifting to reveal a test environment"],
+  ["talkdesk","Talkdesk","Integrations","Answer in Callbar and watch Teams switch to Busy.","enterprise","studio/gallery/presence.svg","Talkdesk and Microsoft Teams spring together"],
+  ["epochs","Checkpoint 03","Model evaluation","Accuracy went up. Why keep the earlier model?","ai","studio/gallery/pace.webp","Four exposures of a sprinter rounding a red track"],
+  ['find','Retrieval','RAG','A 404 ranks first. Inspect the reply that takes its place.','ai','studio/gallery/find.webp','A red magnet catching iron filings'],
+  ["adapter","Small adapters","Fine-tuning","Which API replies improved after fine-tuning? Which got worse?","ai","studio/gallery/layers.webp","An exploded adapter board with fine copper circuitry"],
+  ["stack","Temporary worlds","Integration tests","Three configurations passed the smoke test. Which would you ship?","infra","studio/gallery/cluster.webp","Three miniature server racks inside a soap bubble"],
+  ["clearbit","Clearbit","Form enrichment","One work email fills four hidden fields. What’s left to ask?","enterprise","studio/gallery/clearbit-form.webp","A work email fills in known details and leaves only two questions"],
+  ['data','Half a million','GPU training','Three passes on a B200. Was the last one worth the GPU time?','ai infra','studio/gallery/data.webp','Pink punched card lifted from a stack'],
+  ['digest','Same again','Reproducibility','Change the reply or how long it took. Which should fail a replay?','infra','studio/gallery/digest.webp','Two matching metallic dice in orange light'],
+  ['trace','Night ride','Agent tracing','Two riders ask for Friday. The agent checks Saturday. Find the missing date.','ai creative','studio/gallery/trace.webp','Café racer streaking through neon city light'],
+  ['bench','The scorecard','Benchmarks','28 more replies parsed. One fewer contained data.','ai','studio/gallery/bench.webp','A tennis ball above a painted line'],
+  ['cpu','CPU runners','Inference','Mix fast errors into the benchmark and watch the median drop.','ai infra','studio/gallery/cpu.webp','Translucent violet fan blades'],
+  ["ws","Working Standard","Studio concept","One stride passes through four illustration styles.","creative","studio/gallery/walk.webp","Illustrated walkers crossing four print treatments"],
+  ['vinyl','Side B','Web Audio','Build an eight-step loop with a kick, snare and hi-hat.','creative','studio/gallery/vinyl.webp','A needle on orange vinyl'],
+  ['tide','Low tide','Visualization','Follow a buoy through two tides and find the turn.','creative','studio/gallery/tide.webp','A bright red buoy in clear water'],
+  ['route','Canary','Deployment','Route 5% of traffic to a new build, then roll it back.','infra','studio/gallery/route.webp','A chrome switch with an orange lever']
 ].map(([id,title,tag,description,genre,src,alt],i)=>({id,title,tag,description,genre:genre.split(' '),src,alt,i}));
 window.nrCases=projects;
 const pad=x=>String(x).padStart(2,'0');
@@ -36,7 +36,6 @@ work.insertAdjacentHTML('afterend',`<dialog id="nrCase" aria-labelledby="caseTit
       <h2 id="caseTitle"></h2>
       <p id="summary"></p>
       <div id="demo"></div>
-      <div id="webProof" hidden></div>
       <div class="facts">
         <h3 id="lesson"></h3>
         <p id="decision"></p>
@@ -47,12 +46,7 @@ work.insertAdjacentHTML('afterend',`<dialog id="nrCase" aria-labelledby="caseTit
     </div>
   </div>
 </dialog>
-<template id="nrSites">
-  <img data-screen="gostly-wide" alt="Gostly on a desktop" src="studio/gallery/gostly-wide.webp">
-  <img data-screen="gostly-phone" alt="Gostly on a phone" src="studio/gallery/gostly-phone.webp">
-  <img data-screen="ws-wide" alt="Working Standard on a desktop" src="studio/gallery/ws-wide.webp">
-  <img data-screen="ws-phone" alt="Working Standard on a phone" src="studio/gallery/ws-phone.webp">
-</template>`);
+`);
 const popup=document.getElementById('nrCase');
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('no-motion');
 // Keep the artwork in the layout even when inline video cannot start.
@@ -68,12 +62,43 @@ window.nrCover=(p,loading='lazy')=>{
     fallback.textContent=p.title;
     image.replaceWith(fallback);
   };
+  if(grid && window.nrArchive)return window.nrArchive.cover(p,image);
   image.src=p.src;
-  if(p.id!=='gostly')return image;
+  if (!grid && p.id==='clearbit'){
+    // Use a still until the actual card is on screen. Keep it as the error fallback.
+    const gif=new Image();
+    gif.className='nrFormFilm';
+    gif.alt='';
+    gif.draggable=false;
+    gif.onload=()=>{gif.hidden=false};
+    gif.onerror=()=>{gif.hidden=true};
+    gif.hidden=true;
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    let visible=false;
+    const sync=()=>{
+      if(visible&&!popup.open&&!reduced()&&!document.hidden){
+        if(!gif.hasAttribute('src'))gif.src='studio/gallery/clearbit-form.gif';
+      }else{
+        gif.hidden=true;
+        gif.removeAttribute('src');
+      }
+    };
+    new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;sync()}).observe(image);
+    const changes=new MutationObserver(sync);
+    changes.observe(popup,{attributes:true,attributeFilter:['open']});
+    changes.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    motion.addEventListener('change',sync);
+    document.addEventListener('visibilitychange',sync);
+    const cover=document.createDocumentFragment();
+    cover.append(image,gif);
+    return cover;
+  }
+  const movie=p.id==='gostly'?'gostly-logo':!grid&&({adapter:'layers',ws:'walk'})[p.id];
+  if(!movie)return image;
   const cover=document.createDocumentFragment();
   const video=document.createElement('video');
   cover.append(image,video);
-  video.className='nrGhostCover';
+  video.className=p.id==='gostly'?'nrGhostCover':'nrFilmCover';
   video.setAttribute('aria-hidden','true');
   video.preload='none';
   video.muted=video.defaultMuted=video.playsInline=video.loop=true;
@@ -101,7 +126,7 @@ window.nrCover=(p,loading='lazy')=>{
       }
       return;
     }
-    if(!video.hasAttribute('src'))video.src='studio/gallery/gostly-logo.mp4';
+    if(!video.hasAttribute('src'))video.src='studio/gallery/'+movie+'.mp4';
     video.play().catch(()=>{if(video.paused)showStill()});
   }
   // A direct jump to Work can queue hidden and visible entries in a single delivery.
@@ -126,34 +151,36 @@ if(grid){
   work.querySelector('#nrTotal').textContent='('+pad(projects.length)+')';
   covers=projects.map(p=>{
     const cover=document.createElement('button');
+    cover.dataset.entry=p.i;
     cover.className='nrOpen';
     cover.dataset.project=p.id;
     cover.setAttribute('aria-haspopup','dialog');
     cover.setAttribute('aria-label','Open '+p.title+'. '+p.description);
-    cover.innerHTML='<span class="nrArt"><span class="nrPeek" aria-hidden="true">Explore '+arrow+'</span></span>'+
+    cover.innerHTML='<span class="nrArt"><span class="nrPeek" aria-hidden="true">'+arrow+'</span></span>'+
       '<span class="nrCaption"><span class="nrName">'+p.title+'</span><span class="nrTag">'+p.tag+'</span>'+arrow+'</span><span class="nrStory">'+p.description+'</span>';
     const art=cover.querySelector('.nrArt');
-    art.prepend(window.nrCover(p,p.i<2?'eager':'lazy'));
+    art.prepend(window.nrCover(p,p.i<4?'eager':'lazy'));
     art.onpointermove=e=>{
       if(e.pointerType!=='mouse')return;
       const b=art.getBoundingClientRect();
-      const x=Math.max(60,Math.min(b.width-60,e.clientX-b.left)), y=Math.max(28,Math.min(b.height-28,e.clientY-b.top));
+      const x=Math.max(32,Math.min(b.width-32,e.clientX-b.left)), y=Math.max(32,Math.min(b.height-32,e.clientY-b.top));
       art.style.setProperty('--px',x+'px');art.style.setProperty('--py',y+'px');
     };
     cover.onclick=()=>window.nrOpen(p.id);
     grid.appendChild(cover);
     return cover;
   });
+  const archive=window.nrArchive?.watch(grid,popup);
   const matching=filter=>projects.filter(p=>filter==='all'||p.genre.includes(filter));
   let layout='gallery';
   controls.forEach(b=>{
     if (b.dataset.genre)b.insertAdjacentHTML('beforeend','<sup>'+pad(matching(b.dataset.genre).length)+'</sup>');
     b.onclick=()=>{
-
       if(b.dataset.genre){filter=b.dataset.genre;}else{layout=b.dataset.mode;}
       displayed=matching(filter);
       controls.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.genre===filter||c.dataset.mode===layout)));
       grid.dataset.mode=layout;
+      archive?.refresh(displayed.length);
       work.querySelector('#nrTotal').textContent='('+pad(displayed.length)+')';
       work.querySelector('#nrResult').textContent=displayed.length+' projects in '+layout+' view';
       covers.forEach(c=>c.hidden=true);
@@ -191,8 +218,9 @@ window.nrOpen=(id)=>{
   study.hidden=!detail;
   if(detail) study.href='work/'+detail+'.html';
   else study.removeAttribute('href');
-  pic.src=p.src;
-  pic.alt=p.alt;
+  const still={clearbit:['clearbit','A gloved hand ringing a silver service bell'],ws:['ws','An inked roller on the print table']}[p.id];
+  pic.src=still?'studio/gallery/'+still[0]+'.webp':p.src;
+  pic.alt=still?still[1]:p.alt;
   popup.querySelector('#number').textContent=pad(sequence.indexOf(p)+1)+' / '+pad(sequence.length);
   popup.querySelector('#caseTitle').textContent=p.title;
   teardown=lab.renderWork(p.id,popup);
@@ -258,19 +286,7 @@ lab.systemMap=(project,source,weight,active)=>{
   if(lit)edges+='<path class="motionPath" d="'+d+'" fill="none" stroke="#fff6e9" stroke-width="2.1" stroke-dasharray="5 25"/>';
  }
  function text(x,y,s){notes+='<text x="'+x+'" y="'+y+'" fill="#ece5d8" font-size="11.8">'+s+'</text>'}
- if(project==='gostly'){
-  const replay=source===2,save=source===0;
-  node(47,34,'AI agent','Search');
-  node(167,34,'Proxy',replay?'Match':'Forward',true);
-  node(286,34,'Flights API',replay?'Bypassed':source?'Sold out':'1 seat',!replay,replay);
-  node(286,139,'Redact',save?'Filter data':'Idle',save,!save);
-  node(167,139,'Local store',replay?'Read':save?'Write':'Unchanged',replay||save,!replay&&!save);
-  line('M90 29H123');line('M210 34H242',!replay);line('M286 57V115',save);
-  line('M243 139H211',save);line('M167 116V58',replay);
-  if(!replay)line('M243 48H211');
-  line('M124 44H91');text(85,98,replay?'Saved reply':save?'Save a copy':'Live reply');
-  describe=replay?'Local replay returns the stored answer. The external API is bypassed.':!save?'The live flight is sold out. The saved response stays unchanged.':'The proxy sends the request to the API. Redaction precedes storage.';
- }else if(project==='talkdesk'){
+ if(project==='talkdesk'){
   const origin=source?'Teams':'Callbar',target=source?'Callbar':'Teams';
   node(47,35,origin,active?'In call':'Available');node(167,35,'Connector',active?'Call event':'Listening',active);
   node(286,35,target,active?'Busy':'Available',active);
@@ -301,7 +317,7 @@ lab.systemMap=(project,source,weight,active)=>{
   projects.find(p=>p.id==='epochs').loss=axes.loss;
   const head = (title,tag) => '<div class="ml-h"><strong>'+title+'</strong><span>'+tag+'</span></div>';
   const details = (caption,body) => '<details><summary>'+caption+'</summary><p>'+body+'</p></details>';
-  const group = (name,caption,choices) => '<div class="ml-choose" role="group" aria-label="'+caption+'">'+Object.entries(choices).sort(([a],[b])=>Number(b==='run')-Number(a==='run'))
+  const group = (name,caption,choices) => '<div class="ml-choose" role="group" aria-label="'+caption+'">'+Object.entries(choices)
     .map(([id,label])=>'<button type="button" data-ml-'+name+'="'+id+'">'+label+'</button>').join('')+'</div>';
   const bind = (el,name,onChange) => {
     const attr='data-ml-'+name, btns=[...el.querySelectorAll('['+attr+']')];
@@ -330,64 +346,19 @@ lab.systemMap=(project,source,weight,active)=>{
     }
     slider.oninput=update; update();
   };
-  const epochs = el => {
-    let metric='loss', epoch=2;
-    const fmt=(key,i)=>key==='loss'?axes.loss.values[i].toFixed(4):axes.acc.values[i].toFixed(2)+'%';
-    el.innerHTML=head('Checkpoints','LoRA · 128 held out')+'<div class="ml-body">'+
-      group('metric','Rank epochs by',{loss:'Validation loss',acc:'Token accuracy'})+
-      '<div class="ml-chart"><svg aria-hidden="true" viewBox="0 0 400 135" preserveAspectRatio="none">'+
-      '<defs><linearGradient id="ml-fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--hot)" stop-opacity=".30"/><stop offset="1" stop-color="var(--hot)" stop-opacity=".02"/></linearGradient></defs>'+
-      '<path stroke="#fff4" stroke-width="1" stroke-dasharray="2 5" d="M0 20H400 M0 76H400 M0 132H400"/><path class="ml-area" fill="url(#ml-fade)"/><path class="ml-curve" stroke="var(--hot)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>'+
-      Array.from({length:4},(_,i)=>'<div class="ml-pt" style="left:'+(12.5+25*i)+'%"><span></span><i></i></div>').join('')+'</div>'+
-      group('epoch','Inspect epoch',{1:'Epoch 1',2:'Epoch 2',3:'Epoch 3',4:'Epoch 4'})+
-      '<div role="status"><div class="ml-panels"><div><b></b><span>Validation loss</span></div><div><b></b><span>Token accuracy</span></div></div><p class="ml-note"></p></div></div>'+
-      details('How I chose the checkpoint','The trainer saved a checkpoint each time validation loss reached a new low. Epochs 1, 2 and 3 qualified. Epoch 4 predicted more tokens correctly but scored worse on loss, which also accounts for the probability assigned to each correct token.');
-    const selectMetric=bind(el,'metric',k=>{metric=k;epoch=axes[k].best;draw()});
-    const selectEpoch=bind(el,'epoch',k=>{epoch=Number(k)-1;draw()});
-    const points=[...el.querySelectorAll('.ml-pt')];
-    const curve=el.querySelector('.ml-curve'),area=el.querySelector('.ml-area');
-    function draw(){
-      const {extent:[lo,hi],values,best}=axes[metric];
-      const path=values.map((v,i)=>{
-        const y=118-98*(v-lo)/(hi-lo);
-        const pt=points[i];pt.style.top=100*y/135+'%';pt.querySelector('span').textContent=fmt(metric,i);
-        pt.classList.toggle('ml-active',epoch===i);
-        return (i?'L':'M')+(50+100*i)+' '+y;
-      }).join('');
-      curve.setAttribute('d',path);area.setAttribute('d',path+'V132H50Z');
-      selectMetric(metric);selectEpoch(epoch+1);
-      const stats=el.querySelectorAll('.ml-panels b');
-      ['loss','acc'].forEach((m,i)=>{stats[i].textContent=fmt(m,epoch);stats[i].classList.toggle('ml-on',metric===m)});
-      el.querySelector('.ml-note').textContent=[
-        'After the first pass, validation loss was still highest. The next pass cut it by 0.0869.',
-        'Another pass would lower loss by 0.0226 and improve token accuracy by 0.83 percentage points.',
-        'I kept epoch 3. It had the lowest validation loss of all four passes.',
-        'Epoch 4 won on token accuracy by 0.38 percentage points, but loss rose by 0.0133. Epoch 3 stayed in use.'
-      ][epoch];
-      for(let i=0;i<4;i++)el.querySelector('[data-ml-epoch="'+(i+1)+'"]').setAttribute('aria-label','Epoch '+(i+1)+', '+axes[metric].caption+' '+fmt(metric,i)+(i===best?', best':''));
-    }
-    draw();
-  };
   const data = el => {
-    const rows=500000,actual=25012,mins=495.4;
+    const mins=495.4;
     el.innerHTML=head('Qwen3 4B','Full fine-tune')+'<div class="ml-body">'+
-      '<div class="ml-field"><span>Validation split</span><span>500,000 rows</span></div>'+group('split','Choose the held-out share',{run:'Recorded',10:'10%',20:'20%'})+
-      '<div class="ml-stack" aria-hidden="true"><i></i></div>'+
-      '<div class="ml-sizes" role="status"></div>'+
-      '<p class="ml-small">The recorded split kept a similar mix of HTTP status codes in each set. Alternate splits only change the row counts above.</p>'+
+      '<div class="ml-field"><span>500,000 API examples</span><span>Recorded split</span></div>'+
+      '<div class="ml-stack" aria-hidden="true"><i style="width:5.0024%"></i></div>'+
+      '<div class="ml-sizes"><span>474,988 train</span><span>25,012 validation</span></div>'+
+      '<p class="ml-small">I kept a similar mix of HTTP status codes in both sets.</p>'+
       '<div class="ml-rule"></div><div class="ml-field"><span>Recorded validation loss</span></div>'+
       '<div class="ml-passes">'+['1.0060','0.9655','0.9641'].map((n,i)=>'<div><span>Epoch '+(i+1)+'</span><b>'+n+'</b></div>').join('')+'</div>'+
       '<div class="ml-field"><label for="ml-threshold">Minimum improvement</label><output for="ml-threshold"></output></div>'+
       '<input type="range" id="ml-threshold" min="0" max="0.05" step="0.0001" value="0.005">'+
       '<p class="ml-select" role="status"></p></div>'+
       '<details><summary>RunPod B200 · 495.4 minutes</summary><p>All three epochs ran. Enter a hypothetical hourly price to estimate GPU time alone.</p><div class="ml-field ml-price"><label for="ml-rate">USD / hour</label><input id="ml-rate" type="number" min="0" max="10000" step="any" placeholder="0.00"><output for="ml-rate">—</output></div></details>';
-    const split=bind(el,'split',k=>setSplit(k));
-    function setSplit(k){
-      split(k);
-      const n=k==='run'?actual:rows*Number(k)/100;
-      el.querySelector('.ml-stack i').style.width=n*100/rows+'%';
-      el.querySelector('.ml-sizes').innerHTML='<span>'+count(rows-n)+' train</span><span>'+count(n)+' validation</span>';
-    }
     const threshold=el.querySelector('#ml-threshold');
     function pick(){
       // Compare in ten-thousandths, matching the precision visible in the chart.
@@ -406,7 +377,7 @@ lab.systemMap=(project,source,weight,active)=>{
       const value=rate.valueAsNumber;
       el.querySelector('output[for="ml-rate"]').textContent=!rate.value?'—':!rate.validity.valid?'Out of range':(value*mins/60).toLocaleString('en-US',{style:'currency',currency:'USD'});
     };
-    threshold.oninput=pick;pick();setSplit('run');
+    threshold.oninput=pick;pick();
   };
   const bench = el => {
     const pairs={api:{total:100,parse:[58,86],content:[34,33]},sample:{total:19,parse:[11,19],content:[5,18]}};
@@ -439,7 +410,7 @@ lab.systemMap=(project,source,weight,active)=>{
     const body=document.createElement('div');
     body.className='mlab mlab-'+key;
     el.replaceChildren(body);
-    ({adapter,epochs,data,bench})[key](body);
+    ({adapter,data,bench})[key](body);
   };
 })();
 
@@ -449,44 +420,6 @@ lab.systemMap=(project,source,weight,active)=>{
     '<div class="ilab"><div class="il-head"><strong>'+ name +'</strong><span>'+ tag +'</span></div><div class="il-body">'+body+'</div></div>';
   const button = (attr, label) => '<button type="button" '+attr+'>'+label+'</button>';
   const numbered = n => String(n).padStart(2, '0');
-  function cpu(el) {
-    // The sample is the synthetic 1..N latency fixture, not a measured run.
-    el.innerHTML = ui('CPU latency', 'Synthetic data',
-      '<div class="il-numbers"><div><span>Median</span><b data-med></b></div><div><span>90th percentile</span><b data-p90></b></div><div><span>99th percentile</span><b data-p99></b></div></div>'+
-      '<div class="il-chart"><svg viewBox="0 0 384 128" preserveAspectRatio="none" aria-hidden="true">'+
-      '<path d="M0 1H384M0 63H384M0 127H384" stroke="#635f59" stroke-dasharray="1 4"/>'+
-      '<path d="M302 0V128" stroke="#fff0d4" stroke-dasharray="3 4"/>'+
-      Array.from({length:128},(_,i)=>'<rect x="'+(i*3)+'" y="'+(127-i)+'" width="2" height="'+(i+1)+'"/>').join('') +
-      '<circle data-dot r="3.5" fill="#fff2de" stroke="#12110f" stroke-width="1.5"/></svg></div>'+
-      '<div class="il-ends"><span>1 ms</span><span>128 ms</span></div>'+
-      '<label class="il-range"><span>Successful responses <b data-count></b></span><input type="range" min="1" max="128" value="100" aria-label="Successful responses"></label>'+
-      '<div class="il-btns">'+[50,100,101,128].map(n=>button('data-sample="'+n+'"',n)).join('')+'</div>'+
-      '<p class="il-copy" role="status"></p><p class="il-note">Each bar adds one response, from 1 ms up to the sample count in milliseconds. Only responses that pass validation count.</p>'
-    );
-    const get = q => el.querySelector(q);
-    const slider = get('.il-range input'), bars = el.querySelectorAll('.il-chart rect');
-    const presets = el.querySelectorAll('[data-sample]');
-    const render = () => {
-      const n = Number(slider.value), eligible = n >= 101, rank = Math.ceil(.99*n);
-      get('[data-count]').textContent = n;
-      get('[data-med]').textContent = Math.ceil(.5*n)+' ms';
-      get('[data-p90]').textContent = Math.ceil(.9*n)+' ms';
-      get('[data-p99]').textContent = eligible ? rank+' ms' : '—';
-      bars.forEach((bar,i) => bar.style.fill = i<n ? 'var(--hot)' : '#484541');
-      const point = get('[data-dot]');
-      point.style.display=eligible?'':'none';
-      point.setAttribute('cx',rank*3-2);
-      point.setAttribute('cy',Math.max(5,128-rank));
-      presets.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sample===n)));
-      get('.il-copy').textContent = eligible ?
-        'Sort the times and take rank '+rank+' of '+n+'. This runner reports p99 for diagnosis only.' :
-        'The runner withholds p99 until 101 responses pass. '+(n===100?'Add one more to reveal it.':(101-n)+' more needed.');
-    };
-    slider.oninput=render;
-    presets.forEach(b=>b.onclick=()=>{slider.value=b.dataset.sample;render()});
-    render();
-  }
-
   // This tiny example compares the same projection on both sides. A real
   // transcript includes more fields and more events than this illustration.
   function digest(el) {
@@ -617,7 +550,7 @@ lab.systemMap=(project,source,weight,active)=>{
     return stop;
   }
   lab.renderInfraLab=(key,el)=>{
-    const dispose=({cpu,digest,stack})[key](el);
+    const dispose=({digest,stack})[key](el);
     return typeof dispose==='function'?dispose:()=>{};
   };
 })();
@@ -635,6 +568,10 @@ lab.systemMap=(project,source,weight,active)=>{
     const endpoint = '/v1/trips/321';
     const normalized = endpoint.replace(/\/[0-9]+(?=\/|$)/g, '/:id');
     const codes = [[404,200,200,200], [200,200,200,200], [404,503,500,404]];
+    const example=(i,status)=>{
+      if(status>=400)return {error:{404:'Trip not found',503:'Unavailable',500:'Server error'}[status]};
+      return {trip_id:[321,317,284,109][i], seats:[2,4,3,1][i]};
+    };
     const candidates = [
       {id:'A', text:1, cosine:0.97},
       {id:'B', text:3, cosine:0.91},
@@ -653,21 +590,27 @@ lab.systemMap=(project,source,weight,active)=>{
       '<div class="r-axis" aria-hidden="true"><span>Reply</span><span>Text</span><span>Meaning</span><span>Fused</span><span>HTTP</span></div>' +
       '<div class="r-ranked" role="group" aria-label="Inspect reply ranks"></div>' +
       '<div class="r-reply" role="status"></div>' +
+      '<div class="r-body" aria-live="polite" aria-atomic="true"><span></span><code></code></div>'+
       '<details class="r-math"><summary>How the scores work</summary>' +
-      '<p>Text ranks use keyword matches (BM25). Meaning ranks use cosine similarity. The ranks here are examples. Select a row to see its calculation.</p>' +
+      '<p>Text ranks use keyword matches (BM25). Meaning ranks use cosine similarity. Select a row to see the sample response and its score. These replies are fictional.</p>' +
       '<div class="r-calculation"></div>' +
       '<p>Fusion sets the order. The selected reply’s cosine goes to the next check, where it can still fall below the cutoff.</p></details></div>';
     const rows = q('.r-ranked');
     rows.innerHTML = ranked.map((r,i) =>
       '<button class="r-candidate" data-inspect="'+i+'" type="button"><span>'+r.id+'</span><span>'+r.text+'</span><span>'+r.meaning+'</span><span>'+r.score.toFixed(5)+'</span><span></span></button>'
     ).join('');
+    let activeMode=0;
     const showMath = i => {
       marked(rows, 'data-inspect', i);
       const r = ranked[i];
+      const status=codes[activeMode][r.i],selected=rows.children[i].dataset.state==='picked';
+      q('.r-body span').textContent='Reply '+r.id+' · '+(selected?'Sent to the similarity check':status>=400?'Excluded before the similarity check':'Lower-ranked alternative');
+      q('.r-body code').textContent=JSON.stringify(example(r.i,status),null,2);
       q('.r-calculation').innerHTML = '<b>Reply '+r.id+' · Cosine '+r.cosine.toFixed(2)+'</b><br>1 / (60 + '+r.text+') + 1 / (60 + '+r.meaning+') = '+r.score.toFixed(5);
     };
     const choose = mode => {
       marked(root, 'data-mode', mode);
+      activeMode=mode;
       const status = codes[mode];
       const first = ranked.findIndex(r => status[r.i] < 400);
       rows.querySelectorAll('button').forEach((button,i) => {
@@ -687,7 +630,6 @@ lab.systemMap=(project,source,weight,active)=>{
     root.querySelectorAll('[data-mode]').forEach(b => b.onclick=()=>choose(+b.dataset.mode));
     rows.querySelectorAll('button').forEach(b => b.onclick=()=>{
       showMath(+b.dataset.inspect);
-      q('.r-math').open = true;
     });
     choose(0);
   }
@@ -949,22 +891,7 @@ lab.mountBeat = function mountBeat(el) {
   return ()=>{disposed=true;life.abort();halt()};
 };
 
-const tabs=(names,prefix='choice')=>'<div class="choices">'+names.map((x,i)=>'<button data-'+prefix+'="'+i+'" aria-pressed="'+(i===0)+'">'+x+'</button>').join('')+'</div>';
 const target=(id,txt,l,r,v,step=1)=>'<label class="rangeLabel" for="'+id+'">'+txt+'<output id="'+id+'Out"></output></label><input type="range" min="'+l+'" max="'+r+'" value="'+v+'" step="'+step+'" id="'+id+'">';
-function choose(el,f){
- const radios=[...el.querySelectorAll('.choices button')];
- radios.forEach((a,k)=>a.onclick=()=>{
-  radios.forEach(b=>b.setAttribute('aria-pressed',String(a===b)));f(k)
- });
-}
-function support(el){
- el.innerHTML='<div class="lab"><p class="labTop">Interactive example <span>Sample record</span></p><div class="ticket"><p>Incoming <b>company_name</b></p><p>Value <b>Luna Records</b></p><p>Mapped to <b id="field">name</b></p></div><p class="prompt">Choose the field the CRM reads</p>'+tabs(['name','company','domain'])+'<div class="outputBox"><span>CRM · Company</span><strong></strong></div><p class="result" role="status"></p></div>';
- const set=k=>{
-  el.querySelector('#field').textContent=['name','company','domain'][k];el.querySelector('strong').textContent=k===1?'Luna Records':'—';
-  el.querySelector('.result').textContent=['The company name landed in a person’s name field. Try a different destination.','The fields match. A repeatable check can flag this mismatch before the next import.','This field expects a website address. The company name is still missing.'][k];
- };
- choose(el,set);set(0);
-}
 function wave(el){
  const level=t=>1.09+.64*Math.cos(2*Math.PI*(t-4.4)/12.4)+.28*Math.cos(2*Math.PI*(t-8)/24);
  const y=t=>(171-level(t)*71).toFixed(1);
@@ -990,30 +917,34 @@ function wave(el){
   // Project text and illustrative pseudocode. All demos use local inputs.
   const stories={
     gostly:[
-      'Founder · Product & engineering', '#ff8057',
-      'On Tuesday an AI assistant finds the last seat on a flight. On Wednesday the same test fails. Did the code change, or did someone book the seat?',
-      'Run Tuesday again',
-      'I built Gostly so teams can decide what their apps and agents hear from other services. Hold the airline’s answer steady while you change the code. Then try a sold-out flight to see if the assistant offers a useful alternative.',
-      'In this example, a self-hosted proxy saves a filtered reply. During replay it looks up the matching request locally.',
-      'reply = airline.search(request)\nstore.save(key(request), redact(reply))\n\n# Repeat the test offline\nreturn store.lookup(key(request))',
-      'Visit gostly.ai', 'https://gostly.ai/'
+      "Founder · Product & engineering",
+      "#ff8057",
+      "The payment went through. The confirmation got lost. Is it safe to retry?",
+      "One charge, even after a retry",
+      "I built Gostly to test how software behaves when a service fails halfway through a task. Here the customer sees a timeout. Only the ledger can tell us whether the money moved.",
+      "The test drops the first reply after the payment commits. The retry uses the same key, so the service refuses a second charge. The check also verifies the fault happened. Without it, we never tested the retry.",
+      "first = pay(order, key, drop_reply=True)\nassert first.reply_lost\nretry = pay(order, key)\nassert retry.already_applied\nassert ledger.count(order) == 1",
+      "Visit gostly.ai",
+      "https://gostly.ai/"
     ],
 
     talkdesk:[
-      'Talkdesk · Integrations engineer', '#95ccff',
-      'You answer a customer in one app. A second later, Teams rings. I built the connection that tells each app when you’re busy in the other.',
-      'One call, two systems',
-      'I connected Callbar to Microsoft Teams and Zoom, then wrote middleware that carried call events into customer records. The services team used the integration challenges I wrote to train its new engineers.',
-      'In this simplified example, whichever app takes the call sends a presence update to the other. Middleware maps the same event to a customer record.',
-      'on_call(event):\\n    target = other_app(event.source)\\n    target.set_busy(event.in_call)\\n    crm.record(map_fields(event))'
+      "Talkdesk · Integrations engineer",
+      "#95ccff",
+      "A rep answers in Callbar. How does the rest of the team know they’re busy?",
+      "One call, two systems",
+      "I connected Talkdesk to Microsoft Teams and Zoom so an agent’s call status could travel between applications. I also built middleware that sent call events into customer records and wrote implementation exercises for the services team.",
+      "In this simulation a connector translates a call event into a presence update. A separate mapping links the call to the right CRM activity. Ending the call clears the busy state in this example.",
+      "event = callbar.on_change()\nteams.set_presence(event.agent, map_status(event))\ncrm.update_call(event.call_id, event.state)"
     ],
     clearbit:[
-      'Clearbit · Senior technical support engineer','#d5a8ff',
-      'A customer sees a company name in one tool. In the next, the company field is blank. Where did that value go?',
-      'Leave a trail for the next person',
-      'I rebuilt customer integrations and wrote reusable checks for recurring support problems. A playbook gave the next engineer a short list of places to look.',
-      'This example uses a fictional record and a field mismatch. A round-trip check compares the original value to the destination that a user sees.',
-      'record = map_fields(source)\\nexpected = source.company_name\\nassert record.company == expected'
+      "Clearbit · Senior technical support engineer",
+      "#c5b7ff",
+      "Start with a work email. Fill in what you already know, then ask for the two missing details.",
+      "A shorter form, a fuller record",
+      "At Clearbit I rebuilt customer integrations and wrote checks for missing fields. This example follows a fictional contact from one email address to a form that only asks for job title and team size.",
+      "The faded fields show data the person filling in the form wouldn’t normally see. A match supplies a name, company and industry. Any required value still missing becomes a visible input. This animation uses fixed sample data.",
+      "match = lookup(work_email)\nfor field in required:\n    if match.has_value(field):\n        fill_hidden(field, match[field])\n    else:\n        show_input(field)"
     ],
     vinyl:[
       'Concept · Web Audio','#ff7c3d',
@@ -1040,20 +971,22 @@ function wave(el){
       'path = normalize(request.path)\norder = fuse(bm25(path), cosine(path), k=60)\nfor reply in order:\n    if reply.status < 400:\n        return check_similarity(reply)\nreturn no_candidate'
     ],
     adapter:[
-      'Fine-tuning · LoRA experiment', '#8ad6ff',
-      'How much of a model has to change to teach it one API? I froze the base model and trained a small adapter on 508 examples.',
-      'What rank buys',
-      'A higher rank gives the adapter more room to change a layer. It also adds weights to train. I picked rank 32 for this run and held back another 128 examples to check how well it learned.',
-      'The adapter learns two narrow matrices. Their product, scaled for rank, adds an update to each selected layer. The slider calculates the number of trainable weights in one example layer.',
-      'base.freeze()\nscale = alpha / sqrt(rank)\nupdate = scale * (up @ down)\noutput = (base.weight + update) @ inputs'
+      "Fine-tuning · LoRA evaluation",
+      "#e1f15a",
+      "I changed how I trained small adapters for five APIs. Across 270 held-out requests, where did the new recipe help?",
+      "What the average hides",
+      "Some responses that used to work broke after the change. I compared each request with its earlier result so I could see those regressions alongside the gains.",
+      "I held the base model, data, prompts and context length fixed. I raised the learning rate and trained for more steps together. The scoring rule checked HTTP status, schema and values tied to the request. Passing those checks doesn’t guarantee the response works for every client.",
+      "for case in held_out:\n    old = evaluate(baseline, case)\n    new = evaluate(revised, case)\n    compare(old, new)"
     ],
     epochs:[
-      'Model evaluation · Recorded run', '#ff7950',
-      'After four passes through the training set the model was getting more tokens right. I kept the third checkpoint. Switch the score to see why.',
-      'A penalty for confidence',
-      'Accuracy counts a miss the same way whether the model was close or wildly off. Loss penalizes a model more when it gives the right answer very little probability. My selection rule favored the lowest validation loss.',
-      'I scored the adapter on the same 128 held-out examples after each pass. The best checkpoint only changed when the loss fell.',
-      'best_loss = infinity\nfor checkpoint in training_run:\n    scores = evaluate(checkpoint, held_out)\n    if scores.loss < best_loss:\n        best_loss = scores.loss\n        keep(checkpoint)'
+      "Model evaluation · Recorded run",
+      "#ff7950",
+      "The fourth checkpoint got more tokens right. I kept the third. Compare the two scores to see why.",
+      "How confident was the model?",
+      "Accuracy counts how often the model picked the right token. Loss also reflects how little probability the model gave the correct answer when it missed. I kept the checkpoint with the lowest validation loss.",
+      "I scored each pass on the same 128 held-out examples from one adapter run. This is a separate experiment from the five-service comparison in Small adapters.",
+      "for checkpoint in training_run:\n    loss = validate(checkpoint, held_out)\n    if loss < best_loss:\n        best_loss = loss\n        keep(checkpoint)"
     ],
     data:[
       'GPU training · Recorded run', '#ff9fb4',
@@ -1073,9 +1006,9 @@ function wave(el){
     ],
     cpu:[
       'Gostly · CPU inference', '#c1a2ff',
-      'A model that returns errors very quickly can look fast on a chart. Which replies should count toward a latency report?',
+      'What happens to a speed test when errors come back in eight milliseconds?',
       'Count the answers you can use',
-      'I separate failed requests from successful timings. A runner can then report errors alongside latency, and a fast failure can’t improve the time reported for a usable answer.',
+      'I separate failed requests from successful timings. In this example the median for valid replies stays at 200 ms. Count fast errors as answers and the same runner looks quicker.',
       'This runner waits for 101 valid replies before showing the 99th percentile as a diagnostic. The numbers in the chart are synthetic and illustrate that reporting rule.',
       'times = sorted(r.ms for r in runs if r.passed)\nreport_failures(runs)\nif len(times) >= 101:\n    show(nearest_rank(times, 0.99))'
     ],
@@ -1088,12 +1021,13 @@ function wave(el){
       'fields = [seed, request, status]\nrecord = stable_encode(fields)\nfingerprint = sha256(record)\nassert first.fingerprint == second.fingerprint'
     ],
     stack:[
-      'Gostly · Automated integration tests', '#8cddff',
-      'Could yesterday’s test leave a surprise for today’s? Bring up four services from scratch, run a replay and try breaking it halfway through.',
-      'Clean up even on failure',
-      'I used an on-demand Docker Compose environment with four pinned images. Each run gets a fresh stack. The report stays behind so a developer can investigate after the services are gone.',
-      'The integration test checks real request flow and saved state across a restart. Here the browser simulates the steps and the failure path.',
-      'stack = compose(pinned_images)\ntry:\n    stack.start_and_check()\n    test_replay_and_restart()\nfinally:\n    save_report()\n    stack.remove_and_verify()'
+      "Gostly · Integration testing",
+      "#8cddff",
+      "All three configurations passed the smoke test. Then I interrupted the catalog service. Which version would you ship?",
+      "What a smoke test missed",
+      "I ran the same storefront image with different retry and cache settings in Kubernetes. A shopper could still get an answer during an outage, but it might be a cached one. I tracked that difference for every request.",
+      "The Kubernetes replay uses saved synthetic requests. Compare the stable configuration with one missing retries and fallback. The third retained the stable behavior. The separate Compose simulation shows how I start four services for a test and remove them even if a check fails.",
+      "for condition in catalog_faults:\n    run = snapshot(condition)\n    for version in configurations:\n        results = quote_items(version, run.fork())\n        tally(results, fresh, cached, failed)"
     ],
     route:[
       'Release engineering · Kubernetes', '#ff8854',
@@ -1113,110 +1047,48 @@ function wave(el){
       'trip = read_request(question)\nwith span("Find bikes"):\n    rows = schedule(trip.day, trip.time)\nif rows.timed_out:\n    return "Availability unknown"\nreturn check_reply(rows, trip)'
     ],
     ws:[
-      'Web design & development · Studio prototype', '#99bfff',
-      'A hand-inked W opens the show. Two walkers step through linework, spot color, overprint and cut paper without missing a beat. On desktop, our dogs join the walk.',
-      'Four styles, one stride',
-      'I timed each change of illustration to the same walk cycle. Follow the moving strip of artwork to six featured projects, or open the full gallery and filter all 12 studies by service.',
-      'Pause the walk and resume it mid-step. The clock keeps its place while paused. Each character uses that shared clock to pick a pose from the current set of drawings.',
-      'if playing:\n    seconds += frame_ms / 1000\nsample = floor(seconds * 120) % 572\nstyle = treatment_at(sample)\nfor actor in visible_cast:\n    draw(actor, style, pose_at(actor, sample))',
-
+      "Web design & development · Studio prototype",
+      "#99bfff",
+      "Two walkers, four ways to print the same step. Pause on a footfall and switch the illustration style.",
+      "Four styles, one stride",
+      "I timed each treatment to the same walk cycle. The outlines, color and paper change while the walkers keep their footing.",
+      "Each treatment shares a clock. Switching styles reveals another drawing of the same pose at exactly the same point in the cycle.",
+      "pose = clock.frame_at(time)\nfor walker in cast:\n    draw(walker, treatment, pose)"
     ]
   };
 const glyphs={
- phone:'<path d="M6 8q2-4 7-3l6 10-5 5c2 5 6 8 11 10l4-5 11 5q1 7-6 9C20 38 4 22 6 8Z"/>',
- sync:'<path d="M4 15h35l-8-8m8 22H4l8 8"/>',
- teams:'<rect x="4" y="8" width="36" height="25" rx="4"/><path d="M14 40h16m-8-6v6M4 15h36"/>',
- traveler:'<path d="M3 17 39 5 27 39l-6-15-18-7Zm18 7L39 5"/>',
- record:'<circle cx="22" cy="22" r="17"/><circle cx="22" cy="22" r="6"/><path d="m11 19 3-6 6-3M33 25l-3 6-6 3"/>',
- travel:'<path d="M7 15h30v23H7zM16 15V8h12v7M13 15v23m18-23v23"/>',
  net:'<circle cx="22" cy="22" r="18"/><ellipse cx="22" cy="22" rx="8" ry="18"/><path d="M4 22h36M7 12h30M7 32h30"/>',
  fork:'<path d="M4 22h11q7 0 7-7t7-7h10M16 22q6 0 6 7t7 7h10M34 3l5 5-5 5m0 18 5 5-5 5"/>',
  server:'<rect x="5" y="7" width="34" height="12" rx="3"/><rect x="5" y="25" width="34" height="12" rx="3"/><path d="M10 13h4m-4 18h4"/>',
 };
 
-  function renderCall(el){
-    const labels=['Callbar','Connector','Teams'];
-    const route=['phone','sync','teams'].map((glyph,i)=>'<div class="station"><svg viewBox="0 0 44 44" aria-hidden="true">'+glyphs[glyph]+'</svg><span>'+labels[i]+'</span><b></b></div>').join('<div aria-hidden="true" class="cable"><i></i></div>');
-    el.innerHTML='<div class="modelbar"><span>Simulation</span><button id="labels" aria-pressed="false">Architecture <i></i></button></div><div class="scene"><div id="system" hidden></div><div class="trackline">'+route+'</div><div class="controls"><div class="switches" role="group" aria-label="Select a call source"><button>Callbar</button><button>Teams</button></div><button class="action"></button></div><p class="outcome" role="status"></p></div>';
-    const $=s=>el.querySelector(s), all=s=>[...el.querySelectorAll(s)];
-    let source=0,on=false,technical=false;
-    const render=()=>{
-      $('.trackline').hidden=technical;
-      $('#system').hidden=!technical;
-      $('#labels').setAttribute('aria-pressed',String(technical));
-      if(technical)$('#system').innerHTML=lab.systemMap('talkdesk',source,null,on);
-      const names=on?source?['Busy','Sent','On a call']:['On a call','Sent','Busy']:['Available','Ready','Available'];
-      all('.station b').forEach((n,i)=>n.textContent=names[i]);
-      all('.switches button').forEach((n,i)=>n.setAttribute('aria-pressed',String(i===source)));
-      $('.trackline').classList.toggle('reverse',!!source);
-      $('.trackline').classList.toggle('standby',!on);
-      $('.action').textContent=on?'End call':'Answer in '+labels[source*2];
-      $('.outcome').textContent=on?'The other app shows busy. End the call to clear both statuses.':'Pick an app and answer a call. Both apps start out available.';
-      if (on&&!technical&&!reduced()) all('.cable i').forEach((dot,i)=>dot.animate([{left:source?'95%':'5%'},{left:source?'5%':'95%'}],{duration:420,delay:(source?1-i:i)*370,iterations:2}));
-    };
-    $('#labels').onclick=()=>{technical=!technical;render()};
-    $('.action').onclick=()=>{on=!on;render()};
-    all('.switches button').forEach((n,i)=>n.onclick=()=>{source=i;on=false;render()});
-    render();
-  }
-  function website(key,el){
-    const screens=document.querySelector('#nrSites').content;
-    el.classList.add('webcase');
-    const choices=['Compare','Desktop','Phone'].map((v,i)=>'<button aria-pressed="'+(i===0)+'" data-view="'+i+'">'+v+'</button>').join('');
-    el.innerHTML=(key==='gostly'?'<p class="labTop">Gostly.ai <span>Site preview</span></p>':'')+
-      '<div class="compare" data-display="0"></div><div class="choices" role="group" aria-label="Website view">'+choices+'</div>';
-    const c=el.querySelector('.compare');
-    for(const mode of ['wide','phone']) c.append(screens.querySelector('[data-screen="'+key+'-'+mode+'"]').cloneNode());
-    const buttons=[...el.querySelectorAll('[data-view]')];
-    buttons.forEach((b,i)=>b.onclick=()=>{
-      buttons.forEach((v,j)=>v.setAttribute('aria-pressed',String(j===i)));
-      c.dataset.display=i;
-      if(!reduced()) c.animate([{opacity:.5,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:340});
-    });
-  }
   function drawFlow(key,el){
     const $=s=>el.querySelector(s),all=s=>[...el.querySelectorAll(s)];
-    const flight=key==='gostly';
-    const names=flight?['Assistant','Gostly','Airline']:['Requests','Router','Versions'];
-    const symbols=flight?['traveler','record','travel']:['net','fork','server'];
+    const names=['Requests','Router','Versions'];
+    const symbols=['net','fork','server'];
     const trace=symbols.map((icon,j)=>'<div class="station"><svg viewBox="0 0 44 44" aria-hidden="true">'+glyphs[icon]+'</svg><span>'+names[j]+'</span><b></b></div>').join('<div aria-hidden="true" class="cable"><i></i></div>');
-    const options=['Capture','Live check','Replay'].map((v,k)=>'<button data-option="'+k+'">'+v+'</button>').join('');
     const dots=Array.from({length:100},(_,j)=>'<i style="--t:'+(j%10*16)+'ms"></i>').join('');
-    const controls=flight?
-      '<div class="recorder"><i class="replyGhost" aria-hidden="true"></i><div><span id="stamp"></span><strong id="availability"></strong></div></div><div class="switches" role="group" aria-label="Choose a flight search">'+options+'</div>':
+    const controls=
       '<div id="ratio"><span id="split"></span><div class="pixels" aria-hidden="true">'+dots+'</div></div><input id="weight" type="range" min="0" max="100" step="1" value="5" aria-label="Percentage sent to the new version"><div class="forkButtons"><button id="rollback">Roll back</button><button id="reset">Try 5%</button><button id="deploy">Send all</button></div>';
     el.innerHTML='<div class="modelbar"><span>Simulation</span><button id="labels" aria-pressed="false">Architecture <i></i></button></div><div class="scene"><div id="system" hidden></div><div class="trackline">'+trace+'</div><div class="controls">'+controls+'</div><p class="outcome" role="status"></p></div>';
-    let technical=false, state=0, amount=5;
+    let technical=false, amount=5;
     function render(){
       const line=$('.trackline');
       line.hidden=technical;
       $('#system').hidden=!technical;
-      if(technical)$('#system').innerHTML=lab.systemMap(key,state,amount);
-      const replay=flight&&state===2;
-      let status,result;
-      if(flight){
-        status=[state!==1?'Found a seat':'No seats',['Recording','Pass through','From disk'][state],['1 seat','Sold out','Bypassed'][state]];
-        $('#stamp').textContent=['Tue · Live response','Wed · Live response','Wed · Tuesday’s replay'][state];
-        $('#availability').textContent=state!==1?'1 seat left':'Sold out';
-        result=['Gostly saves Tuesday’s reply. Try Live check to see what changes overnight.','Someone bought the last seat. Try Replay to test the assistant with Tuesday’s reply.','The assistant sees one seat again. The test made zero calls to the airline.'][state];
-        $('.scene').dataset.response=state;
-        all('[data-option]').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===state)));
-      }else{
-        status=['100 total',amount+'% new',amount+' / '+(100-amount)];
-        $('#split').innerHTML='<b>'+amount+'%</b><span>New release</span>';
-        $('#weight').value=amount;
-        $('#weight').setAttribute('aria-valuetext',amount+'% new release');
-        all('.pixels i').forEach((dot,j)=>dot.classList.toggle('hot',(j*43)%100<amount));
-        result=amount===0?'Rolled back. The stable version receives all traffic.':amount===100?'Promoted. The new version receives all traffic.':'Target split · '+amount+' requests to the new version and '+(100-amount)+' to stable for every hundred requests.';
-      }
+      if(technical)$('#system').innerHTML=lab.systemMap(key,0,amount);
+      const status=['100 total',amount+'% new',amount+' / '+(100-amount)];
+      $('#split').innerHTML='<b>'+amount+'%</b><span>New release</span>';
+      $('#weight').value=amount;
+      $('#weight').setAttribute('aria-valuetext',amount+'% new release');
+      all('.pixels i').forEach((dot,j)=>dot.classList.toggle('hot',(j*43)%100<amount));
+      const result=amount===0?'Rolled back. The stable version receives all traffic.':amount===100?'Promoted. The new version receives all traffic.':'Target split · '+amount+' requests to the new version and '+(100-amount)+' to stable for every hundred requests.';
       all('.station b').forEach((node,j)=>node.textContent=status[j]);
-      line.classList.toggle('reverse',replay);
-      line.classList.toggle('isolated',replay);
       $('.outcome').textContent=result;
       if(!technical&&!reduced()){
         all('.cable i').forEach((dot,j)=>{
           dot.getAnimations().forEach(a=>a.cancel());
-          dot.animate([{left:replay?'97%':'3%'},{left:replay?'3%':'97%'}],{duration:470,delay:j*370,iterations:2,easing:'ease-in-out'});
+          dot.animate([{left:'3%'},{left:'97%'}],{duration:470,delay:j*370,iterations:2,easing:'ease-in-out'});
         });
       }
     }
@@ -1225,19 +1097,16 @@ const glyphs={
       $('#labels').setAttribute('aria-pressed',String(technical));
       render();
     };
-    if(flight)all('[data-option]').forEach((b,k)=>b.onclick=()=>{state=k;render()});
-    else{
-      $('#weight').oninput=e=>{amount=Number(e.target.value);render()};
-      $('#rollback').onclick=()=>{amount=0;render()};
-      $('#deploy').onclick=()=>{amount=100;render()};
-      $('#reset').onclick=()=>{amount=5;render()};
-    }
+    $('#weight').oninput=e=>{amount=Number(e.target.value);render()};
+    $('#rollback').onclick=()=>{amount=0;render()};
+    $('#deploy').onclick=()=>{amount=100;render()};
+    $('#reset').onclick=()=>{amount=5;render()};
     render();
   }
   lab.renderWork=(key,d)=>{
     const $=q=>d.querySelector(q);
     const [role,hot,summary,lesson,decision,method,code,label,href]=stories[key];
-    const demo=$('#demo'),site=$('#webProof'),link=$('#original');
+    const demo=$('#demo'),link=$('#original');
     d.dataset.id=key;
     d.style.setProperty('--hot',hot);
 
@@ -1254,26 +1123,58 @@ const glyphs={
       link.firstChild.textContent=label+' ';
       link.href=href;
     }
-    for(const el of [demo,site]){
-      el.replaceChildren();
-      el.className='';
+    demo.className='';
+    const render=window.nrFeatured?.[key];
+    if(render){
+      const poster=$('.poster');
+      const dispose=render({
+        el:demo,poster,mountGhost,
+        mountCompose:node=>lab.renderInfraLab('stack',node),
+        mountRank:node=>lab.renderModelLab('adapter',node),
+        callMap:on=>lab.systemMap('talkdesk',0,null,on)
+      });
+      const stopFilm=key==='adapter'?mountBoardFilm(poster):null;
+      return ()=>{dispose?.();stopFilm?.()};
     }
-    site.hidden=key!=='gostly';
-    if(!site.hidden)website(key,site);
-    if(key==='gostly'||key==='route'){
-      drawFlow(key,demo);
-      if(key==='gostly')return mountGhost($('.poster'));
-    }
-    else if(key==='talkdesk')renderCall(demo);
-    else if(key==='clearbit')support(demo);
+    if(key==='route')drawFlow(key,demo);
     else if(key==='vinyl')return lab.mountBeat(demo);
     else if(key==='tide')wave(demo);
-    else if(key==='ws')website(key,demo);
     else if(key==='find'||key==='trace')lab.renderSearchLab(key,demo);
-    else if(['cpu','digest','stack'].includes(key))return lab.renderInfraLab(key,demo);
+    else if(key==='digest')return lab.renderInfraLab(key,demo);
     else lab.renderModelLab(key,demo);
   };
 })();
+function mountBoardFilm(poster){
+  const film=document.createElement('video');
+  film.className='nrBoardFilm';
+  film.muted=film.defaultMuted=film.loop=film.playsInline=true;
+  film.setAttribute('aria-hidden','true');
+  film.disablePictureInPicture=true;
+  film.onplaying=()=>{film.style.opacity='1'};
+  film.onerror=()=>{film.style.opacity='0'};
+  const motion=matchMedia('(prefers-reduced-motion:reduce)');
+  let visible=false;
+  function sync(){
+    if(!visible||document.hidden||reduced()){
+      film.pause();
+      film.style.opacity='0';
+      return;
+    }
+    if(!film.hasAttribute('src'))film.src='studio/gallery/layers.mp4';
+    film.play().catch(()=>{});
+  }
+  const seen=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;sync()});
+  poster.append(film);
+  seen.observe(poster);
+  motion.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  return ()=>{
+    seen.disconnect();
+    motion.removeEventListener('change',sync);
+    document.removeEventListener('visibilitychange',sync);
+    film.pause();film.remove();
+  };
+}
 // Leave the still in place until the interactive version is ready. A fast Next or
 // Back can detach this particular host before the module finishes loading.
 function mountGhost(poster) {
@@ -1282,7 +1183,7 @@ function mountGhost(poster) {
   host.className='nrGhost';
   poster.append(host);
   let release;
-  import('./gostly-model.js').then(({mount})=>{
+  import('./gostly-model.js?v=checkout1').then(({mount})=>{
     if(!host.isConnected || !popup.open)return;
     release=mount(host);
     image.hidden=true;
