@@ -1,0 +1,90 @@
+/* Working Standard's four original print plates share one playhead. */
+.walkPrint {
+  --walk-ink:#102e46;
+  --walk-paper:#deeff6;
+  --walk-accent:#83ddf8;
+  container-type:inline-size;
+}
+.walkPrint .walkFrame {
+  background:var(--walk-paper);
+  overflow:hidden;
+  padding-block:3%;
+}
+.walkPrint .walkGate {
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:12/5;
+  width:100%;
+}
+.walkPrint .walkPlates {
+  position:absolute;
+  width:200%;
+  height:200%;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+.walkPrint .walkPlates :is(img,video) {
+  position:absolute;
+  inset:0;
+  width:100%;
+  max-width:none;
+  height:100%;
+  display:block;
+}
+.walkPrint .walkPlates video {opacity:0}
+.walkPrint .walkTools {padding:var(--space)}
+.walkPrint .walkInks {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+}
+.walkPrint .walkInks button {
+  font-weight:620;
+  text-align:center;
+  font-size:clamp(13px,3.4cqw,18px);
+  min-height:44px;
+  line-height:1.15;
+  border:1px solid #ffffff61;
+  padding:6px 2px;
+}
+.walkPrint .walkInks button:hover {border-color:var(--walk-accent)}
+.walkPrint .walkInks [aria-pressed=true] {background:var(--walk-paper);color:var(--walk-ink)}
+.walkPrint .walkTransport {
+  display:flex;align-items:center;
+  gap:clamp(8px,3cqw,18px);
+  margin-top:12px;
+}
+.walkPrint .walkPlay {
+  display:flex;align-items:center;gap:.6em;
+  min-height:44px;min-width:4.7em;
+  font-size:1em;font-weight:590;
+  color:var(--walk-accent);
+}
+.walkPrint .walkPlay::before {
+  content:"";
+  width:.7em;height:.78em;
+  background:currentColor;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.walkPrint .walkPlay[aria-label^="Pause"]::before {
+  clip-path:polygon(0 0,34% 0,34% 100%,66% 100%,66% 0,100% 0,100% 100%,0 100%);
+}
+.walkPrint .walkTransport input {
+  flex:1;min-width:0;width:100%;height:44px;
+  margin:0;cursor:pointer;
+  touch-action:pan-y;
+  accent-color:var(--walk-accent);
+}
+.walkPrint .walkTime {
+  font:550 .87em/1 var(--mono,monospace);
+  white-space:nowrap;
+}
+.walkPrint .walkFallback {display:block;margin-top:14px}
+.walkPrint :is(button,input):focus-visible {outline:2px solid #fff;outline-offset:2px}
+@container(max-width:345px) {
+  .walkPrint .walkInks {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .walkPrint .walkGate {width:190%;margin-left:-45%}
+}

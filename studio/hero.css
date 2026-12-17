@@ -26,30 +26,14 @@
 .open-machine{display:flex;align-items:center;gap:.95em}
 .open-machine svg{width:1.35em;height:auto;fill:none;stroke:currentColor;stroke-width:2;transition:transform .3s var(--ease)}
 .open-machine:hover svg{transform:translateY(5px)}
-.component-view,.component-controls{position:absolute;inset:0;pointer-events:none}
+.component-view{position:absolute;inset:0;pointer-events:none}
 .hero-caption{
   margin:0;text-align:center;text-wrap:balance;
   font:590 clamp(18px,min(2.55vw,4.5svh),56px)/1.14 'Inter Tight',sans-serif;
   letter-spacing:-.035em
 }
 .hero-caption span{color:var(--rust)}
-.part-caption small{
- display:block;margin:.24em auto 0;max-width:42ch;
- font:510 clamp(15px,min(1.5vw,3svh),24px)/1.24 'Inter Tight',sans-serif;
- letter-spacing:-.012em
-}
-@media(hover:none),(pointer:coarse){
- .hero-caption:not(.part-caption)::after{
-  content:"Tap a part";display:block;margin-top:.55em;
-  font:600 clamp(11px,1.5svh,14px)/1.1 var(--mono);letter-spacing:0;opacity:.8
- }
-}
 .light .hero-stage{--rust:#b83412}
-.component-controls button{
-  position:absolute;top:50%;left:50%;translate:-50% -50%;
-  pointer-events:auto;
-  outline-offset:2px;min-width:36px;touch-action:pan-y pinch-zoom;
-}
 /* Reserve room for the links on short screens, even with five or seven lines. */
 @media(max-width:1279px){
  #mast{

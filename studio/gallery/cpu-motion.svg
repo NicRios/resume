@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <title>Translucent violet impeller beneath a polished steel fan guard</title>
+  <style>
+    @keyframes turn{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:no-preference){#rotor{animation:turn 8s linear infinite}}
+  </style>
+  <defs>
+    <radialGradient id="cavity">
+      <stop stop-color="#080311"/><stop offset=".52" stop-color="#120225"/>
+      <stop offset=".87" stop-color="#2d005f"/><stop offset=".93" stop-color="#080210"/>
+      <stop offset=".969" stop-color="#150c1a"/><stop offset=".975" stop-color="#e298ff"/>
+      <stop offset=".983" stop-color="#2e033e"/><stop offset="1" stop-color="#080510"/>
+    </radialGradient>
+    <linearGradient id="glass" x1=".01" y1=".33" x2=".75" y2=".66">
+      <stop stop-color="#270147"/><stop offset=".06" stop-color="#6504c7"/>
+      <stop offset=".12" stop-color="#a741fe"/><stop offset=".23" stop-color="#7910da"/>
+      <stop offset=".67" stop-color="#37006c"/><stop offset=".9" stop-color="#170627"/>
+      <stop offset="1" stop-color="#6300a8"/>
+    </linearGradient>
+    <radialGradient id="facet" cx=".86" cy=".79" r=".92">
+      <stop offset=".53" stop-color="#7a09fd" stop-opacity="0"/>
+      <stop offset=".69" stop-color="#bc21ff" stop-opacity=".6"/>
+      <stop offset=".79" stop-color="#fb9dfb" stop-opacity=".82"/>
+      <stop offset=".81" stop-color="#fcafff"/>
+      <stop offset=".823" stop-color="#8d26e8" stop-opacity=".84"/>
+      <stop offset=".96" stop-color="#300046" stop-opacity=".72"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".8" y2="1">
+      <stop stop-color="#fd83ff"/><stop offset=".14" stop-color="#f4d5ff"/>
+      <stop offset=".22" stop-color="#8522fc"/><stop offset=".4" stop-color="#4c0188"/>
+      <stop offset=".58" stop-color="#ae00ff"/><stop offset=".71" stop-color="#fef8ff"/>
+      <stop offset=".81" stop-color="#ff8df5"/><stop offset=".95" stop-color="#9000fa"/>
+    </linearGradient>
+    <linearGradient id="bevel" x2=".4" y2="1">
+      <stop stop-color="#1c0235"/><stop offset=".37" stop-color="#420f8f"/>
+      <stop offset=".75" stop-color="#ad20ff"/><stop offset=".87" stop-color="#ffe1ff"/>
+      <stop offset="1" stop-color="#230033"/>
+    </linearGradient>
+    <path id="wing" d="M-47-99C-184-253-176-432-42-629Q-35-641-20-642A642 642 0 0 1 310-562Q330-549 309-535C163-430 77-274 27-113Z"/>
+    <g id="blade">
+      <use xlink:href="#wing" fill="url(#glass)"/>
+      <use xlink:href="#wing" fill="url(#facet)" style="mix-blend-mode:screen"/>
+      <path d="M-48-98C-190-250-184-428-50-633Q-38-650-22-649A649 649 0 0 1 315-567L309-562A642 642 0 0 0-20-642Q-35-641-42-629C-173-431-181-254-47-99Z" fill="url(#bevel)"/>
+      <path d="M-47-99C-184-253-176-432-42-629Q-35-641-20-642A642 642 0 0 1 310-562Q330-549 309-535C163-430 77-274 27-113" stroke="url(#edge)" stroke-width="3" fill="none"/>
+      <path d="M-43-105C-169-247-176-437-45-616C-159-444-167-273-43-105Z" fill="url(#edge)"/>
+      <path d="M25-113C73-286 153-439 296-536C158-424 81-259 25-113Z" fill="url(#bevel)"/>
+      <path d="M-30-123C-122-287-62-482 106-619C-29-467-106-302-30-123Z" fill="#e99fff" opacity=".1"/>
+    </g>
+    <radialGradient id="falloff">
+      <stop offset=".15" stop-color="#0a0213" stop-opacity=".85"/>
+      <stop offset=".35" stop-color="#060219" stop-opacity=".2"/>
+      <stop offset=".83" stop-color="#090215" stop-opacity="0"/>
+      <stop offset="1" stop-color="#090215" stop-opacity=".55"/>
+    </radialGradient>
+    <radialGradient id="spot">
+      <stop stop-color="#ec4bff" stop-opacity=".64"/>
+      <stop offset=".42" stop-color="#b000e4" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#5100bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chrome" x2=".8" y2=".88">
+      <stop stop-color="#2a142b"/><stop offset=".12" stop-color="#f8def2"/>
+      <stop offset=".24" stop-color="#794e89"/><stop offset=".3" stop-color="#22192c"/>
+      <stop offset=".36" stop-color="#a27bb8"/><stop offset=".4" stop-color="white"/>
+      <stop offset=".48" stop-color="#34243c"/><stop offset=".56" stop-color="#1e102b"/>
+      <stop offset=".62" stop-color="#c09ac3"/><stop offset=".7" stop-color="#fff8ff"/>
+      <stop offset=".8" stop-color="#4f3168"/><stop offset=".89" stop-color="#281d34"/>
+      <stop offset=".96" stop-color="#fce2ff"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="-8" x2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#030106"/><stop offset=".2" stop-color="#51335a"/>
+      <stop offset=".37" stop-color="#f8daff"/><stop offset=".5" stop-color="#865a9f"/>
+      <stop offset=".74" stop-color="#150c1d"/><stop offset=".93" stop-color="#0a070d"/>
+      <stop offset="1" stop-color="#80528e"/>
+    </linearGradient>
+    <g id="guard" fill="none">
+      <circle r="200"/><circle r="323"/><circle r="445"/><circle r="567"/>
+    </g>
+    <linearGradient id="shine" x1="0" x2="0" y2="1">
+      <stop stop-color="#fff6ff"/><stop offset=".15" stop-color="#ebd7ef"/>
+      <stop offset=".61" stop-color="#83698c"/><stop offset=".9" stop-color="#422f4b"/>
+      <stop offset="1" stop-color="#341e3b"/>
+    </linearGradient>
+    <radialGradient id="grind">
+      <stop stop-color="#120a17" stop-opacity=".65"/>
+      <stop offset=".39" stop-color="#271630" stop-opacity=".26"/>
+      <stop offset=".86" stop-color="#341633" stop-opacity="0"/>
+      <stop offset="1" stop-color="#341633" stop-opacity=".2"/>
+    </radialGradient>
+    <path id="sweep" d="M0 0L124 -1A124 124 0 0 1 87 88.36Z" fill="url(#shine)"/>
+    <g id="polish">
+      <use xlink:href="#sweep"/><use xlink:href="#sweep" transform="rotate(90) scale(1 -1)"/>
+    </g>
+    <g id="lathe" stroke-width=".8" stroke="#1e102d" opacity=".3" fill="none">
+      <circle r="12"/><circle r="16"/><circle r="21"/><circle r="24"/><circle r="29"/>
+      <circle r="36"/><circle r="41"/><circle r="43"/><circle r="48"/><circle r="50"/>
+      <circle r="55"/><circle r="60"/><circle r="67"/><circle r="71"/><circle r="76"/>
+      <circle r="82"/><circle r="86"/><circle r="90"/><circle r="94"/><circle r="98"/>
+      <circle r="104"/><circle r="109"/><circle r="112"/><circle r="115"/><circle r="118"/>
+    </g>
+  </defs>
+  <rect width="1000" height="1000" fill="#0c0414"/>
+  <g transform="translate(500 500)">
+    <circle r="694" fill="url(#cavity)"/>
+    <g id="rotor">
+      <use xlink:href="#blade"/><use xlink:href="#blade" transform="rotate(45)"/>
+      <use xlink:href="#blade" transform="rotate(90)"/><use xlink:href="#blade" transform="rotate(135)"/>
+      <use xlink:href="#blade" transform="rotate(180)"/><use xlink:href="#blade" transform="rotate(225)"/>
+      <use xlink:href="#blade" transform="rotate(270)"/><use xlink:href="#blade" transform="rotate(315)"/>
+    </g>
+    <circle r="650" fill="url(#falloff)"/>
+    <g fill="url(#spot)" style="mix-blend-mode:screen">
+      <circle cx="-344" cy="-111" r="354"/><circle cx="344" cy="100" r="382"/>
+    </g>
+    <circle r="152" fill="#10001c" stroke="url(#bevel)" stroke-width="8"/>
+    <use xlink:href="#guard" stroke="#14001d" stroke-width="17" opacity=".65" y="11" x="3"/>
+    <use xlink:href="#guard" stroke="#0e0418" stroke-width="16"/>
+    <use xlink:href="#guard" stroke="url(#chrome)" stroke-width="11" y="-1"/>
+    <use xlink:href="#guard" stroke="#221026" stroke-width="7" y="2" opacity=".8"/>
+    <use xlink:href="#guard" stroke="#f6e4ff" stroke-width="1.5" y="-4" opacity=".74"/>
+    <rect x="-8" y="-756" height="1512" width="16" transform="rotate(45)" fill="url(#wire)"/>
+    <rect x="-8" y="-756" height="1512" width="16" transform="rotate(-45)" fill="url(#wire)"/>
+    <circle r="133" fill="#100b1a" stroke="#120819" stroke-width="6"/>
+    <circle r="129" fill="#292032" stroke="url(#chrome)" stroke-width="8"/>
+    <circle r="124" fill="#ab92b3"/>
+    <g transform="rotate(-27)">
+      <use xlink:href="#polish"/><use xlink:href="#polish" transform="rotate(90)"/>
+      <use xlink:href="#polish" transform="rotate(180)"/><use xlink:href="#polish" transform="rotate(270)"/>
+    </g>
+    <circle r="124" fill="url(#grind)"/>
+    <use xlink:href="#lathe"/><use xlink:href="#lathe" transform="scale(1.028)" opacity=".58"/>
+    <circle r="123" fill="none" stroke="url(#chrome)" stroke-width="3"/>
+  </g>
+</svg>

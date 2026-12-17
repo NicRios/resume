@@ -4,28 +4,10 @@
 const $ = s => document.querySelector(s);
 const site=$('#site'), page=$('#page'), top=$('#top'), stage=$('.hero-stage');
 const canvas=$('#machine'), headline=$('#mast'), base=$('.hero-base'), explore=$('.component-view');
-const controls=$('.component-controls');
-const caption=$('.hero-caption');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const T=typeof THREE==='undefined'?null:THREE;
 if(!T||!window.nrAccelerator)return;
 
-const legend=[
- ['Backplate','Supports the board and keeps it flat under the cooler.'],
- ['Circuit board','Routes power and data between the chip, memory and host.'],
- ['Processor','Runs the matrix operations behind training and inference.'],
- ['Heat sink','Spreads heat from the chip across a bank of thin metal fins.'],
- ['Fan','Pulls air through the fins to carry heat away.'],
- ['Shroud','Directs air through the cooler and protects the blades.']
-];
-// The buttons already carry this description for assistive technology.
-const description=document.createElement('p');
-description.className='hero-caption part-caption';
-description.setAttribute('aria-hidden','true');
-description.hidden=true;
-const partName=document.createElement('span'),partDetail=document.createElement('small');
-description.append(partName,partDetail);
-explore.append(description);
 const phrases=[...headline.children];
 const clamp=(v,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -35,31 +17,9 @@ function ease(a,b,t){
 }
 let width=0,height=0,tall=false,visible=false,frame=0,then=0,clock=0,progress=0;
 let renderer,target,rig,camera,model,scene,screen,uniforms,letters;
-let selected=2,hot=-1,opened=false;
+let hovered=2,hot=-1,opened=false;
 const state={x:.5,y:.5,lens:0,light:0,accent:[1,0,0],raised:[0,0,0,0,0,0]};
 const pointer={x:.5,y:.5,inside:false};
-const buttons=legend.map(([name,detail],i)=>{
- const btn=document.createElement('button');
- btn.type='button';
- btn.setAttribute('aria-label',name+'. '+detail);
- btn.addEventListener('pointerenter',event=>{
-  if(event.pointerType==='mouse')focusPart(i,!description.hidden)
- });
- btn.addEventListener('focus',()=>{if(btn.matches(':focus-visible'))focusPart(i,true)});
- btn.addEventListener('click',()=>focusPart(i,true));
- controls.append(btn);
- return btn
-});
-function focusPart(i,describe=false){
- selected=i;
- buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
- if(describe){
-  [partName.textContent,partDetail.textContent]=legend[i];
-  caption.hidden=true;description.hidden=false
- }
- wake()
-}
-focusPart(selected);
 
 // Reflections of the strip lights, independent of any remote environment files.
 function studio(){
@@ -199,17 +159,6 @@ function layout(){
  camera.left=-a;camera.right=a;camera.updateProjectionMatrix();
  uniforms.aspect.value=a;
  print();
- // Align each physical part and its hit area using the same layout.
- const spread=tall?Math.min(height*.107,width*.26):Math.min(width*.146,height*.274);
- buttons.forEach((button,i)=>{
-  const j=i-2.5;
-  const x=width*.5+(tall?0:j*spread);
-  const y=height*(tall?.46:.50)+(tall?j*spread:0);
-  button.style.left=x+'px';
-  button.style.top=y+'px';
-  button.style.width=(tall?width*.88:spread)+'px';
-  button.style.height=(tall?spread:Math.min(height*.675,width*.642))+'px';
- });
  sync()
 }
 function sync(){
@@ -217,19 +166,12 @@ function sync(){
  const scroll=page.scrollTop-top.offsetTop;
  visible=scroll<top.offsetHeight&&scroll+height>0&&!site.hidden;
  progress=reduced.matches?1:clamp(scroll/Math.max(1,top.offsetHeight-height)/.91);
- // Bring the sentence in as the parts separate, before their hit areas align.
+ // Keep the sentence in place as the parts separate.
  const opacity=ease(.62,.80,progress);
  explore.hidden=opacity===0;
  explore.style.opacity=String(opacity);
- const active=progress>.81;
- controls.hidden=!active;
- if(active!==opened){
-  opened=active;
-  if(!active){
-   hot=-1;
-   caption.hidden=false;description.hidden=true
-  }
- }
+ if(opened&&progress<=.81)hot=-1;
+ opened=progress>.81;
  if(reduced.matches){
   base.style.opacity='1';base.inert=false
  }else{
@@ -239,16 +181,19 @@ function sync(){
  wake()
 }
 
+function partSpacing(){
+ return tall?Math.min(height*.107,width*.26):Math.min(width*.146,height*.274)
+}
 function positionParts(dt,moving){
  const p=progress;
  const expand=ease(.29,.955,p);
  const pull=ease(.03,.52,p);
- const focus=opened?(selected+.5)/6:.5;
+ const focus=opened?(hovered+.5)/6:.5;
  const dx=moving?(state.x-.5)*(opened?.43:state.lens):0;
  const dy=moving?(state.y-.5)*(opened?.43:state.lens):0;
  const a=width/height;
  // All sizes are expressed in fractions of the orthographic camera's height.
- const spacing=tall?Math.min(.107,a*.26):Math.min(.146*a,.274);
+ const spacing=partSpacing()/height;
  const assembled=Math.max(.45,Math.min(a*.595,.99));
  const midSize=tall?Math.min(.37*a,.31):Math.min(.348,.34*a);
  const finalSize=tall?Math.min(.271*a,.119):Math.min(.121*a,.201);
@@ -260,7 +205,7 @@ function positionParts(dt,moving){
  for(const [i,part] of model.parts.entries()){
   const j=i-2.5;
   const u=ease(.29+(5-i)*.022,.88+(5-i)*.017,p);
-  const emphasis=opened&&i===selected?1:0;
+  const emphasis=opened&&i===hovered?1:0;
   const lifted=state.raised[i]=mix(state.raised[i],emphasis,moving?1-Math.exp(-dt/95):1);
   const offset=j*spacing*2*u;
   const drift=(i/5-focus)*expand*.028;
@@ -308,9 +253,18 @@ function draw(now){
 }
 function aim(e){
  if(!e.isPrimary||reduced.matches)return;
+ if(opened&&(e.type!=='pointermove'||e.pointerType!=='mouse'))return;
  const bounds=stage.getBoundingClientRect();
  pointer.x=clamp((e.clientX-bounds.left)/width);
  pointer.y=clamp((e.clientY-bounds.top)/height);
+ // The exploded view only reacts to mouse hover. It has no click or tap targets.
+ if(opened){
+  const along=tall?(pointer.y-.46)*height:(pointer.x-.5)*width;
+  const inside=tall?Math.abs(pointer.x-.5)<.44:
+    Math.abs(pointer.y-.5)*height<Math.min(height*.675,width*.642)/2;
+  const i=Math.floor(along/partSpacing()+model.parts.length/2);
+  if(inside&&i>=0&&i<model.parts.length)hovered=i;
+ }
  pointer.inside=pointer.y>Math.min(.115,rows[0]?.y-.055)&&pointer.y<.86&&progress<.5;
  const row=rows.reduce((best,next)=>Math.abs(next.y-pointer.y)<Math.abs(best.y-pointer.y)?next:best,rows[0]);
  hot=pointer.inside&&row?row.line:-1

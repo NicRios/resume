@@ -1,0 +1,55 @@
+/* A cutaway behind a work email form. The same square artwork is used on the cover. */
+.cb-film{
+  container-type:inline-size; position:relative; width:100%; aspect-ratio:1; overflow:hidden;
+  background:radial-gradient(ellipse at 90% -10%,#779bff 0,#505fff 28%,#2544f3 59%,#1725be 90%);
+  font-family:'Inter Tight',Arial,sans-serif; line-height:1; pointer-events:none;
+}
+.cb-film::before,.cb-film::after{
+  content:''; position:absolute; width:171%; height:123%; border-radius:50%;
+  background:repeating-radial-gradient(closest-side,#abcaff66 0 .16cqi,transparent .28cqi 1.85cqi);
+  transform:rotate(-32deg);
+}
+.cb-film::before{left:15%;bottom:53%}
+.cb-film::after{right:15%;top:53%}
+.cb-film .cb-label{display:flex;align-items:center;gap:1.55cqi;font-weight:670;letter-spacing:-.038em;font-size:4.6cqi}
+.cb-film .cb-hidden,.cb-film .cb-paper{position:absolute;box-sizing:border-box;z-index:1}
+.cb-film .cb-hidden{
+  width:76%; left:12%; height:50%; padding:4.5cqi; border-radius:3.6cqi;
+  background:linear-gradient(135deg,#10057a90,#3a2fab58);
+  color:#e0e5ff;
+  box-shadow:inset 0 0 0 .21cqi #ecf4ff7d,inset 1cqi 1cqi 6cqi #c1d3ff39;
+  transform:rotate(4deg);opacity:0;
+}
+#nrCase .cb-film svg{stroke-linecap:round;stroke-linejoin:round}
+.cb-film .cb-hidden .cb-label{font-size:4.1cqi;letter-spacing:-.019em;}
+#nrCase .cb-label svg{width:4.9cqi;height:4.9cqi}
+.cb-data{
+  border-top:.2cqi solid #f3f5ff66;margin-top:3cqi; padding-top:2.8cqi;
+  display:grid; grid-template-columns:55% 45%;row-gap:3.7cqi;
+  font-size:3.22cqi;letter-spacing:-.01em; color:#c7ceff;
+}
+.cb-data strong{display:block;color:#f2f1ff;opacity:0;font-size:4.68cqi;font-weight:600;letter-spacing:-.03em;margin-top:1cqi}
+.cb-film .cb-paper{
+  width:85%;left:7.5%;top:38%;height:24%;padding:4.3cqi;z-index:2;
+  color:#101327;background:#fffaf0;border-radius:3.45cqi;overflow:hidden;
+  box-shadow:0 .85cqi #bbbccb,0 2.3cqi 2.2cqi #08135f59,0 8cqi 11cqi -3cqi #18074c91;
+  transform:rotate(-3deg);
+}
+.cb-input,.cb-missing div{
+  display:flex;align-items:center;height:10.6cqi;padding-inline:2.25cqi;
+  letter-spacing:-.035em;font-size:5.22cqi;font-weight:580; border-radius:1.34cqi;
+}
+.cb-input{margin-top:1.85cqi;box-shadow:inset 0 0 0 .42cqi #242edc;background:#fff}
+.cb-input i{width:.4cqi;height:5.6cqi; background:#242edc; margin-left:.24cqi}
+#nrCase .cb-input svg{
+  width:6cqi;height:6cqi;padding:1.04cqi; margin-left:auto; opacity:0;
+  color:#fff;border-radius:50%;background:#273ad4;stroke-width:3.2;
+}
+.cb-missing{display:grid;grid-template-columns:1fr 1fr;gap:1.9cqi; margin-top:2.2cqi}
+.cb-missing div{font-size:4.4cqi;opacity:0;font-weight:500;color:#4c4a55;justify-content:space-between;box-shadow:inset 0 0 0 .25cqi #9d9ca7}
+.cb-controls{display:flex;align-items:center;gap:8px;padding:4px 10px;font-weight:590}
+.cb-controls input{flex:1;min-width:0;height:44px;margin:0;accent-color:#baaaff}
+#nrCase .cb-controls button{font-size:15px;min-height:44px;padding-inline:7px;text-align:center}
+.cb-controls button[data-cb-play]{min-width:84px}
+#nrCase .cb-controls button:hover{color:#c2b6ff}
+#nrCase .cb-controls :focus-visible{outline:2px solid #dccfff;outline-offset:-2px}

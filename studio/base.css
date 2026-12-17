@@ -121,8 +121,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff5a
 #tint:hover svg,.light #tint svg{rotate:-58deg}
 #menu:hover svg{rotate:90deg}
 .below .siteHead{padding:max(env(safe-area-inset-top),1vw,10px) var(--edge) 0;--bar:clamp(38px,3.15vw,62px)}
-.below :is(#backRoom,#menu,#tint,.hello){background:#10100fef;color:#fff7ed}
-.below #backRoom{padding:0 .83em}
+/* Let the mark alone blend with the section behind it, including the light paper. */
+.below .siteHead{z-index:auto}
+.below .siteHead>div,.below #backRoom{z-index:6}
+.below :is(#menu,#tint,.hello){background:#10100fef;color:#fff7ed}
+.below #backRoom{padding:0 .83em;color:#fff7ed;mix-blend-mode:difference}
 .below #backRoom .icon{width:3.2em}
 
 #site.arrival:not(.open) :is(#top,.siteHead){visibility:hidden}
