@@ -1,5 +1,24 @@
 ;(()=>{
   'use strict';
+  const site=document.querySelector('#site');
+  const tint=document.querySelector('#tint');
+  const themeKey='nr-portfolio-theme';
+  function applyTheme(light){
+    site.classList.toggle('light',light);
+    tint.setAttribute('aria-pressed',String(light));
+    document.querySelector('meta[name="theme-color"]').content=light?'#f3f2eb':'#080807';
+  }
+  function restoreTheme(){
+    try{applyTheme(sessionStorage.getItem(themeKey)==='light')}catch{}
+  }
+  restoreTheme();
+  window.addEventListener('pageshow',restoreTheme);
+  tint.onclick=()=>{
+    const light=!site.classList.contains('light');
+    applyTheme(light);
+    try{sessionStorage.setItem(themeKey,light?'light':'dark')}catch{}
+  };
+
   const paths = {
     Home:'M2 11 12 2 22 11V22H2ZM9 22V15H15V22',
     Work:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
@@ -24,7 +43,7 @@
   }
 
   let dispose;
-  window.nrMenu=({menu,go,leave,room})=>{
+  window.nrMenu=({menu,go,leave,room,home=""})=>{
     dispose?.();
     const section=menu.querySelector('section');
     const heading=menu.querySelector('#choiceHeading');
@@ -47,7 +66,7 @@
     }
     function makeLink([label,target]){
       const link=document.createElement('a');
-      link.href=external(target)?target:'#'+target;
+      link.href=external(target)?target:home+'#'+target;
       link.textContent=label;
       if(target.endsWith('.pdf')){
         link.download='';
@@ -56,7 +75,7 @@
       link.onclick=e=>{
         if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
         menu.close();
-        if(!external(target)){e.preventDefault();go(target)}
+        if(!external(target)&&!home){e.preventDefault();go(target)}
       };
       return link;
     }

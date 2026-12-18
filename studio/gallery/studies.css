@@ -1,0 +1,75 @@
+/* Gallery editions and their paper enlargements. */
+.motionArt{position:relative;display:block;width:100%;height:100%;overflow:hidden;container-type:size;isolation:isolate}
+#nrCase .story .paperStudy{
+  position:relative;width:min(66%,410px);aspect-ratio:9/16;overflow:hidden;background:var(--print);
+  margin-top:clamp(32px,2.2vw,65px);container-type:size;isolation:isolate;
+}
+#nrCase .paperStudy::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background-image:var(--lab-grain);opacity:.064
+}
+#nrCase .story .paperStudy[data-art=epochs]{width:100%;aspect-ratio:400/208}
+#nrCase .story .paperStudy[data-art=digest]{background:#f7f5d6}
+#nrCase .paperStudy[data-art=trace] .motionArt{position:absolute;inset:14% 8% 21%;width:84%;height:65%;touch-action:pan-y}
+#nrCase .paperStudy[data-art=tide] .motionArt{position:absolute;inset:12% 3% 15%;width:94%;height:73%;touch-action:pan-y}
+#nrCase .paperStudy .edHead,#nrCase .paperStudy .edFoot{left:8%;right:8%;font-size:3.8cqw;color:#191816}
+#nrCase .paperStudy .edHead{top:6.5%}
+#nrCase .paperStudy .edFoot{top:82%;bottom:auto}
+#nrCase .paperStudy .edHead small,#nrCase .paperStudy .edFoot small{font:600 .65em/1.15 var(--mono)}
+#nrCase [hidden]{display:none!important}
+#nrCase #demo:focus-visible{outline-color:var(--rust);outline-offset:3px}
+#nrCase .sheetLinks #caseStudy{margin:0;display:inline-flex;border:none}
+#nrCase .sheetLinks :is(a,button)::before{transition:transform .46s var(--lab-ease),background .24s}
+#nrCase .sheetLinks :is(a,button):is(:focus-visible,:hover)::before{background:var(--rust);transform:scale(.66)}
+#nrCase .sheetLinks [data-gallery-next]:is(:focus-visible,:hover)::before{transform:rotate(90deg) scale(.9)}
+#nrCase .sheetLinks :is(a,button):active::before{transform:scale(1.22)}
+#nrCase .sheetLinks :is(a,button){transition:text-decoration-color .24s}
+#nrCase .sheetLinks button:active{translate:0 1px}
+#nrCase .bar button{transition:color .23s}
+#nrCase .bar button:hover{color:#ab3411}
+.trackArt{background:var(--print);color:#151411}
+.race-slice{display:block;position:absolute;width:19.58%;height:27.43%;overflow:hidden}
+.race-slice img{position:absolute;display:block;width:400%;height:300%;object-fit:cover;max-width:none;object-position:50% 42%}
+.race-title,.end-mark{position:absolute;top:50%;transform:translate(-50%,-50%);font:650 2.45cqw/1 'Inter Tight',sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.race-title{left:51%}
+.end-mark{opacity:var(--finish,0);left:5.65%;font:590 1.8cqw/1 var(--mono);letter-spacing:-.06em}
+.end-mark+.end-mark{left:95%}
+#work .print .nrArt:has(.motionArt){inset:10% auto auto 29%;width:40%;height:83%;background:transparent}
+.tidalWindow{position:absolute;inset:0;display:block;overflow:hidden}
+.tideArt>svg{position:absolute!important;inset:0;width:0!important;height:0!important}
+#work .print .tidalWindow img,#nrCase .tidalWindow img{
+  position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 44%;max-width:none
+}
+@media(prefers-reduced-motion:reduce){
+  #nrCase .sheetLinks :is(button,a)::before,#work #labModes button::before{transition:none}
+}
+/* Rollout controls. The ink moves, the four hit areas stay in place. */
+#nrCase .buttonPrint{
+  display:grid;grid-template:1fr 1fr / 1fr 1fr;align-items:stretch;gap:1px;background:#c9c4b9;
+  color:#1d1c18;min-height:clamp(155px,12vw,250px);isolation:isolate
+}
+#nrCase .buttonPrint button{
+  display:grid;place-content:center;min-height:68px;font:650 clamp(12px,1vw,18px)/1 var(--face);
+  text-align:center;position:relative;isolation:isolate;background:#fffcf3;overflow:hidden;color:#161510;
+}
+#nrCase .buttonPrint button:focus-visible{outline:2px solid #ba3d0b;outline-offset:-4px}
+#nrCase .buttonPrint button[aria-pressed=true]::after{
+  content:"";position:absolute;bottom:9%;left:50%;translate:-50% 0;width:5px;height:5px;border-radius:50%;background:#bb4119;
+}
+#nrCase .buttonPrint button span{
+  display:flex;min-height:2.65em;align-items:center;padding:0 1.03em;justify-content:center;position:relative;
+  isolation:isolate;transition:scale .32s var(--ease),translate .32s var(--ease),box-shadow .27s,color .25s;
+}
+#nrCase .buttonPrint #rollback span{color:var(--print);background:#12120f;overflow:hidden}
+#nrCase .buttonPrint #rollback span::before{content:"";position:absolute;inset:0;background:#ad330e;translate:100% 0;transition:translate .38s var(--ease);z-index:-1}
+#nrCase .buttonPrint #rollback:is(:hover,:focus-visible,[aria-pressed=true]) span::before{translate:0}
+#nrCase .buttonPrint #reset span{border-radius:4em;background:#ffc49c}
+#nrCase .buttonPrint #reset:is(:hover,:focus-visible,[aria-pressed=true]) span{scale:1.1;background:#ff8a52}
+#nrCase .buttonPrint #halfRollout span{background:#ef692c}
+#nrCase .buttonPrint #halfRollout:is(:hover,:focus-visible,[aria-pressed=true]) span{box-shadow:3px 4px 0 #161510;translate:-2px -2px}
+#nrCase .buttonPrint #deploy span{border:1px solid currentColor;margin-right:2.55em}
+#nrCase .buttonPrint #deploy span::after{
+  content:"↗";display:grid;place-items:center;position:absolute;left:100%;height:100%;aspect-ratio:1;
+  border-radius:50%;border:1px solid #161510;transition:rotate .38s var(--lab-ease),color .28s,background .28s
+}
+#nrCase .buttonPrint #deploy:is(:hover,:focus-visible,[aria-pressed=true]) span::after{rotate:45deg;background:#161510;color:var(--print)}
+@media(prefers-reduced-motion:reduce){#nrCase .buttonPrint button span::after,#nrCase .buttonPrint button span::before{transition:none!important}}

@@ -1,0 +1,45 @@
+/* Two moving editions. All measurements are relative to each print, including its type. */
+.nrPrint {
+  position:relative; display:block; width:100%; height:100%; overflow:hidden;
+  isolation:isolate; container-type:size; color:#191515; user-select:none;
+  text-align:left; letter-spacing:normal; line-height:1; pointer-events:none;
+  background:#e4d6c9;
+}
+.nrPrint::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:var(--lab-grain,none); opacity:.21; mix-blend-mode:overlay;
+}
+.nrPrint.isEdition {pointer-events:auto; touch-action:pan-y pinch-zoom}
+.nrPrint.isEdition .nrMetal,.nrPrint.isEdition .nrLoopGrid {cursor:crosshair}
+.nrPrint.nrLoopPrint svg {
+  width:100%; height:100%; stroke:none; fill:currentColor; display:block;
+}
+.nrLoopType {font:400 157px Anton,Impact,sans-serif;letter-spacing:-.014em}
+.nrLoopLine {font:400 17px Georgia,'Times New Roman',serif;letter-spacing:-.04em}
+.nrPrint.nrServers {
+  color:#161613; background:#f7f4ec; padding:0 7%;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;
+  font-family:'Inter Tight',Arial,sans-serif;
+}
+.nrServers .nrCredit,.nrServers .nrChannels {display:flex;justify-content:space-between;align-items:center}
+.nrServers .nrCredit {font-size:4cqw;letter-spacing:-.035em;font-weight:590}
+.nrServers .nrCredit small {display:block;font-size:2.6cqw;margin-bottom:.12em}
+.nrServers .nrCredit i {
+  height:6.2cqw;width:6.2cqw;background:repeating-conic-gradient(#161613 0deg 10deg,transparent 10deg 45deg);border-radius:50%;
+}
+.nrServers .nrMetal {position:relative;isolation:isolate;height:min(66cqh,106cqw);overflow:hidden;display:block;background:#182932}
+.nrServers .nrMetal::before {
+  content:""; position:absolute; inset:0;
+  background:url('cluster.webp') center center / cover;
+  filter:grayscale(.9) brightness(.56) contrast(1.25) sepia(.25);
+  mix-blend-mode:luminosity;
+}
+.nrServers canvas {width:100%;height:100%;display:block;position:relative;pointer-events:none}
+.nrServers .nrLegend {display:block}
+.nrServers .nrTitle {
+  font-weight:740;display:block;letter-spacing:-.06em;font-size:min(9cqw,6.6cqh);
+  margin:0 0 .55em;
+}
+.nrServers .nrChannels {font:570 3cqw/1 var(--mono,monospace);letter-spacing:-.05em}
+.nrServers .nrChannels span {display:flex;align-items:center;gap:1.3cqw}
+.nrServers .nrChannels span::before {content:'';display:block;width:2.8cqw;aspect-ratio:1;background:#d85b26;border-radius:50%}
