@@ -52,6 +52,7 @@
     });
     return btn;
   });
+  window.nrArchive?.watch(row,document.getElementById('nrCase'),page);
   function center(btn){
     row.scrollTo({left:btn.offsetLeft+(btn.offsetWidth-row.clientWidth)/2,behavior:behavior()});
   }

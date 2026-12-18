@@ -7,7 +7,7 @@ const projects = [
   ['find','Retrieval','RAG','A 404 ranks first. Inspect the reply that takes its place.','ai','studio/gallery/find.webp','A red magnet catching iron filings'],
   ["adapter","Small adapters","Fine-tuning","Which API replies improved after fine-tuning? Which got worse?","ai","studio/gallery/layers.webp","An exploded adapter board with fine copper circuitry"],
   ["stack","Temporary worlds","Integration tests","Three configurations passed the smoke test. Which would you ship?","infra","studio/gallery/cluster.webp","Three miniature server racks inside a soap bubble"],
-  ["clearbit","Clearbit","Form enrichment","One work email fills four hidden fields. What’s left to ask?","enterprise","studio/gallery/clearbit-form.webp","A work email fills in known details and leaves only two questions"],
+  ["clearbit","Clearbit","Form enrichment","One work email fills four hidden fields. What’s left to ask?","enterprise","studio/gallery/clearbit-form.webp?v=film1","A work email fills in known details and leaves only two questions"],
   ['data','Half a million','GPU training','Three passes on a B200. Was the last one worth the GPU time?','ai infra','studio/gallery/data.webp','Pink punched card lifted from a stack'],
   ['digest','Same again','Reproducibility','Change the reply or how long it took. Which should fail a replay?','infra','studio/gallery/digest.webp','Two matching metallic dice in orange light'],
   ['trace','Night ride','Agent tracing','Two riders ask for Friday. The agent checks Saturday. Find the missing date.','ai creative','studio/gallery/trace.webp','Café racer streaking through neon city light'],
@@ -62,86 +62,9 @@ window.nrCover=(p,loading='lazy')=>{
     fallback.textContent=p.title;
     image.replaceWith(fallback);
   };
-  if(grid && window.nrArchive)return window.nrArchive.cover(p,image);
+  if(window.nrArchive)return window.nrArchive.cover(p,image);
   image.src=p.src;
-  if (!grid && p.id==='clearbit'){
-    // Use a still until the actual card is on screen. Keep it as the error fallback.
-    const gif=new Image();
-    gif.className='nrFormFilm';
-    gif.alt='';
-    gif.draggable=false;
-    gif.onload=()=>{gif.hidden=false};
-    gif.onerror=()=>{gif.hidden=true};
-    gif.hidden=true;
-    const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    let visible=false;
-    const sync=()=>{
-      if(visible&&!popup.open&&!reduced()&&!document.hidden){
-        if(!gif.hasAttribute('src'))gif.src='studio/gallery/clearbit-form.gif';
-      }else{
-        gif.hidden=true;
-        gif.removeAttribute('src');
-      }
-    };
-    new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;sync()}).observe(image);
-    const changes=new MutationObserver(sync);
-    changes.observe(popup,{attributes:true,attributeFilter:['open']});
-    changes.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-    motion.addEventListener('change',sync);
-    document.addEventListener('visibilitychange',sync);
-    const cover=document.createDocumentFragment();
-    cover.append(image,gif);
-    return cover;
-  }
-  const movie=p.id==='gostly'?'gostly-logo':!grid&&({adapter:'layers',ws:'walk'})[p.id];
-  if(!movie)return image;
-  const cover=document.createDocumentFragment();
-  const video=document.createElement('video');
-  cover.append(image,video);
-  video.className=p.id==='gostly'?'nrGhostCover':'nrFilmCover';
-  video.setAttribute('aria-hidden','true');
-  video.preload='none';
-  video.muted=video.defaultMuted=video.playsInline=video.loop=true;
-  video.disablePictureInPicture=true;
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let visible=false;
-  const active=()=>visible&&!reduced()&&!document.hidden&&!popup.open;
-  const showStill=()=>{video.style.opacity='0'};
-  function present(){
-    if(active()&&!video.paused&&!video.error&&video.readyState>=2)video.style.opacity='1';
-  }
-  video.onplaying=()=>{
-    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(present);
-    else present();
-  };
-  video.onwaiting=video.onpause=video.onerror=video.onemptied=showStill;
-  video.onstalled=()=>{if(video.readyState<3)showStill()};
-  function sync(){
-    if(!active()){
-      showStill();
-      video.pause();
-      if(reduced() && video.hasAttribute('src')){
-        video.removeAttribute('src');
-        video.load();
-      }
-      return;
-    }
-    if(!video.hasAttribute('src'))video.src='studio/gallery/'+movie+'.mp4';
-    video.play().catch(()=>{if(video.paused)showStill()});
-  }
-  // A direct jump to Work can queue hidden and visible entries in a single delivery.
-  const seen=new IntersectionObserver(entries=>{
-    visible=entries.at(-1).isIntersecting;
-    sync();
-  });
-  const changes=new MutationObserver(sync);
-  changes.observe(popup,{attributes:true,attributeFilter:['open']});
-  changes.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  document.addEventListener('visibilitychange',sync);
-  window.addEventListener('pageshow',sync);
-  motion.addEventListener('change',sync);
-  seen.observe(video);
-  return cover;
+  return image;
 };
 let covers=[], displayed=projects;
 if(grid){

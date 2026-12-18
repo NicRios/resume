@@ -1,13 +1,13 @@
-// Motion prints for the archive. The case viewer keeps its own full-height artwork.
+// The featured strip and archive share one active preview per page.
 ;(() => {
   'use strict';
   const films = {
-    gostly:'gostly-logo', adapter:'layers', ws:'walk',
+    gostly:'gostly-logo', adapter:'layers', ws:'walk', clearbit:'clearbit-form',
     find:'magnet-motion', data:'punch-motion', digest:'dice-motion',
     trace:'ride-motion', bench:'score-motion', vinyl:'vinyl-motion',
     tide:'tide-motion', route:'canary-motion'
   };
-  const illustrations = {talkdesk:'presence.svg',clearbit:'clearbit-form.gif',cpu:'cpu-motion.svg'};
+  const illustrations = {talkdesk:'presence.svg',cpu:'cpu-motion.svg'};
   const base='studio/gallery/';
   const names = {
     find:'Iron filings form a 404 and then a 200 under a magnet',
@@ -30,7 +30,7 @@
         image.src=p.src;
       };
     }
-    image.src=art ? base+art+'.webp' : p.src;
+    image.src=art && p.id!=='clearbit' ? base+art+'.webp' : p.src;
     return image;
   }
 
@@ -52,11 +52,14 @@
     layer.innerHTML='<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">'+shapes+'</svg>';
     return layer;
   }
-  function watch(grid,popup){
-    const prints=[...grid.querySelectorAll('.nrOpen')];
+  function watch(grid,popup,page){
+    const strip=!!page;
+    const site=page?.closest('#site');
+    const prints=[...grid.querySelectorAll(strip?'.selTile':'.nrOpen')];
+    const art=item=>strip?item:item.querySelector('.nrArt');
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     const saveData=navigator.connection?.saveData;
-    let focused,hovered,current,stop,timer;
+    let focused,hovered,current,stop,pending,timer,frame;
     // Shortlist only intersecting covers. Scroll doesn't fetch the whole film library.
     const seen=new Set();
     function play(item){
@@ -64,8 +67,10 @@
       stop?.();
       current=item;
       if(!item)return;
-      const key=item.dataset.project;
-      const target=item.querySelector('.nrArt');
+      const key=item.dataset.project || item.dataset.case;
+      // The two photographic overlays belong only to the full gallery.
+      if(strip && !films[key] && !illustrations[key])return;
+      const target=art(item);
       let media;
       item.classList.add('is-previewing');
       if(films[key]){
@@ -77,8 +82,10 @@
           if(media.requestVideoFrameCallback)media.requestVideoFrameCallback(reveal);
           else reveal();
         };
-        media.onerror=media.onwaiting=()=>media.classList.remove('nrReady');
-        media.src=base+films[key]+'.mp4';
+        // During a stall keep the decoded frame. Fall back to the still on an actual error.
+        media.onerror=()=>media.classList.remove('nrReady');
+        const small=key==='gostly' && matchMedia('(max-width: 640px)').matches;
+        media.src=base+films[key]+(small?'-mobile.mp4':'.mp4');
       }else if(illustrations[key]){
         media=new Image();
         media.alt='';
@@ -103,25 +110,50 @@
         stop=null;
       };
     }
-    function choose(){
-      if(document.hidden||popup.open||motion.matches||document.documentElement.classList.contains('no-motion'))return play(null);
+    function candidate(){
+      if(document.hidden||popup.open||site?.hidden||site?.inert||motion.matches||
+         document.documentElement.classList.contains('no-motion'))return null;
       const available=el=>el && !el.hidden && seen.has(el);
-      if(available(focused))return play(focused);
-      if(available(hovered))return play(hovered);
-      if(saveData||grid.dataset.mode==='index')return play(null);
+      if(available(focused))return focused;
+      if(available(hovered))return hovered;
+      if(saveData||grid.dataset.mode==='index')return null;
       let best=null,score=Infinity;
-      for(const el of prints){
-        if(!available(el))continue;
-        const box=el.querySelector('.nrArt').getBoundingClientRect();
-        if(box.bottom<100||box.top>innerHeight-64)continue;
-        const d=Math.abs(box.y+box.height*.5-innerHeight*.54);
-        if(d<score){score=d;best=el}
+      for(const item of prints){
+        if(!available(item))continue;
+        const box=art(item).getBoundingClientRect();
+        const height=Math.min(box.bottom,innerHeight)-Math.max(box.top,0);
+        if(height<Math.min(box.height,innerHeight)*.45)continue;
+        if(strip && Math.min(box.right,innerWidth)-Math.max(box.left,0)<box.width*.6)continue;
+        const d=strip ? Math.abs(box.left+box.width/2-innerWidth/2)
+                      : Math.abs(box.top+box.height/2-innerHeight*.54);
+        if(d<score){score=d;best=item}
       }
-      play(best);
+      return best;
+    }
+    // Measure time on the same card, even if the finger is still scrolling.
+    // A fast pass should only show the poster and never fetch the passing clip.
+    const scrollTop=()=>strip?page.scrollTop:window.scrollY;
+    function choose(){
+      const next=candidate();
+      if(next===pending)return;
+      clearTimeout(timer);
+      pending=next;
+      play(null);
+      if(!next)return;
+      const x=grid.scrollLeft,y=scrollTop();
+      timer=setTimeout(()=>{
+        const distance=Math.hypot(grid.scrollLeft-x,scrollTop()-y);
+        if(candidate()!==next||distance>innerWidth*.32){
+          pending=null;
+          choose();
+          return;
+        }
+        play(next);
+      },strip?110:145);
     }
     function queue(){
-      clearTimeout(timer);
-      timer=setTimeout(choose,105);
+      if(frame)return;
+      frame=requestAnimationFrame(()=>{frame=0;choose()});
     }
     for(const item of prints){
       item.addEventListener('pointerenter',event=>{
@@ -138,24 +170,28 @@
     }
     const observer=new IntersectionObserver(entries=>{
       for(const entry of entries){
-        const item=entry.target.closest('.nrOpen');
+        const item=strip?entry.target:entry.target.closest('.nrOpen');
         if(entry.isIntersecting)seen.add(item);
         else seen.delete(item);
       }
-      if(current&&!seen.has(current))play(null);
       queue();
     });
-    prints.forEach(el=>observer.observe(el.querySelector('.nrArt')));
+    prints.forEach(el=>observer.observe(art(el)));
     const changes=new MutationObserver(choose);
     changes.observe(popup,{attributes:true,attributeFilter:['open']});
     changes.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
     document.addEventListener('visibilitychange',choose);
     motion.addEventListener('change',choose);
-    window.addEventListener('scroll',queue,{passive:true});
+    if(strip){
+      changes.observe(site,{attributes:true,attributeFilter:['hidden','inert']});
+      grid.addEventListener('scroll',queue,{passive:true});
+    }
+    (page||window).addEventListener('scroll',queue,{passive:true});
     window.addEventListener('resize',queue,{passive:true});
     const refresh=n=>{
       grid.dataset.count=n;
-      hovered=focused=null;
+      hovered=focused=pending=null;
+      clearTimeout(timer);
       play(null);
       queue();
     };
