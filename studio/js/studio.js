@@ -296,7 +296,6 @@ $('#enter').onclick=()=>enter();$('#backRoom').onclick=leave;$('#reset').onclick
 $('#pause').onclick=()=>running(paused);running(!paused);
 slider.oninput=()=>{running(false);hour=Number(slider.value)/60;clockView();cache=0};
 $('#local').onclick=()=>{const dt=new Date(Date.now()-36000000);running(false);hour=dt.getUTCHours()+dt.getUTCMinutes()/60;clockView();cache=0};
-$('#tint').onclick=()=>$('#tint').setAttribute('aria-pressed',String(site.classList.toggle('light')));
 document.addEventListener('keydown',e=>{
  if($('dialog[open]')||e.target===slider)return;
  if(e.key==='Escape'){if(mode==='site')leave();else reset()}

@@ -110,6 +110,8 @@
         stop=null;
       };
     }
+    // The free-panning lab and the list have their own visibility and focus rules.
+    if(grid.classList.contains('lab'))return {play};
     function candidate(){
       if(document.hidden||popup.open||site?.hidden||site?.inert||motion.matches||
          document.documentElement.classList.contains('no-motion'))return null;

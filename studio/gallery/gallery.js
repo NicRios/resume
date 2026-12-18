@@ -180,7 +180,7 @@ window.nrProjectHistory=(scroller,openProject,onSection)=>{
   window.addEventListener('nrProjectClose',()=>{
     if(!caseID())return;
     if(history.state?.nrCase){returning=true;history.back()}
-    else history.replaceState(null,'',grid?location.pathname+location.search:'#work')
+    else history.replaceState(null,'',grid||work.classList.contains('lab')?location.pathname+location.search:'#work')
   });
   function followHash(){
     const project=caseID();

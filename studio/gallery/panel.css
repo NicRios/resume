@@ -1,0 +1,94 @@
+/* Lab only. Retain the shared case renderer and its intrinsic demo sizing. */
+html:has(#nrCase[open]:not(.leaving)){overflow:hidden}
+#nrCase{
+  --sheet-paper:var(--lab-paper,#e8e5dd);
+  --sheet-grain:var(--lab-grain,none);
+  --sheet-entry:translateX(100%);
+  --sheet-type:clamp(13px,.91vw,19px);
+  --sheet-edge:clamp(20px,1.39vw,40px);
+  --sheet-bar:clamp(42px,2.9vw,78px);
+  inset:0 0 0 auto;width:max(40vw,455px);height:100dvh;
+  background:var(--sheet-paper);
+  color:#151413;--rule:#17161236;
+  scrollbar-width:none;scroll-padding-top:calc(var(--sheet-bar) + 12px);
+  transform:var(--sheet-entry);
+  transition:transform .31s cubic-bezier(.55,.01,.58,1);
+}
+#nrCase .inside{position:relative;isolation:isolate;min-height:100%}
+#nrCase .inside::before,#nrCase .bar::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:var(--sheet-grain);opacity:.095;
+}
+#nrCase::-webkit-scrollbar{display:none}
+#nrCase::backdrop{background:rgb(19 13 10 / 0);transition:background .31s}
+#nrCase[open]:not(.leaving){transform:translate(0);transition:transform .6s cubic-bezier(.2,.86,.18,1)}
+#nrCase[open]:not(.leaving)::backdrop{background:rgb(19 13 10 / .225)}
+@starting-style{
+  #nrCase[open]:not(.leaving){transform:var(--sheet-entry)}
+  #nrCase[open]:not(.leaving)::backdrop{background:rgb(19 13 10 / 0)}
+}
+#nrCase .bar{
+  z-index:20;background:var(--sheet-paper);
+  height:var(--sheet-bar);padding-inline:var(--sheet-edge);border:0;
+  justify-content:flex-end;font-size:var(--sheet-type);font-weight:675;
+}
+#nrCase .bar button{justify-content:flex-end;min-width:48px;letter-spacing:-.035em}
+#nrCase .bar button:is(:hover,:focus-visible){outline:none;text-decoration:underline;text-underline-offset:.22em}
+#nrCase #number{display:none}
+#nrCase .inside{
+  display:block;padding:clamp(32px,2.55vw,75px) var(--sheet-edge) calc(36px + env(safe-area-inset-bottom));
+}
+#nrCase[data-id] .story{
+  padding:0;font-size:var(--sheet-type);line-height:1.22;letter-spacing:-.027em;font-weight:600;
+}
+#nrCase .story #caseTitle{
+  font:755 clamp(42px,4vw,108px)/1.02 'Inter Tight',Arial,sans-serif;
+  text-transform:none;letter-spacing:-.058em;text-wrap:balance;
+  border-bottom:1px solid var(--rule);padding-bottom:clamp(16px,1.15vw,32px);
+}
+#nrCase .sheetLinks{
+  display:flex;align-items:center;flex-wrap:wrap;
+  gap:0 16px;margin-block:5px;
+}
+#nrCase .sheetLinks :is(a,button),#nrCase .sheetLinks #original{
+  display:inline-flex;align-items:center;gap:.31em;min-height:44px;
+  font-size:1em;font-weight:680;letter-spacing:-.032em;
+  text-decoration:underline;text-underline-offset:.27em;text-decoration-thickness:1px;
+}
+#nrCase .sheetLinks :is(a,button):hover{text-decoration-color:transparent}
+#nrCase .sheetLinks :is(a,button)::before{
+  content:"";width:1em;height:1em;background:currentColor;border-radius:50%;
+}
+#nrCase .sheetLinks [data-gallery-next]::before{
+  border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+#nrCase[data-id] .story #summary{
+  margin:0;max-width:100%;color:#635f59;font-size:1em;
+}
+#nrCase[data-id] .story #demo{
+  margin:clamp(32px,2.22vw,70px) 0;line-height:1.38;font-weight:495;
+  --space:clamp(14px,1.3vw,32px);
+}
+#nrCase .role{font-size:inherit;color:#635f59;margin-bottom:.75em}
+#nrCase .facts{font-size:max(15px,1.13em);font-weight:530;line-height:1.42}
+#nrCase .facts #caseStudy{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:.23em;margin-bottom:1em}
+#nrCase .facts h3{font-size:1.7em;font-weight:715}
+#nrCase .facts #mechanism{scroll-margin-top:8px}
+#nrCase[data-id] .poster{position:relative;top:0;width:100%;height:auto;aspect-ratio:1}
+#nrCase[data-id=gostly] .poster{height:clamp(425px,60svh,750px);aspect-ratio:auto}
+@media(max-width:760px){
+  #nrCase{
+    --sheet-entry:translateY(100%);--sheet-type:16px;--sheet-edge:20px;--sheet-bar:48px;
+    inset:auto 0 0;width:100%;height:80dvh;border-radius:12px 12px 0 0;
+  }
+  #nrCase .inside{padding-top:14px}
+  #nrCase .story #caseTitle{font-size:clamp(30px,8.21vw,48px);padding-bottom:17px}
+  #nrCase .sheetLinks{margin-block:6px}
+  #nrCase .facts{font-size:16px}
+}
+@media(max-width:360px){
+  #nrCase{--sheet-edge:13px;--sheet-type:15px}
+  #nrCase[data-id] .story #demo{--space:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  #nrCase,#nrCase::backdrop,#nrCase[open]:not(.leaving),#nrCase[open]:not(.leaving)::backdrop{transition:none}
+}
