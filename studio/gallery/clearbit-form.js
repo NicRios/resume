@@ -1,4 +1,4 @@
-// The card GIF is a capture of this same timeline. The project view can be paused or scrubbed.
+// The card video is a capture of this same timeline. The project view can be paused or scrubbed.
 ;(window.nrFeatured ||= {}).clearbit = ({ el }) => {
   const email = 'kit@echo.example';
   const values = [['First name', 'Kit'], ['Last name', 'Bell'], ['Company', 'Echo Records'], ['Industry', 'Music']];

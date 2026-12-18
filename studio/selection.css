@@ -27,9 +27,11 @@
   scroll-snap-align:center;cursor:grab;
 }
 #work .selTile :is(img,video){width:100%;height:100%;object-fit:cover;transition:transform .8s var(--curve)}
-#work .selTile :is(.nrFormFilm,.nrFilmCover){position:absolute;inset:0;pointer-events:none}
-#work .selTile .nrFilmCover{opacity:0}
-#work .selTile .nrFormFilm[hidden]{display:none}
+#work .selTile .nrPreview{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  transition:opacity .18s,transform .8s var(--curve)
+}
+#work .selTile .nrReady{opacity:1}
 #work .selTile:focus-visible{outline:3px solid var(--selInk);outline-offset:3px}
 #work .selRow.selDragging{scroll-snap-type:none}
 #work .selRow.selDragging,#work .selRow.selDragging .selTile{cursor:grabbing}
